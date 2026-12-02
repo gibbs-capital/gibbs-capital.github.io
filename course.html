@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a1a30" />
+    <title>The Investing Course — Gibbs Capital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root {
+        --radius-tile: 18px;
+        --bg: #081426;
+        --bg-deep: #050d1a;
+        --header-bg: #0a1a30;
+        --tile: #12283f;
+        --tile-hover: #17334f;
+        --tile-border: rgba(216, 178, 74, 0.38);
+        --icon-box: #0a1a30;
+        --icon-stroke: #e3bc4f;
+        --gold: #d8b24a;
+        --gold-bright: #f0cd63;
+        --text: #f3f6fa;
+        --muted: #a7bcd4;
+        --rule: #d8b24a;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Libre Franklin", "Franklin Gothic Medium", "Segoe UI", system-ui, sans-serif;
+        background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+        background-attachment: fixed;
+        color: var(--text);
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 20px 18px 40px; }
+      .brand {
+        background: var(--header-bg);
+        border: 1px solid var(--tile-border);
+        border-radius: var(--radius-tile);
+        padding: 26px 22px 22px;
+        text-align: center;
+      }
+      .monogram {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 58px; height: 58px;
+        border: 2px solid var(--gold); border-radius: 12px;
+        color: var(--gold-bright); font-weight: 900; font-size: 24px;
+        letter-spacing: 0.04em; margin-bottom: 14px;
+      }
+      .brand-name {
+        margin: 0; font-size: clamp(28px, 6vw, 42px); font-weight: 900;
+        letter-spacing: 0.12em; color: var(--gold-bright); line-height: 1.05;
+      }
+      .brand-rule { width: 120px; height: 3px; background: var(--rule); margin: 14px auto 12px; border-radius: 2px; }
+      .brand-sub { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+      .backlink {
+        display: inline-block; margin-top: 16px; color: var(--gold-bright);
+        font-weight: 700; font-size: 14px; text-decoration: none;
+      }
+      .backlink:hover { text-decoration: underline; }
+      .intro { margin-top: 18px; font-size: 15.5px; line-height: 1.55; color: var(--text); }
+      .intro p { margin: 0 0 10px; }
+      .index {
+        background: var(--tile); border: 1px solid var(--tile-border);
+        border-radius: var(--radius-tile); padding: 16px 20px; margin-top: 14px;
+      }
+      .index h2 { margin: 0 0 10px; font-size: 14px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold-bright); }
+      .index ol { margin: 0; padding-left: 22px; columns: 1; }
+      @media (min-width: 760px) { .index ol { columns: 2; } }
+      .index li { margin: 5px 0; font-size: 14.5px; break-inside: avoid; }
+      .index a { color: var(--text); text-decoration: none; }
+      .index a:hover { color: var(--gold-bright); text-decoration: underline; }
+      .module {
+        background: var(--tile); border: 1px solid var(--tile-border);
+        border-radius: var(--radius-tile); padding: 20px 20px 8px; margin-top: 16px;
+      }
+      .module-title {
+        margin: 0 0 12px; font-size: 19px; font-weight: 800; line-height: 1.3;
+        color: var(--gold-bright); letter-spacing: 0.02em;
+      }
+      .keys {
+        background: var(--icon-box); border: 1px solid var(--tile-border);
+        border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;
+      }
+      .keys h3, .note h3 {
+        margin: 0 0 6px; font-size: 12px; font-weight: 800;
+        letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold);
+      }
+      .keys p, .note p { margin: 0; font-size: 15px; line-height: 1.55; }
+      .note {
+        border: 1px dashed var(--gold); border-radius: 12px;
+        padding: 12px 14px; margin-bottom: 12px; background: rgba(216, 178, 74, 0.07);
+      }
+      .note p { color: var(--text); font-size: 14.5px; }
+      .rule-tag {
+        display: inline-block; margin-bottom: 10px; font-size: 11.5px; font-weight: 700;
+        letter-spacing: 0.09em; text-transform: uppercase; color: var(--bg-deep);
+        background: var(--gold); border-radius: 999px; padding: 4px 10px;
+      }
+      .rule-bubble {
+        border: 2px solid var(--gold); border-radius: 14px;
+        padding: 16px; margin-bottom: 14px; background: rgba(216, 178, 74, 0.07);
+      }
+      .rule-bubble .rule-text { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+      .rule-bubble .rule-note { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+      .segs { list-style: none; margin: 0; padding: 0; }
+      .seg {
+        display: flex; gap: 14px; align-items: flex-start;
+        padding: 12px 0; border-top: 1px solid rgba(167, 188, 212, 0.18);
+      }
+      .seg-main { flex: 1 1 auto; min-width: 0; }
+      .seg-label { font-weight: 700; font-size: 15.5px; }
+      .seg-watch {
+        display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 700;
+        letter-spacing: 0.05em; color: var(--gold-bright);
+        border: 1px solid var(--tile-border); border-radius: 999px; padding: 2px 8px;
+        vertical-align: 2px; white-space: nowrap;
+      }
+      .seg-point { margin: 5px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+      .seg-link {
+        flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 2rem;
+        padding: 6px 14px; border: 1px solid var(--gold); border-radius: 999px;
+        color: var(--gold-bright); font-weight: 700; font-size: 14px; text-decoration: none;
+      }
+      .seg-link:hover { background: var(--tile-hover); }
+      .sources { margin-top: 22px; }
+      .sources h2 { font-size: 20px; font-weight: 800; color: var(--gold-bright); margin: 0 0 6px; }
+      .sources .lede { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0 0 12px; }
+      .source-card {
+        display: block; background: var(--tile); border: 1px solid var(--tile-border);
+        border-radius: var(--radius-tile); padding: 16px 20px; margin-top: 12px;
+        color: var(--text); text-decoration: none;
+      }
+      .source-card:hover { background: var(--tile-hover); }
+      .source-name { display: block; font-size: 17px; font-weight: 800; color: var(--gold-bright); }
+      .source-desc { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+      .foot { margin-top: 26px; font-size: 13px; color: var(--muted); line-height: 1.5; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="brand">
+        <div class="monogram" aria-hidden="true">GC</div>
+        <h1 class="brand-name">THE INVESTING COURSE</h1>
+        <div class="brand-rule" aria-hidden="true"></div>
+        <p class="brand-sub">Original video lessons, in plain words</p>
+      </header>
+      <a class="backlink" href="gibbs-capital-hub.html">&larr; Back to the Gibbs Capital Hub</a>
+
+      <div class="intro">
+        <p>Work top to bottom. Each module lists its key ideas first, in plain words, then the video
+        segments, oldest first. &ldquo;Watch from&rdquo; is where the lesson starts inside the video;
+        the Watch link opens the video at that spot.</p>
+        <p>The teachers are Warren Buffett and Charlie Munger at the Berkshire Hathaway annual
+        meetings, and Peter Lynch in speeches and interviews — original recordings spanning 1980
+        to 2025. Where no original clip teaches a subject, the module says so and the plain-text
+        rule carries it.</p>
+      </div>
+      <nav class="index" aria-label="Course modules">
+        <h2>The 16 modules</h2>
+        <ol>
+          <li><a href="#module-0">MODULE 0 — CIRCLE OF COMPETENCE</a></li>
+          <li><a href="#module-1">MODULE 1 — THE DEBT-ADJUSTED P/E FORMULA</a></li>
+          <li><a href="#module-2">MODULE 2 — TRAILING VS FORWARD: CONSERVATIVE VALUATION</a></li>
+          <li><a href="#module-3">MODULE 3 — THREE CASES (BEAR / BASE / BULL) &amp; THE DOWNSIDE RULE</a></li>
+          <li><a href="#module-4">MODULE 4 — COMPARABLES: STACK IT AGAINST ITS PEERS</a></li>
+          <li><a href="#module-5">MODULE 5 — SPOTTING VALUE TRAPS</a></li>
+          <li><a href="#module-6">MODULE 6 — EARNINGS STORIES: COMMITTED EVIDENCE VS HYPE</a></li>
+          <li><a href="#module-7">MODULE 7 — GROWTH THAT IS PRESENT, NOT HOPED FOR</a></li>
+          <li><a href="#module-8">MODULE 8 — DIVIDENDS: YIELD, COVERAGE, AND THE RETENTION TEST</a></li>
+          <li><a href="#module-9">MODULE 9 — BALANCE SHEET: CASH, DEBT, AND NOT GOING BROKE</a></li>
+          <li><a href="#module-10">MODULE 10 — POSITION SIZING</a></li>
+          <li><a href="#module-11">MODULE 11 — SELL RULES / WHEN TO EXIT</a></li>
+          <li><a href="#module-12">MODULE 12 — WATCHLISTS, BUY ZONES &amp; WAITING FOR YOUR PRICE</a></li>
+          <li><a href="#module-13">MODULE 13 — SENTIMENT &amp; OVERREACTION SELL-OFFS (FEAR &amp; GREED)</a></li>
+          <li><a href="#module-14">MODULE 14 — THESIS WRITING: WHY, WHY DURABLE, MAIN RISK</a></li>
+          <li><a href="#module-15">MODULE 15 — TEMPERAMENT &amp; LONG-TERM HOLDING</a></li>
+        </ol>
+      </nav>
+
+      <section class="module" id="module-0">
+        <h2 class="module-title">MODULE 0 — CIRCLE OF COMPETENCE</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>Only judge businesses you understand. Knowing the edge of what you understand matters more than how much you understand. If you doubt it is inside your circle, it is not. Test for any holding: explain to a 10-year-old, in two minutes, why you own it.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV interview, 1993</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Start where your own life gives you an edge — your job, your town, what you buy — then do the homework before you buy.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=LluFn2uBQ0k" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">11:20</span>
+              <p class="seg-point">Know what you own. If you cannot explain to a 10-year-old in two minutes why you own it, you should not own it.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=680" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2000</span><span class="seg-watch">58:44</span>
+              <p class="seg-point">Never buy what you do not understand. Understanding means being able to judge, with reasonable confidence, where the business will be in 10 years.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU&amp;t=3524" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2002</span><span class="seg-watch">3:17:54</span>
+              <p class="seg-point">If you have doubts about whether it is inside your circle, it is not. Stay well inside the line, not on it.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=-84kQ63go00&amp;t=11874" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2010</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">The size of your circle matters less than knowing exactly where its edge is. Find the edge instead of trying to widen the circle.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=OLujL9i1wkY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2022</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">The circle is a daily filter, not a slogan: if you cannot judge it, it does not matter how good it looks.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=eIUFGSbaxg8" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Podcast interview, 2025</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Same rule, 31 years later: fail the one-minute explanation test and the honest move is to buy a fund, not guess.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=YIlurDigZcY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-1">
+        <h2 class="module-title">MODULE 1 — THE DEBT-ADJUSTED P/E FORMULA</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>The formula: (market cap − cash − investments + total debt) ÷ net income. It prices the whole earnings stream as if buying the business, net of its balance sheet. A multiple is a shortcut, not the valuation itself. Also judge a P/E against the growth rate: a high P/E can be cheap if the growth runway is still long.</p>
+        </div>
+        <div class="note">
+          <h3>Note</h3>
+          <p>No original clip teaches this formula — or its growth-ratio version — on camera. The clips give the reasoning underneath it; the formula above is taught in plain text.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">14:25</span>
+              <p class="seg-point">Price follows earnings over time: one famous drink company earned 30 times more per share over 32 years, and the stock rose 30-fold. There is a company behind every stock.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=865" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 1995</span><span class="seg-watch">2:04:28</span>
+              <p class="seg-point">It is the future that counts, not a multiple of today&#x27;s earnings. What matters is real cash earnings and real debt, not the number printed next to the price.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=jvsYMSopeSg&amp;t=7468" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2002</span><span class="seg-watch">1:00:33</span>
+              <p class="seg-point">People always want a formula. There is not one: value is all the cash a business will produce from now to judgment day, discounted back — then buy it for less.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=-84kQ63go00&amp;t=3633" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Stock-picking consultation</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Valuation done company by company: price judged against earnings and the balance sheet, stock by stock. There is no shortcut around the actual numbers. (Long recording — mine the ratio parts.)</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=cRMpgaBv-U4" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Research and valuation talk</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">A high P/E is not expensive by itself. It is expensive when the price assumes more growth than the company has left in it.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=MkRzqcbaisc" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-2">
+        <h2 class="module-title">MODULE 2 — TRAILING VS FORWARD: CONSERVATIVE VALUATION</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>Value off earnings already earned (trailing), not earnings promised (forward). Projecting high growth far into the future is where investors lose the most. Watch facts you can check — real prices, inventories, occupancy — not forecasts.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">14:53</span>
+              <p class="seg-point">Nobody can predict the market or the economy; 14 minutes a year on economics wastes 12. Watch facts instead: used-car prices for autos, occupancy for hotels, inventories for materials.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=893" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Headlines about money supply, oil, and presidents do not decide returns. Earnings do. Even the central bank chairman could not predict interest rates.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=AIBodH7s6Cs" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 1997</span><span class="seg-watch">2:11:53</span>
+              <p class="seg-point">Real value: every cash inflow and outflow from now until the business ends, discounted back. Trailing numbers are the anchor that feeds it.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=DfmrHg5zKTU&amp;t=7913" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2004</span><span class="seg-watch">37:08</span>
+              <p class="seg-point">Projecting extremely high growth rates for very long periods has cost investors very, very large sums. Never pay today for earnings not yet earned.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=XHpOzR7BtzQ&amp;t=2228" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2005</span><span class="seg-watch">1:49:46</span>
+              <p class="seg-point">People who predict the future precisely are kidding investors, kidding themselves, or kidding both.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=too4qE-HG6s&amp;t=6586" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Talk on declines and forecasts</span><span class="seg-watch">2:52</span>
+              <p class="seg-point">The 13-minute rule, restated in a later decade: facts you can check today beat forecasts nobody can make.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=Ix7c5PbZkWE&amp;t=172" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-3">
+        <h2 class="module-title">MODULE 3 — THREE CASES (BEAR / BASE / BULL) &amp; THE DOWNSIDE RULE</h2>
+        <div class="rule-bubble">
+          <span class="rule-tag">Written rule — no video for this one</span>
+          <p class="rule-text">Build three cases for every stock: bear, base, bull. The base case must clear about 20% a year to be interesting. The bear case must not lose money. Protect the downside two other ways as well: a balance sheet that cannot kill the company, and portfolio math — being right 6 times out of 10 is enough if the winners pay for the losers.</p>
+          <p class="rule-note">The case method itself is taught in the plain text above — no original clip teaches it.</p>
+        </div>
+      </section>
+
+      <section class="module" id="module-4">
+        <h2 class="module-title">MODULE 4 — COMPARABLES: STACK IT AGAINST ITS PEERS</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>A stock is only cheap or expensive relative to the alternatives. First decide what kind of stock it is — slow grower, stalwart, fast grower, cyclical, turnaround, asset play — then judge it only against its own kind. Add up the pieces of a company and compare with the price of the whole.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 1994</span><span class="seg-watch">3:09:24</span>
+              <p class="seg-point">Work the math side by side: something paying 10% a year and never changing, or 2% a year growing at 10% a year? Some of the best businesses do not grow at all — they throw off cash.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=fjXZbW8ALRA&amp;t=11364" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">23:55</span>
+              <p class="seg-point">Sum of the parts: one company held stakes in steel, aluminum, cement, broadcasting, and a vehicle maker, with no debt — and the whole company sold for about $75 million. The market had done the math wrong.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1435" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 1995</span><span class="seg-watch">2:21:58</span>
+              <p class="seg-point">Two questions for any business: Can I understand it? Does it earn high returns on capital? Apply the same test to every alternative.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=_E2FRCRRuMk&amp;t=8518" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2010</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">The peer questions: Which would I buy into? Which do I understand? Which will still be here in 10 to 20 years? Which is toughest to compete with?</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=OLujL9i1wkY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Stock-picking consultation</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Classify first: fast grower, cyclical, turnaround, asset play. Each kind is judged on different numbers — the category is the comparison system.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=cRMpgaBv-U4" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Conference address</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">No single rule prices every stock. Compare company by company, against its real alternatives. (Long recording — pull the single-company parts.)</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=ol907h0G9LY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-5">
+        <h2 class="module-title">MODULE 5 — SPOTTING VALUE TRAPS</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>Cheap is not the same as good. A bad business erodes the bargain every year you hold it. Turnarounds seldom turn. A shrinking moat makes a low price a mirage. And a $3 stock can lose exactly as much as a $50 stock: everything.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV investment show, c. 1980s</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">The bottom-fishing warning, from the oldest footage found: a stock is not a buy just because its price has fallen. Find out what broke.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=f74MweTRICM" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">23:17</span>
+              <p class="seg-point">One famous camera company fell from $130 to $100 — &#x27;what a buy&#x27; — then to $18 within a year. It had no debt; it was just overpriced. Down is not cheap.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1397" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">26:13</span>
+              <p class="seg-point">&#x27;They always come back&#x27; is a fallacy: some famous names took over 50 years to regain an old high, and many never came back at all.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1573" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2000</span><span class="seg-watch">In full video</span>
+              <p class="seg-point">The cigar-butt confession: buying a dying business for one last free puff was a terrible mistake — the puff was soggy. Cheap and bad is still bad.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2017</span><span class="seg-watch">In full video</span>
+              <p class="seg-point">There is nothing like the pain of being in a lousy business to make you appreciate a good one.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=Pwdph0qVb4Q" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Research interview, 2021</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">The trap test in one line: is the business getting better or worse? Only buy &#x27;better.&#x27;</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=Xv1tKG_5EXY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Compiled meeting clips</span><span class="seg-watch">8:51</span>
+              <p class="seg-point">The trap test for any cheap-looking holding: is the moat shrinking? Ask it every year.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=2j4FVxjHsnw&amp;t=531" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-6">
+        <h2 class="module-title">MODULE 6 — EARNINGS STORIES: COMMITTED EVIDENCE VS HYPE</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>Grade management on what it has done, not what it projects. Companies that guide and hype are telling you something about themselves. Under-promise and over-deliver is the pattern worth paying for. If a pitch has to be whispered, it is bait, not a story.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">28:48</span>
+              <p class="seg-point">Avoid long shots and &#x27;whisper stocks.&#x27; Real stories can be said out loud and checked against the business.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1728" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">The hype tell is social, not numerical: when everybody at the party has a stock tip, the speculative phase is peaking.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=AIBodH7s6Cs" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2016</span><span class="seg-watch">Opening</span>
+              <p class="seg-point">The anti-hype standard as policy: no earnings forecasts, no guidance, no budgets at the top — just add earning power, year after year, decade after decade.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=iciNJLMpACQ" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2021</span><span class="seg-watch">2:19:40</span>
+              <p class="seg-point">On the promoters of the last bubble: they do not know what they are doing, but they know how to put on an appearance. Learn to spot the difference.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=npRYd31diFo&amp;t=8380" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV business interview, 2023</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Stories are how you find stocks. Homework — the balance sheet plus a clear reason the price should rise — is how you know whether the story is true.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=U-6fv09KCDw" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-7">
+        <h2 class="module-title">MODULE 7 — GROWTH THAT IS PRESENT, NOT HOPED FOR</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>Growth counts only when it is already visible in the numbers. Growth that needs huge amounts of capital to fuel it is worth far less. You have plenty of time: a proven grower can be bought years late and still multiply your money.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 1994</span><span class="seg-watch">3:09:24</span>
+              <p class="seg-point">Some of the best businesses do not grow — they throw off lots of money. The huge difference: the business that grows and requires a lot of capital, versus the one that grows and does not.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=fjXZbW8ALRA&amp;t=11364" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">18:40</span>
+              <p class="seg-point">You have plenty of time. One retailer could be bought 10 years after going public and still return 35 times your money; a drug already on sale for two full years still returned 5 to 6 times. Buy growth you can already see working.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1120" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2000</span><span class="seg-watch">1:14</span>
+              <p class="seg-point">Growth and value are not two distinct categories. Growth is one component of value, not a separate religion.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU&amp;t=74" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2004</span><span class="seg-watch">37:08</span>
+              <p class="seg-point">Hoped-for growth, projected far into the future, is where the money is lost. (Same warning as Module 2 — it belongs to both.)</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=XHpOzR7BtzQ&amp;t=2228" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV interview, 2013</span><span class="seg-watch">7:03</span>
+              <p class="seg-point">Keep re-asking what category your stock is in now. Companies migrate: today&#x27;s fast grower becomes tomorrow&#x27;s stalwart — or tomorrow&#x27;s trap.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=djnlONlzMxQ&amp;t=423" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Stock-picking consultation</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">What a real fast grower looks like in its numbers — and why the central question is when the growth stops.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=cRMpgaBv-U4" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-8">
+        <h2 class="module-title">MODULE 8 — DIVIDENDS: YIELD, COVERAGE, AND THE RETENTION TEST</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>A dividend is only good if the business earns it comfortably. The retention test: every $1 a company keeps must create more than $1 of value, or it should be paid out. A dividend that grows every year is evidence of durability; a huge yield is usually a warning. Ask what kind of stock it is before asking what it pays.</p>
+        </div>
+        <div class="note">
+          <h3>Note</h3>
+          <p>The thinnest module: only a few original clips touch dividends at all, and none teaches yield and coverage screening. The screening steps live in the plain text above.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 1997</span><span class="seg-watch">In full video</span>
+              <p class="seg-point">The $1 test, stated plainly: keep a dollar only if it becomes more than a dollar of market value. That simple standard is not the one taught in universities.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=DfmrHg5zKTU" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV interview, 2012</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Why one great company pays no dividend: keeping the money only makes sense while each dollar kept creates more than a dollar of value. When it no longer can, the money should be paid out.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=up-t11f1bC0" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Compiled meeting clips</span><span class="seg-watch">6:09</span>
+              <p class="seg-point">Two lessons in one video: let the company buy back shares (6:09), and a dividend that grows every year (7:58) — one holding&#x27;s yearly dividend grew from $75 million to $704 million without buying another share. Growth of the payout is the proof.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=2j4FVxjHsnw&amp;t=369" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Stock-picking consultation</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Dividends belong to one category — slow growers bought for the payout. For every other kind of stock, the dividend is a side detail, not the reason to own it.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=cRMpgaBv-U4" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-9">
+        <h2 class="module-title">MODULE 9 — BALANCE SHEET: CASH, DEBT, AND NOT GOING BROKE</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>Look at the balance sheet first, not last. Debt is how bright people go broke. Cash on hand plus no near-term debts means nobody can force you to sell. Same price with opposite balance sheets means opposite risk.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">13:50</span>
+              <p class="seg-point">People put half their savings into a tip heard on a bus and never looked at the balance sheet. Before the story, before the price: the balance sheet.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=830" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 1999</span><span class="seg-watch">24:48</span>
+              <p class="seg-point">Whenever a bright person with a lot of money goes broke, it is because of leverage. It would be almost impossible to go broke without borrowed money in the equation.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=EyGwt5qVflY&amp;t=1488" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV investment show, 2002</span><span class="seg-watch">About 5:05</span>
+              <p class="seg-point">The two-company test: one with $100 million in cash and no debt, one with no cash and $100 million in debt, both at $4 a share. Which one can go bankrupt? Not looking at balance sheets is the major investor error.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=qZONsm6V9Mg&amp;t=305" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2012</span><span class="seg-watch">1:24:01</span>
+              <p class="seg-point">You cannot go broke with a fair amount of liquid reserves and no near-term debts. Run your own money the same way.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=M1dA3R0BUC4&amp;t=5041" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV business interview, 2023</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">The two-company test restated 40 years on: lots of cash and no debt versus lots of debt and no cash. The choice is obvious.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=U-6fv09KCDw" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-10">
+        <h2 class="module-title">MODULE 10 — POSITION SIZING</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>Size follows understanding: the better you understand it, the more it can carry. Treat decisions as scarce — as if you only got 20 in a lifetime. Own only as many stocks as you can actually follow. A few big winners in a lifetime is enough.</p>
+        </div>
+        <div class="note">
+          <h3>Note</h3>
+          <p>The clips teach the philosophy — concentration through understanding — not a sizing formula. Any fixed sizing bands you use are a separate discipline; they are not taught on camera by either teacher.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV investment show, 1980</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Diversification means owning several researched companies, not owning everything. Every position has to earn its place. (Panel program — find the portfolio parts.)</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=mpzcD5PGjzc" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">21:30</span>
+              <p class="seg-point">In your own industry you will see plenty of stocks. You do not need a lot of five-baggers in a lifetime to make serious money.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1290" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting footage, 1996</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Diversification is protection against ignorance. If you know how to analyze and value businesses, owning 30 to 50 stocks is crazy — there are not that many wonderful, understandable businesses.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=tYuc77cGjXk" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Look at 10 companies, find 1 interesting; look at 100, find 10. The person who turns over the most rocks wins — and owns only what they can follow.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=AIBodH7s6Cs" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">University talk</span><span class="seg-watch">Second half</span>
+              <p class="seg-point">The 20-punch card: if you could only make 20 decisions in your whole life, you would think very carefully about each one. Four or five good ones over a lifetime is probably enough.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=VM4CONLVINI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Conference address</span><span class="seg-watch">42:40</span>
+              <p class="seg-point">Concentration as a doctrine: if you have done the work, own enough of it to matter. Spreading thin is what you do when you have not done the work.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=ol907h0G9LY&amp;t=2560" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-11">
+        <h2 class="module-title">MODULE 11 — SELL RULES / WHEN TO EXIT</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>Sell when the story changes — the business breaking is the signal, not the price moving. Sell when something else is simply more attractive. Cyclicals: sell when things look terrific. Growers: sell when the written story breaks. Never sell a wonderful business just because the price moved. Do not cut the flowers to water the weeds.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV investment show, 1980</span><span class="seg-watch">10:03</span>
+              <p class="seg-point">The relative-value exit, from the oldest footage: sell a stock because something else is simply more attractive. Every holding has to keep winning its place.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=mpzcD5PGjzc&amp;t=603" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">28:11</span>
+              <p class="seg-point">Do not get attached to a stock. If the fundamentals slip, you have to say goodbye — the stock does not know you own it. The best stocks pay off in the fifth, sixth, and seventh year, not the fifth day.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1691" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">The classic error: sell the winners up 20 to 30 percent and hold onto the dogs. That is watering the weeds and cutting the flowers. Let the winners run.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=AIBodH7s6Cs" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV investment show, 2002</span><span class="seg-watch">About 5:05</span>
+              <p class="seg-point">Category exits: cyclicals are sold when conditions look terrific; growth stocks are held against a written 10- or 20-year story. The confessed biggest mistakes were selling great companies too early.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=qZONsm6V9Mg&amp;t=305" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV interview, 2013</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">The exit doctrine restated two decades on: story intact, hold; story broken, sell.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=djnlONlzMxQ" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Conference address</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Selling when the business case changes, taught as its own topic in a full address.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=ol907h0G9LY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Compiled meeting clips</span><span class="seg-watch">0:06</span>
+              <p class="seg-point">The other half of the exit rule: buy what you never want to sell (0:06) — then the only sell question left is whether the moat is shrinking (8:51, same video).</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=2j4FVxjHsnw&amp;t=6" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-12">
+        <h2 class="module-title">MODULE 12 — WATCHLISTS, BUY ZONES &amp; WAITING FOR YOUR PRICE</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>Do the work before the price arrives. A buy zone is a price decided in advance, calmly. In investing there are no called strikes — you can wait indefinitely. Preparing for corrections has cost investors more than corrections themselves.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">18:09</span>
+              <p class="seg-point">If you like a stock at $14 and it goes to $6, that is great: you understand the company, the balance sheet is fine, and your target was $22. $14 to $22 is terrific; $6 to $22 is exceptional. Declines are the plan working.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1089" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">18:40</span>
+              <p class="seg-point">You have plenty of time. Waiting is not missing out — patience is a position.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1120" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Far more money has been lost by investors preparing for corrections, or trying to anticipate them, than has been lost in corrections themselves. Keep the list ready and the cash ready instead.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=AIBodH7s6Cs" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 1998</span><span class="seg-watch">1:13:12</span>
+              <p class="seg-point">How long do we wait? Indefinitely. We are not going to buy anything just to buy something.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=w2XK-j7deEQ&amp;t=4392" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">University talk</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">The fat pitch: a .400 hitter swings only at pitches in his best zone. In investing there is no called strike — you only strike when you swing at a bad pitch. Wait for yours.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=VM4CONLVINI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-13">
+        <h2 class="module-title">MODULE 13 — SENTIMENT &amp; OVERREACTION SELL-OFFS (FEAR &amp; GREED)</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>The market is there to serve you, not to advise you. Fear spreads instantly; confidence returns one person at a time. Overreaction sell-offs are where buy zones get hit. Budget for declines like winter: about 50 drops of 10% or more, and about 15 bear markets, per century.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">17:10</span>
+              <p class="seg-point">In 93 years the market had 50 declines of 10% or more; 15 of those were 25% or more — a bear market about every six years. If you are not ready for that, you should not own stocks.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1030" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV interview, day after a crash, 1997</span><span class="seg-watch">6:20</span>
+              <p class="seg-point">Filmed the day after a record down day: the pullback is healthy, it restores reasonable prices — do the work on companies that are unchanged and cheaper.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=sTI1HlhNSP8&amp;t=380" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV interview, c. 2007</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Set your stock exposure by your time horizon and your stomach — before the decline, not during it.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=f4-VA_PpWvA" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2012</span><span class="seg-watch">1:17:40</span>
+              <p class="seg-point">The market as a partner: a manic, emotional fellow who is there to serve you, not to advise you. Ignore his moods; take his offers when they are good.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=M1dA3R0BUC4&amp;t=4660" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2025</span><span class="seg-watch">1:09:56</span>
+              <p class="seg-point">Pushing back on the nonstop noise around the market — and, at 1:06:52 in the same video, on opportunities not arriving on a predictable schedule.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=1LWBphTImy4&amp;t=4196" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Podcast interview, 2025</span><span class="seg-watch">42:22</span>
+              <p class="seg-point">The corrections warning restated at 81: expect declines, do not rehearse their dates. Economists have predicted 33 of the last 11 recessions.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=YIlurDigZcY&amp;t=2542" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV investment show panel</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Maximum pessimism is not the danger zone — it is the bargain zone, if your research was done beforehand.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=1r9kXM5-qUY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Compiled interview clips</span><span class="seg-watch">3:17</span>
+              <p class="seg-point">Greed and fear in one compilation: be greedy when others are fearful, and fearful when others are greedy. Simple — and almost nobody does it.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=-acgETxJxwo&amp;t=197" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-14">
+        <h2 class="module-title">MODULE 14 — THESIS WRITING: WHY, WHY DURABLE, MAIN RISK</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>Every position gets a written thesis: why this business, why its earnings are durable, what breaks it. Durability is the moat — ask every year whether it is widening or shrinking. If you cannot state it plainly, it is not in your circle.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">11:20</span>
+              <p class="seg-point">Your thesis is the two-minute explanation. If the honest reason is &#x27;the sucker is going up,&#x27; you do not have one.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=680" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 1999</span><span class="seg-watch">11:23</span>
+              <p class="seg-point">We look at individual businesses — not little items that wiggle around on paper with charts attached to them. The thesis is about the business.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=EyGwt5qVflY&amp;t=683" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 1999</span><span class="seg-watch">3:31:38</span>
+              <p class="seg-point">If you have a big enough moat, you do not need as much management. Rest the thesis on the business, not the boss.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=2i3j88ehTpQ&amp;t=12698" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2000</span><span class="seg-watch">In full video</span>
+              <p class="seg-point">Every business is an economic castle, and the job is to widen the moat every year. That annual question is the durability half of every thesis.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV investment show, 2002</span><span class="seg-watch">About 5:05</span>
+              <p class="seg-point">For growth stocks, write down a 10- or 20-year story and follow it. Then &#x27;should I sell?&#x27; becomes a checkable question: is the story still unfolding?</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=qZONsm6V9Mg&amp;t=305" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Podcast interview, 2025</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">The 1994 rule with one word added: know what you own, write down why you own it, and hold while the business case stays intact.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=YIlurDigZcY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Compiled meeting clips</span><span class="seg-watch">1:53</span>
+              <p class="seg-point">A complete worked thesis on one real holding: the &#x27;inevitables&#x27; (1:53) and owning a place in people&#x27;s minds (3:34) — brand, durability, and why it lasts, walked through on camera.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=2j4FVxjHsnw&amp;t=113" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Stock-picking consultation</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">A simple story for each investment, checked against earnings, the balance sheet, and margins — then monitored. The thesis is a working document, not a one-time pitch.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=cRMpgaBv-U4" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="module" id="module-15">
+        <h2 class="module-title">MODULE 15 — TEMPERAMENT &amp; LONG-TERM HOLDING</h2>
+        <div class="keys">
+          <h3>Key ideas</h3>
+          <p>The market transfers money from the active to the patient. Volatility is the real investor&#x27;s friend, not risk. The key organ in investing is the stomach, not the brain. The hard part is not finding great companies — it is sitting still afterward.</p>
+        </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">32:17</span>
+              <p class="seg-point">There is always something to worry about, and the key organ in your body in the stock market is your stomach — it is not the brain. The only math you need: add 8 and 8 and get reasonably close to 16.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1937" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">Declines are a known cost of admission on an unknown schedule: a 10 percent correction every couple of years. When they start, no one knows.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=AIBodH7s6Cs" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 1997</span><span class="seg-watch">40:17</span>
+              <p class="seg-point">Volatility is a huge plus to the real investor. A private business would never quote you a new price every day — the market&#x27;s daily offers are a gift to anyone who is not borrowed.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=RzGFP4n7zVE&amp;t=2417" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 1998</span><span class="seg-watch">58:52</span>
+              <p class="seg-point">We do not pay any attention to beta or any of that sort of thing. We are only interested in price and value. Market movements, by themselves, mean nothing.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=w2XK-j7deEQ&amp;t=3532" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2000</span><span class="seg-watch">10:13</span>
+              <p class="seg-point">In the short run the market is a voting machine; in the long run it is a weighing machine. Sooner or later the cash a business can produce governs its value — but it can take a long time.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU&amp;t=613" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Annual meeting, 2000</span><span class="seg-watch">In full video</span>
+              <p class="seg-point">Two ways to invest: keep rotating cheap stocks as they reach fair value — or find a few truly incredible companies, predict their future correctly, and then sit still and do nothing. The second is what is worth being good at.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV interview, c. 2007</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">If a 25 percent drop would make you sell, your allocation was already wrong. Set it by your stomach, honestly measured.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=f4-VA_PpWvA" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="sources" aria-label="Sources">
+        <h2>Sources — where the original videos live</h2>
+        <p class="lede">The clips in this course are cut from original recordings. The full originals
+        live in two free archives — anyone in Gibbs Capital, or anyone reviewing the course, can go
+        straight to them.</p>
+        <a class="source-card" href="https://buffett.cnbc.com" target="_blank" rel="noopener noreferrer">
+          <span class="source-name">CNBC Warren Buffett Archive</span>
+          <span class="source-desc">The source for the annual-meeting videos in this course: every
+          Berkshire Hathaway annual meeting since 1994, in full and free to watch, with interactive
+          transcripts synced to the video — click a line of the transcript to jump to that moment.</span>
+        </a>
+        <a class="source-card" href="https://www.c-span.org/video/" target="_blank" rel="noopener noreferrer">
+          <span class="source-name">C-SPAN Video Library</span>
+          <span class="source-desc">The source for the 1994 National Press Club speech used across
+          this course (C-SPAN program 60722-1, recorded October 8, 1994). The YouTube copy linked in
+          the course is a re-upload of this C-SPAN footage.</span>
+        </a>
+      </section>
+
+      <a class="backlink" href="gibbs-capital-hub.html">&larr; Back to the Gibbs Capital Hub</a>
+      <p class="foot">The numbers live in the sheet. The videos explain the why behind them.</p>
+    </main>
+  </body>
+</html>
