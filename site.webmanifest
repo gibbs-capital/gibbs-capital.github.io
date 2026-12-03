@@ -1,12 +1,1 @@
-{
-  "name": "Gibbs Capital Hub",
-  "short_name": "Gibbs Capital",
-  "start_url": ".",
-  "display": "standalone",
-  "background_color": "#081426",
-  "theme_color": "#0a1a30",
-  "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
-  ]
-}
+{"background_color":"#0d1b2e","description":"One tap to the Gibbs Capital stock sheet, videos, and the investing course.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icon-512.png","type":"image/png"}],"name":"Gibbs Capital","scope":"./","short_name":"Gibbs Capital","start_url":"./index.html","theme_color":"#0d1b2e"}
