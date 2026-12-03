@@ -334,10 +334,88 @@
       .gf-score { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--text); }
       .gf-close { margin: 0 0 12px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
 
+      html { scroll-behavior: smooth; }
+
+      .key-banner { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+      .key-banner b { color: var(--gold-bright); }
+      .key-earned-badge {
+        display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 999px;
+        border: 1px solid var(--gold); background: var(--gold); color: var(--bg-deep);
+        font-size: 11px; font-weight: 800; letter-spacing: 0.08em; vertical-align: 1px;
+      }
+      .key-earned-badge[hidden] { display: none !important; }
+
+      .kr-panel {
+        border: 1px solid var(--gold); border-radius: 14px;
+        background: linear-gradient(180deg, var(--icon-box), var(--bg-deep));
+        padding: 16px 18px 14px; margin-top: 12px;
+      }
+      .kr-panel h3 { margin: 0 0 6px; color: var(--gold-bright); letter-spacing: 0.03em; }
+      .kr-intro { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+      .kr-diamonds { display: flex; gap: 10px; margin: 2px 0 8px; align-items: center; }
+      .kr-dia {
+        flex: 0 0 auto; width: 11px; height: 11px; border-radius: 2px;
+        transform: rotate(45deg);
+        border: 1px solid var(--gold); background: rgba(216, 178, 74, 0.08);
+        box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.5);
+      }
+      .kr-dia.on { background: var(--gold); box-shadow: 0 0 8px rgba(216, 178, 74, 0.7); }
+      .kr-count { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+      .kr-rows { list-style: none; margin: 0; padding: 0; }
+      .kr-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(167, 188, 212, 0.14); }
+      .kr-row .kr-dia { width: 9px; height: 9px; }
+      .kr-what { flex: 1 1 auto; min-width: 0; }
+      .kr-name { display: block; font-size: 14px; font-weight: 700; color: var(--text); }
+      .kr-where { display: block; font-size: 12.5px; color: var(--muted); }
+      .kr-status { font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--gold-bright); white-space: nowrap; }
+      .kr-go { font-size: 12.5px; font-weight: 700; color: var(--gold-bright); text-decoration: none; white-space: nowrap; }
+      .kr-go:hover { text-decoration: underline; }
+      .kr-go[hidden] { display: none !important; }
+      .kr-ego { margin: 0 0 14px; }
+      .kr-ego-head { margin: 0 0 6px; font-size: 17px; font-weight: 900; letter-spacing: 0.1em; color: var(--gold-bright); }
+      .kr-ego-text { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--text); }
+
+      .kg-game {
+        border: 1px solid var(--tile-border); border-radius: 12px;
+        background: var(--icon-box); padding: 14px 16px; margin: 12px 0 14px;
+      }
+      .kg-game h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: var(--gold-bright); }
+      .kg-intro { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+      .kg-stage[hidden] { display: none !important; }
+      .kg-btn, .kg-opt, .kg-card {
+        font: inherit; cursor: pointer; font-weight: 700;
+        border: 1px solid var(--gold); background: transparent; color: var(--gold-bright);
+      }
+      .kg-btn { padding: 7px 18px; border-radius: 999px; font-size: 14px; }
+      .kg-btn:hover, .kg-opt:hover, .kg-card:hover { background: var(--tile-hover); }
+      .kg-progress { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+      .kg-prompt { margin: 0 0 12px; font-size: 14.5px; line-height: 1.55; color: var(--text); }
+      .kg-opts { display: flex; flex-direction: column; gap: 8px; }
+      .kg-opt { padding: 10px 14px; border-radius: 999px; font-size: 14.5px; }
+      .kg-card { text-align: left; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.5; color: var(--text); }
+      .kg-card b { color: var(--gold-bright); }
+      .kg-opt:disabled, .kg-card:disabled { opacity: 0.55; cursor: default; }
+      .kg-opt.right, .kg-card.right { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); opacity: 1; }
+      .kg-opt.wrong, .kg-card.wrong { border-color: #b0503c; color: #e0a08c; opacity: 1; }
+      .kg-card.right b { color: var(--bg-deep); }
+      .kg-verdict { margin: 12px 0 0; font-size: 15px; font-weight: 800; color: #e0a08c; }
+      .kg-verdict.good { color: var(--gold-bright); }
+      .kg-verdict:empty, .kg-feedback:empty { display: none; }
+      .kg-feedback { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--text); }
+      .kg-nextrow { margin: 12px 0 0; }
+      .kg-nextrow[hidden] { display: none !important; }
+      .kg-donetext { margin: 0 0 8px; font-size: 15px; font-weight: 800; line-height: 1.5; color: var(--gold-bright); }
+      .kg-lastkey { margin: 0 0 12px; font-size: 14.5px; line-height: 1.55; color: var(--text); }
+      .kg-lastkey[hidden] { display: none !important; }
+      .kg-lastkey a, .tc-keyline a, .gf-lastkey a { color: var(--gold-bright); font-weight: 700; }
+      .tc-keyline { margin: 12px 0 0; font-size: 15px; font-weight: 800; line-height: 1.5; color: var(--gold-bright); }
+      .gf-keyline { margin: 0 0 8px; font-size: 15px; font-weight: 800; line-height: 1.5; color: var(--gold-bright); }
+      .gf-keyline[hidden], .gf-lastkey[hidden] { display: none !important; }
+      .gf-lastkey { margin: 0 0 12px; font-size: 14.5px; line-height: 1.55; color: var(--text); }
       @media print {
         body { background: #fff; color: #000; }
         .wrap { max-width: none; padding: 0; }
-        .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .music-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game { display: none !important; }
+        .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .music-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego { display: none !important; }
         .module[hidden] { display: block !important; }
         .seg[hidden] { display: flex !important; }
         .adv-links[hidden] { display: block !important; }
@@ -417,11 +495,60 @@
         <h2>Advanced — the full videos</h2>
         <p class="lede">Every segment in this course is cut from one of these complete
         recordings. Open the full video when you want to go deeper than the segment.</p>
-        <div class="bb-game" id="bb-game">
+        <div class="kr-panel" id="kr-panel">
           <h3>Seven Keys to the Full Videos</h3>
-          <p class="bb-intro">The full videos are locked — and seven keys open them, one for each
-          building block, the foundation everything here stands on. Answer all seven
-          building blocks to earn the keys and unlock the deep end.</p>
+          <p class="kr-intro">The full videos are locked &mdash; and the keys aren&rsquo;t in one place. They&rsquo;re earned out in the course, one game at a time. Collect all seven.</p>
+          <div class="kr-diamonds" aria-hidden="true"><span class="kr-dia" data-kr-dia="circle"></span><span class="kr-dia" data-kr-dia="pe"></span><span class="kr-dia" data-kr-dia="cases"></span><span class="kr-dia" data-kr-dia="stories"></span><span class="kr-dia" data-kr-dia="sell"></span><span class="kr-dia" data-kr-dia="falls"></span><span class="kr-dia" data-kr-dia="capstone"></span></div>
+          <p class="kr-count" id="kr-count">0 of 7 keys collected</p>
+          <ul class="kr-rows">
+            <li class="kr-row">
+              <span class="kr-dia" data-kr-dia="circle" aria-hidden="true"></span>
+              <span class="kr-what"><span class="kr-name">Key 1 &mdash; The Circle</span><span class="kr-where">Module 0 &middot; Inside or Outside the Circle</span></span>
+              <span class="kr-status" data-kr-status="circle"></span>
+              <a class="kr-go" data-kr-go="circle" href="#game-circle">Go earn it &darr;</a>
+            </li>
+            <li class="kr-row">
+              <span class="kr-dia" data-kr-dia="pe" aria-hidden="true"></span>
+              <span class="kr-what"><span class="kr-name">Key 2 &mdash; The Value</span><span class="kr-where">Module 1 &middot; Cheap or Dear?</span></span>
+              <span class="kr-status" data-kr-status="pe"></span>
+              <a class="kr-go" data-kr-go="pe" href="#game-pe">Go earn it &darr;</a>
+            </li>
+            <li class="kr-row">
+              <span class="kr-dia" data-kr-dia="cases" aria-hidden="true"></span>
+              <span class="kr-what"><span class="kr-name">Key 3 &mdash; Margin of Safety</span><span class="kr-where">Module 3 &middot; The Three Cases game</span></span>
+              <span class="kr-status" data-kr-status="cases"></span>
+              <a class="kr-go" data-kr-go="cases" href="#game-cases">Go earn it &darr;</a>
+            </li>
+            <li class="kr-row">
+              <span class="kr-dia" data-kr-dia="stories" aria-hidden="true"></span>
+              <span class="kr-what"><span class="kr-name">Key 4 &mdash; Honest Managers</span><span class="kr-where">Module 6 &middot; Committed or Just Promising?</span></span>
+              <span class="kr-status" data-kr-status="stories"></span>
+              <a class="kr-go" data-kr-go="stories" href="#game-stories">Go earn it &darr;</a>
+            </li>
+            <li class="kr-row">
+              <span class="kr-dia" data-kr-dia="sell" aria-hidden="true"></span>
+              <span class="kr-what"><span class="kr-name">Key 5 &mdash; Knowing When to Sell</span><span class="kr-where">Module 11 &middot; Sell or Hold?</span></span>
+              <span class="kr-status" data-kr-status="sell"></span>
+              <a class="kr-go" data-kr-go="sell" href="#game-sell">Go earn it &darr;</a>
+            </li>
+            <li class="kr-row">
+              <span class="kr-dia" data-kr-dia="falls" aria-hidden="true"></span>
+              <span class="kr-what"><span class="kr-name">Key 6 &mdash; The Market</span><span class="kr-where">Module 13 &middot; The Great Falls</span></span>
+              <span class="kr-status" data-kr-status="falls"></span>
+              <a class="kr-go" data-kr-go="falls" href="#game-falls">Go earn it &darr;</a>
+            </li>
+            <li class="kr-row">
+              <span class="kr-dia" data-kr-dia="capstone" aria-hidden="true"></span>
+              <span class="kr-what"><span class="kr-name">Key 7 &mdash; The Capstone</span><span class="kr-where">Right below &middot; Name the seven building blocks</span></span>
+              <span class="kr-status" data-kr-status="capstone"></span>
+              <a class="kr-go" data-kr-go="capstone" href="#game-capstone">Go earn it &darr;</a>
+            </li>
+          </ul>
+        </div>
+        <div class="bb-game" id="bb-game">
+          <h3 id="game-capstone">Play it — the Capstone</h3>
+          <p class="key-banner">This game earns <b>Key 7 &mdash; The Capstone</b>. <span class="key-earned-badge" data-key-badge="capstone" hidden>&#10003; KEY EARNED</span></p>
+          <p class="bb-intro">The last key is the foundation itself: name all seven building blocks, one question each. The answers shuffle every run — and the other six keys are earned out in the modules.</p>
           <div class="bb-stage" id="bb-stage-start">
             <div class="bb-dots" aria-hidden="true"><span class="bb-dot"></span><span class="bb-dot"></span><span class="bb-dot"></span><span class="bb-dot"></span><span class="bb-dot"></span><span class="bb-dot"></span><span class="bb-dot"></span></div>
             <button type="button" class="bb-btn" id="bb-start">Start the game</button>
@@ -434,8 +561,17 @@
             <div class="bb-opts" id="bb-opts"></div>
             <p class="bb-msg" id="bb-msg" role="status"></p>
           </div>
+          <div class="bb-stage" id="bb-stage-done" hidden>
+            <p class="bb-win" id="bb-done-msg"></p>
+            <p class="bb-msg" id="bb-done-sub"></p>
+            <p><button type="button" class="bb-btn" id="bb-again">Play again</button></p>
+          </div>
         </div>
         <div class="adv-links" id="adv-links" hidden>
+        <div class="kr-ego" id="kr-ego">
+          <p class="kr-ego-head">ALL SEVEN KEYS</p>
+          <p class="kr-ego-text">And here&rsquo;s the honest truth: if you answered those questions truthfully &mdash; no guessing, no clicking through &mdash; you already think like an advanced investor. The full videos aren&rsquo;t the prize. They&rsquo;re just the deep end, and you already know how to swim.</p>
+        </div>
         <h3>Annual meetings</h3>
         <ul>
           <li><a href="https://www.youtube.com/watch?v=fjXZbW8ALRA" target="_blank" rel="noopener noreferrer">Annual meeting, 1994</a></li>
@@ -483,7 +619,6 @@
           <li><a href="https://www.youtube.com/watch?v=2j4FVxjHsnw" target="_blank" rel="noopener noreferrer">Compiled meeting clips</a></li>
           <li><a href="https://www.youtube.com/watch?v=-acgETxJxwo" target="_blank" rel="noopener noreferrer">Compiled interview clips</a></li>
         </ul>
-        <p class="bb-win" id="bb-win" hidden>ALL SEVEN KEYS. You named all seven building blocks — the full videos are unlocked. Enjoy the deep end.</p>
         <p class="bb-lock-row"><button type="button" class="bb-lock" id="bb-lock">Lock it again</button></p>
         </div>
       </aside>
@@ -559,6 +694,27 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=YIlurDigZcY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
         </ul>
+        <div class="kg-game" id="game-circle" data-kg="circle">
+          <h3>Play it — Inside or Outside the Circle</h3>
+          <p class="key-banner">This game earns <b>Key 1 &mdash; The Circle</b>. <span class="key-earned-badge" data-key-badge="circle" hidden>&#10003; KEY EARNED</span></p>
+          <p class="kg-intro">Four businesses. For each one, ask the only question that matters: could you explain, in plain words, how it makes money? Yes &mdash; it&rsquo;s inside your circle. No &mdash; it&rsquo;s outside, however exciting it sounds.</p>
+          <div class="kg-stage kg-start">
+            <button type="button" class="kg-btn kg-start-btn">Start</button>
+          </div>
+          <div class="kg-stage kg-play" hidden>
+            <p class="kg-progress"></p>
+            <p class="kg-prompt"></p>
+            <div class="kg-opts"></div>
+            <p class="kg-verdict"></p>
+            <p class="kg-feedback"></p>
+            <p class="kg-nextrow" hidden><button type="button" class="kg-btn kg-next">Next</button></p>
+          </div>
+          <div class="kg-stage kg-done" hidden>
+            <p class="kg-donetext"></p>
+            <p class="kg-lastkey" hidden></p>
+            <button type="button" class="kg-btn kg-again">Play again</button>
+          </div>
+        </div>
       </section>
 
       <section class="module" id="module-1">
@@ -613,6 +769,27 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=MkRzqcbaisc" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
         </ul>
+        <div class="kg-game" id="game-pe" data-kg="pe">
+          <h3>Play it — Cheap or Dear?</h3>
+          <p class="key-banner">This game earns <b>Key 2 &mdash; The Value</b>. <span class="key-earned-badge" data-key-badge="pe" hidden>&#10003; KEY EARNED</span></p>
+          <p class="kg-intro">Three matchups. In each one, pick the cheaper company to own &mdash; cheap meaning earnings per dollar of price, with the debt counted, the way this module&rsquo;s formula does it.</p>
+          <div class="kg-stage kg-start">
+            <button type="button" class="kg-btn kg-start-btn">Start</button>
+          </div>
+          <div class="kg-stage kg-play" hidden>
+            <p class="kg-progress"></p>
+            <p class="kg-prompt"></p>
+            <div class="kg-opts"></div>
+            <p class="kg-verdict"></p>
+            <p class="kg-feedback"></p>
+            <p class="kg-nextrow" hidden><button type="button" class="kg-btn kg-next">Next</button></p>
+          </div>
+          <div class="kg-stage kg-done" hidden>
+            <p class="kg-donetext"></p>
+            <p class="kg-lastkey" hidden></p>
+            <button type="button" class="kg-btn kg-again">Play again</button>
+          </div>
+        </div>
       </section>
 
       <section class="module" id="module-2">
@@ -694,7 +871,8 @@
           </li>
         </ul>
         <div class="tc-game" id="tc-game">
-          <h3>Play it — the Three Cases game</h3>
+          <h3 id="game-cases">Play it — the Three Cases game</h3>
+          <p class="key-banner">This game earns <b>Key 3 &mdash; Margin of Safety</b>. <span class="key-earned-badge" data-key-badge="cases" hidden>&#10003; KEY EARNED</span></p>
           <p class="tc-intro">Pick a company. For each case — bear, base, bull — pick the earnings per share four years out, then the multiple the market will pay for them. The two rules from the bubble above decide the verdict: the base case must clear about 20% a year, and the bear case must not lose money.</p>
           <div class="tc-picker" id="tc-picker"></div>
           <div class="tc-stage" id="tc-stage" hidden>
@@ -885,6 +1063,27 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=U-6fv09KCDw" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
         </ul>
+        <div class="kg-game" id="game-stories" data-kg="stories">
+          <h3>Play it — Committed or Just Promising?</h3>
+          <p class="key-banner">This game earns <b>Key 4 &mdash; Honest Managers</b>. <span class="key-earned-badge" data-key-badge="stories" hidden>&#10003; KEY EARNED</span></p>
+          <p class="kg-intro">Three things managers said on the record. Sort each one: committed evidence &mdash; already done, with numbers you could check &mdash; or just a promise about the future?</p>
+          <div class="kg-stage kg-start">
+            <button type="button" class="kg-btn kg-start-btn">Start</button>
+          </div>
+          <div class="kg-stage kg-play" hidden>
+            <p class="kg-progress"></p>
+            <p class="kg-prompt"></p>
+            <div class="kg-opts"></div>
+            <p class="kg-verdict"></p>
+            <p class="kg-feedback"></p>
+            <p class="kg-nextrow" hidden><button type="button" class="kg-btn kg-next">Next</button></p>
+          </div>
+          <div class="kg-stage kg-done" hidden>
+            <p class="kg-donetext"></p>
+            <p class="kg-lastkey" hidden></p>
+            <button type="button" class="kg-btn kg-again">Play again</button>
+          </div>
+        </div>
       </section>
 
       <section class="module" id="module-7">
@@ -1164,6 +1363,27 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=2j4FVxjHsnw&amp;t=6" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
         </ul>
+        <div class="kg-game" id="game-sell" data-kg="sell">
+          <h3>Play it — Sell or Hold?</h3>
+          <p class="key-banner">This game earns <b>Key 5 &mdash; Knowing When to Sell</b>. <span class="key-earned-badge" data-key-badge="sell" hidden>&#10003; KEY EARNED</span></p>
+          <p class="kg-intro">Five situations. For each one: sell, or hold? This module&rsquo;s rule decides &mdash; sell when your reason for owning it is gone, or when you were wrong. Not when the price merely moves.</p>
+          <div class="kg-stage kg-start">
+            <button type="button" class="kg-btn kg-start-btn">Start</button>
+          </div>
+          <div class="kg-stage kg-play" hidden>
+            <p class="kg-progress"></p>
+            <p class="kg-prompt"></p>
+            <div class="kg-opts"></div>
+            <p class="kg-verdict"></p>
+            <p class="kg-feedback"></p>
+            <p class="kg-nextrow" hidden><button type="button" class="kg-btn kg-next">Next</button></p>
+          </div>
+          <div class="kg-stage kg-done" hidden>
+            <p class="kg-donetext"></p>
+            <p class="kg-lastkey" hidden></p>
+            <button type="button" class="kg-btn kg-again">Play again</button>
+          </div>
+        </div>
       </section>
 
       <section class="module" id="module-12">
@@ -1290,7 +1510,8 @@
           </li>
         </ul>
         <div class="gf-game" id="gf-game">
-          <h3>Play it — The Great Falls</h3>
+          <h3 id="game-falls">Play it — The Great Falls</h3>
+          <p class="key-banner">This game earns <b>Key 6 &mdash; The Market</b>. <span class="key-earned-badge" data-key-badge="falls" hidden>&#10003; KEY EARNED</span></p>
           <p class="gf-intro">Ten times the market fell off a cliff. Each round gives you the scene — the fear, the headlines, the size of the fall. Name the fall.</p>
           <div class="gf-stage" id="gf-stage-start">
             <button type="button" class="gf-btn" id="gf-start">Start</button>
@@ -1310,6 +1531,8 @@
           <div class="gf-stage" id="gf-stage-done" hidden>
             <p class="gf-score" id="gf-score"></p>
             <p class="gf-close">Every one of those falls felt like the end of the world while it was happening. Every one of them ended. The building blocks are how you behave while it&rsquo;s falling.</p>
+            <p class="gf-keyline" id="gf-keyline" hidden></p>
+            <p class="gf-lastkey" id="gf-lastkey" hidden></p>
             <button type="button" class="gf-btn" id="gf-again">Play again</button>
           </div>
         </div>
@@ -1588,51 +1811,152 @@
       })();
 
       (function () {
-        var UNLOCK_KEY = 'gibbsAdvancedUnlocked';
+        var STORE_KEY = 'gibbsKeys';
+        var OLD_KEY = 'gibbsAdvancedUnlocked';
+        var IDS = ['circle', 'pe', 'cases', 'stories', 'sell', 'falls', 'capstone'];
+        var keys = {};
+        IDS.forEach(function (id) { keys[id] = false; });
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw) || {};
+            IDS.forEach(function (id) { keys[id] = !!parsed[id]; });
+          } else if (localStorage.getItem(OLD_KEY) === '1') {
+            keys.capstone = true;
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(keys)); } catch (e) {}
+          }
+        } catch (e) {}
+        var listeners = [];
+        function save() {
+          try { localStorage.setItem(STORE_KEY, JSON.stringify(keys)); } catch (e) {}
+        }
+        function count() {
+          var n = 0;
+          IDS.forEach(function (id) { if (keys[id]) { n++; } });
+          return n;
+        }
+        function renderBadges() {
+          document.querySelectorAll('[data-key-badge]').forEach(function (el) {
+            el.hidden = !keys[el.getAttribute('data-key-badge')];
+          });
+        }
+        function notify() {
+          renderBadges();
+          listeners.forEach(function (fn) { fn(); });
+        }
+        function strike(ctx, freq, at, vol, dec) {
+          var partials = [[1, 1], [2.71, 0.42], [5.43, 0.16]];
+          partials.forEach(function (p) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            var t = ctx.currentTime + at;
+            osc.type = 'sine';
+            osc.frequency.value = freq * p[0];
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(Math.max(vol * p[1], 0.0002), t + 0.004);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + dec + 0.05);
+          });
+        }
+        function playKeysFall() {
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) { return; }
+            var ctx = new AC();
+            if (ctx.state === 'suspended' && ctx.resume) { ctx.resume(); }
+            var OFF = [0, .045, .095, .14, .20, .255, .325, .385, .455, .535, .615, .705, .815, .955, 1.13, 1.36];
+            var FRQ = [6200, 5400, 6900, 4950, 5950, 4350, 5650, 4750, 5250, 3950, 4650, 4150, 3750, 3450, 2950, 2500];
+            var VOL = [.16, .12, .17, .11, .15, .10, .14, .11, .13, .09, .12, .09, .10, .08, .09, .07];
+            OFF.forEach(function (off, i) { strike(ctx, FRQ[i], off, VOL[i], i < 10 ? 0.09 : 0.17); });
+            strike(ctx, 1800, 1.62, 0.05, 0.28);
+          } catch (e) {}
+        }
+        window.GibbsKeys = {
+          ids: IDS.slice(),
+          has: function (id) { return !!keys[id]; },
+          count: count,
+          all: function () { return count() === IDS.length; },
+          snapshot: function () {
+            var out = {};
+            IDS.forEach(function (id) { out[id] = !!keys[id]; });
+            return out;
+          },
+          award: function (id) {
+            if (keys[id]) {
+              return { firstTime: false, lastKey: false, all: count() === IDS.length, count: count() };
+            }
+            keys[id] = true;
+            save();
+            var res = { firstTime: true, lastKey: count() === IDS.length, all: count() === IDS.length, count: count() };
+            if (res.lastKey) { playKeysFall(); }
+            notify();
+            return res;
+          },
+          clear: function () {
+            IDS.forEach(function (id) { keys[id] = false; });
+            try {
+              localStorage.removeItem(STORE_KEY);
+              localStorage.removeItem(OLD_KEY);
+            } catch (e) {}
+            notify();
+          },
+          onChange: function (fn) { listeners.push(fn); }
+        };
+        renderBadges();
+      })();
+
+      (function () {
         var game = document.getElementById('bb-game');
         var links = document.getElementById('adv-links');
         if (!game || !links) { return; }
         var startStage = document.getElementById('bb-stage-start');
         var quizStage = document.getElementById('bb-stage-quiz');
+        var doneStage = document.getElementById('bb-stage-done');
         var startBtn = document.getElementById('bb-start');
+        var againBtn = document.getElementById('bb-again');
         var progressEl = document.getElementById('bb-progress');
         var dotsEl = document.getElementById('bb-dots');
         var blockEl = document.getElementById('bb-block');
         var qEl = document.getElementById('bb-q');
         var optsEl = document.getElementById('bb-opts');
         var msgEl = document.getElementById('bb-msg');
-        var winEl = document.getElementById('bb-win');
+        var doneMsg = document.getElementById('bb-done-msg');
+        var doneSub = document.getElementById('bb-done-sub');
         var lockBtn = document.getElementById('bb-lock');
+        var krCount = document.getElementById('kr-count');
 
         var QUESTIONS = [
-          { block: 'Building block 1 \u2014 The price you pay',
-            q: 'Finish Buffett\u2019s sentence: \u201CPrice is what you pay. Value is what you\u2026\u201D',
+          { block: 'Building block 1 — The price you pay',
+            q: 'Finish Buffett’s sentence: “Price is what you pay. Value is what you…”',
             opts: ['get', 'borrow', 'advertise'], correct: 0,
-            hint: 'Module 2 \u2014 Trailing vs Forward: Conservative Valuation' },
-          { block: 'Building block 2 \u2014 The value you get',
-            q: 'Before buying a stock, what\u2019s the first job?',
-            opts: ['Work out what the business is actually worth', 'See what the stock did last week', 'Find out what\u2019s hot right now'], correct: 0,
-            hint: 'Module 1 \u2014 The Debt-Adjusted P/E Formula' },
-          { block: 'Building block 3 \u2014 Margin of safety',
-            q: 'A margin of safety means\u2026',
-            opts: ['Buying well below what you think it\u2019s worth, so being wrong doesn\u2019t wipe you out', 'A guarantee the stock won\u2019t go down', 'Buying extra shares just in case'], correct: 0,
-            hint: 'Module 3 \u2014 Three Cases (Bear / Base / Bull) & the Downside Rule' },
-          { block: 'Building block 4 \u2014 Good companies with honest managers',
+            hint: 'Module 2 — Trailing vs Forward: Conservative Valuation' },
+          { block: 'Building block 2 — The value you get',
+            q: 'Before buying a stock, what’s the first job?',
+            opts: ['Work out what the business is actually worth', 'See what the stock did last week', 'Find out what’s hot right now'], correct: 0,
+            hint: 'Module 1 — The Debt-Adjusted P/E Formula' },
+          { block: 'Building block 3 — Margin of safety',
+            q: 'A margin of safety means…',
+            opts: ['Buying well below what you think it’s worth, so being wrong doesn’t wipe you out', 'A guarantee the stock won’t go down', 'Buying extra shares just in case'], correct: 0,
+            hint: 'Module 3 — Three Cases (Bear / Base / Bull) & the Downside Rule' },
+          { block: 'Building block 4 — Good companies with honest managers',
             q: 'Which one fits the building blocks?',
             opts: ['A wonderful company run by honest managers', 'An exciting story a friend tipped you on', 'The cheapest stock on the screen'], correct: 0,
-            hint: 'Module 6 \u2014 Earnings Stories: Committed Evidence vs Hype' },
-          { block: 'Building block 5 \u2014 Knowing what you own',
-            q: 'Knowing what you own means\u2026',
+            hint: 'Module 6 — Earnings Stories: Committed Evidence vs Hype' },
+          { block: 'Building block 5 — Knowing what you own',
+            q: 'Knowing what you own means…',
             opts: ['You can explain in plain words how the business makes money', 'You check its price every day', 'You once bought it at a low price'], correct: 0,
-            hint: 'Module 0 \u2014 Circle of Competence' },
-          { block: 'Building block 6 \u2014 Not letting the stock market scare you \u2014 letting it instruct you',
-            q: 'When the market falls hard, the building-block response is\u2026',
-            opts: ['Don\u2019t let it scare you \u2014 let it instruct you: check the business, not your feelings', 'Sell first and ask questions later', 'Buy whatever fell the most, no questions asked'], correct: 0,
-            hint: 'Module 13 \u2014 Sentiment & Overreaction Sell-Offs (Fear & Greed)' },
-          { block: 'Building block 7 \u2014 Knowing when to sell',
-            q: 'Knowing when to sell means selling when\u2026',
+            hint: 'Module 0 — Circle of Competence' },
+          { block: 'Building block 6 — Not letting the stock market scare you — letting it instruct you',
+            q: 'When the market falls hard, the building-block response is…',
+            opts: ['Don’t let it scare you — let it instruct you: check the business, not your feelings', 'Sell first and ask questions later', 'Buy whatever fell the most, no questions asked'], correct: 0,
+            hint: 'Module 13 — Sentiment & Overreaction Sell-Offs (Fear & Greed)' },
+          { block: 'Building block 7 — Knowing when to sell',
+            q: 'Knowing when to sell means selling when…',
             opts: ['Your reason for owning it is gone, or you realize you were wrong', 'The price dips for a week', 'A scary headline shows up'], correct: 0,
-            hint: 'Module 11 \u2014 Sell Rules / When to Exit' }
+            hint: 'Module 11 — Sell Rules / When to Exit' }
         ];
 
         var idx = 0;
@@ -1653,20 +1977,23 @@
           runOrder = QUESTIONS.map(shuffledEntries);
         }
 
-        function isUnlocked() {
-          try { return localStorage.getItem(UNLOCK_KEY) === '1'; } catch (e) { return false; }
-        }
-        function showLocked() {
-          links.hidden = true;
-          game.hidden = false;
-          startStage.hidden = false;
-          quizStage.hidden = true;
-          if (winEl) { winEl.hidden = true; }
-        }
-        function showUnlocked(justWon) {
-          game.hidden = true;
-          links.hidden = false;
-          if (winEl) { winEl.hidden = !justWon; }
+        function renderAdvanced() {
+          var all = window.GibbsKeys ? GibbsKeys.all() : false;
+          links.hidden = !all;
+          game.hidden = all;
+          if (window.GibbsKeys) {
+            var snap = GibbsKeys.snapshot();
+            document.querySelectorAll('[data-kr-dia]').forEach(function (el) {
+              el.classList.toggle('on', !!snap[el.getAttribute('data-kr-dia')]);
+            });
+            document.querySelectorAll('[data-kr-status]').forEach(function (el) {
+              el.textContent = snap[el.getAttribute('data-kr-status')] ? 'EARNED' : '';
+            });
+            document.querySelectorAll('[data-kr-go]').forEach(function (el) {
+              el.hidden = !!snap[el.getAttribute('data-kr-go')];
+            });
+            if (krCount) { krCount.textContent = GibbsKeys.count() + ' of 7 keys collected'; }
+          }
         }
         function renderDots() {
           dotsEl.innerHTML = '';
@@ -1682,7 +2009,7 @@
           progressEl.textContent = 'Key ' + (idx + 1) + ' of ' + QUESTIONS.length;
           renderDots();
           var keyName = item.block;
-          var keySep = keyName.indexOf('\u2014 ');
+          var keySep = keyName.indexOf('— ');
           if (keySep >= 0) { keyName = keyName.slice(keySep + 2); }
           blockEl.textContent = keyName;
           qEl.textContent = item.q;
@@ -1707,8 +2034,8 @@
             btn.classList.add('right');
             optsEl.querySelectorAll('.bb-opt').forEach(function (b) { b.disabled = true; });
             msgEl.textContent = idx + 1 === QUESTIONS.length
-              ? 'Key earned \u2014 that was the last one\u2026'
-              : 'Key earned. On to the next key\u2026';
+              ? 'Key earned — that was the last one…'
+              : 'Key earned. On to the next key…';
             msgEl.className = 'bb-msg good';
             idx++;
             renderDots();
@@ -1721,26 +2048,52 @@
           }
         }
         function finish() {
-          try { localStorage.setItem(UNLOCK_KEY, '1'); } catch (e) {}
-          showUnlocked(true);
+          var res = window.GibbsKeys
+            ? GibbsKeys.award('capstone')
+            : { firstTime: false, lastKey: false, all: false, count: 0 };
+          quizStage.hidden = true;
+          if (doneStage) {
+            doneStage.hidden = false;
+            doneMsg.textContent = res.firstTime
+              ? 'Key earned — The Capstone.'
+              : 'You already hold the Capstone key.';
+            if (res.lastKey) {
+              doneSub.textContent = 'That was the last key — the full videos are unlocked, just below.';
+            } else if (res.all) {
+              doneSub.textContent = 'All seven keys collected — the full videos are unlocked, just below.';
+            } else {
+              doneSub.textContent = 'That\u2019s ' + res.count + ' of 7 keys. The rest are earned in the module games — the key ring above shows where.';
+            }
+          }
         }
         if (startBtn) {
           startBtn.addEventListener('click', function () {
             idx = 0;
             newGame();
             startStage.hidden = true;
+            if (doneStage) { doneStage.hidden = true; }
             quizStage.hidden = false;
             renderQuestion();
           });
         }
-        if (lockBtn) {
-          lockBtn.addEventListener('click', function () {
-            try { localStorage.removeItem(UNLOCK_KEY); } catch (e) {}
-            idx = 0;
-            showLocked();
+        if (againBtn) {
+          againBtn.addEventListener('click', function () {
+            if (doneStage) { doneStage.hidden = true; }
+            quizStage.hidden = true;
+            startStage.hidden = false;
           });
         }
-        if (isUnlocked()) { showUnlocked(false); } else { showLocked(); }
+        if (lockBtn) {
+          lockBtn.addEventListener('click', function () {
+            if (window.GibbsKeys) { GibbsKeys.clear(); }
+            idx = 0;
+            quizStage.hidden = true;
+            if (doneStage) { doneStage.hidden = true; }
+            startStage.hidden = false;
+          });
+        }
+        if (window.GibbsKeys) { GibbsKeys.onChange(renderAdvanced); }
+        renderAdvanced();
       })();
 
       (function () {
@@ -1979,6 +2332,19 @@
               '. A bear case that friendly isn\u2019t protecting anybody.';
             afterEl.appendChild(c1);
           }
+          var kres = window.GibbsKeys ? GibbsKeys.award('cases') : null;
+          if (kres && kres.firstTime) {
+            var kp = document.createElement('p');
+            kp.className = 'tc-keyline';
+            kp.textContent = 'Key earned — Margin of Safety.';
+            afterEl.appendChild(kp);
+          }
+          if (kres && kres.lastKey) {
+            var kl = document.createElement('p');
+            kl.className = 'tc-keyline';
+            kl.innerHTML = 'That was the last key — the full videos are unlocked. <a href="#kr-panel">See them &uarr;</a>';
+            afterEl.appendChild(kl);
+          }
           var actions = document.createElement('div');
           actions.className = 'tc-actions';
           var again = document.createElement('button');
@@ -2129,6 +2495,25 @@
           quizStage.hidden = true;
           doneStage.hidden = false;
           scoreEl.textContent = 'You called ' + score + ' of ' + ROUNDS.length + '.';
+          var keylineEl = document.getElementById('gf-keyline');
+          var lastkeyEl = document.getElementById('gf-lastkey');
+          var res = window.GibbsKeys ? GibbsKeys.award('falls') : null;
+          if (keylineEl) {
+            if (res && res.firstTime) {
+              keylineEl.textContent = 'Key earned — The Market.';
+              keylineEl.hidden = false;
+            } else {
+              keylineEl.hidden = true;
+            }
+          }
+          if (lastkeyEl) {
+            if (res && res.lastKey) {
+              lastkeyEl.innerHTML = 'That was the last key — the full videos are unlocked. <a href="#kr-panel">See them &uarr;</a>';
+              lastkeyEl.hidden = false;
+            } else {
+              lastkeyEl.hidden = true;
+            }
+          }
         }
         if (startBtn) {
           startBtn.addEventListener('click', function () {
@@ -2154,6 +2539,201 @@
             startStage.hidden = false;
           });
         }
+      })();
+      (function () {
+        if (!window.GibbsKeys) { return; }
+        var GAMES = {
+          circle: {
+            keyName: 'The Circle',
+            progressWord: 'Business',
+            type: 'sort',
+            labels: ['Inside', 'Outside'],
+            short: ['Inside', 'Outside'],
+            items: [
+              { text: 'The mobile welding and repair business you run yourself — you know the customers, the costs, and the work.',
+                correct: 0,
+                fb: 'Inside. You can explain exactly how it makes money and what could go wrong. That’s the whole test.' },
+              { text: 'A biotech startup with one drug still in trials. A coworker says it’s about to pop.',
+                correct: 1,
+                fb: 'Outside. You can’t explain how it makes money or what the drug is worth. A tip is not a circle.' },
+              { text: 'A local bank you’ve used for twenty years. You could walk someone through how it earns on its loans.',
+                correct: 0,
+                fb: 'Inside. Boring is fine — understanding is the requirement, not excitement.' },
+              { text: 'A crypto-mining company with a slick video, celebrity backers, and very big promises.',
+                correct: 1,
+                fb: 'Outside. If the pitch is doing the explaining, you don’t understand it — you’re just excited by it.' }
+            ]
+          },
+          pe: {
+            keyName: 'The Value',
+            progressWord: 'Matchup',
+            type: 'cards',
+            question: 'Which company is cheaper to own?',
+            items: [
+              { a: 'Price $50 · Earns $5 a share · No debt',
+                b: 'Price $30 · Earns $2 a share · No debt',
+                correct: 0,
+                fb: 'A is cheaper: 10× earnings beats 15× — even though B’s sticker price is lower. Cheap is earnings per dollar, not the price tag.' },
+              { a: 'Price $40 · Earns $4 a share · Heavy debt',
+                b: 'Price $44 · Earns $4 a share · No debt, cash in the bank',
+                correct: 1,
+                fb: 'Same earnings — but A’s debt rides along with your shares. Add the debt back, the way Jeremy’s formula does, and B is the cheaper buy.' },
+              { a: 'Price $100 · Earns $2 a share · No debt',
+                b: 'Price $25 · Earns $2.50 a share · Small debt',
+                correct: 1,
+                fb: 'A costs 50× earnings. B costs about 10× even after counting its small debt. Not close.' }
+            ]
+          },
+          stories: {
+            keyName: 'Honest Managers',
+            progressWord: 'Quote',
+            type: 'sort',
+            labels: ['Committed', 'Just a promise'],
+            short: ['Committed', 'Just a promise'],
+            items: [
+              { text: 'CEO: “This year we bought back 4% of our shares and raised the dividend. It’s done — it’s in the filings.”',
+                correct: 0,
+                fb: 'Committed. Past tense, real numbers, and you could check it. That’s evidence.' },
+              { text: 'CEO: “We are positioned to disrupt a trillion-dollar market.”',
+                correct: 1,
+                fb: 'Just a promise. No numbers, nothing done yet — a story about the future.' },
+              { text: 'CEO: “Our new plant opened in March and is already running at 80% capacity.”',
+                correct: 0,
+                fb: 'Committed. It already happened, and it can be verified. Stories get believed when they’ve already come true.' }
+            ]
+          },
+          sell: {
+            keyName: 'Knowing When to Sell',
+            progressWord: 'Situation',
+            type: 'sort',
+            labels: ['Sell', 'Hold'],
+            short: ['Sell', 'Hold'],
+            items: [
+              { text: 'You bought a steady tool company for its cash earnings. This year it loaded up on debt to buy a flashy competitor you don’t understand.',
+                correct: 0,
+                fb: 'Your reason for owning it is gone — the business you bought isn’t the business anymore. Sell.' },
+              { text: 'Your stock drops 18% in a month. The whole market fell; the company’s own earnings report was fine and nothing about the business changed.',
+                correct: 1,
+                fb: 'Price moved; the business didn’t. That’s the market instructing you, not a sell signal.' },
+              { text: 'You realize the earnings you counted on were one-time gains, not the real business. You were wrong about how it makes money.',
+                correct: 0,
+                fb: 'You were wrong. Admitting it early is the cheapest tuition there is.' },
+              { text: 'A scary headline about the company’s industry trends all day. The company’s numbers, debt, and customers are unchanged.',
+                correct: 1,
+                fb: 'Headlines aren’t a thesis. Nothing you own changed.' },
+              { text: 'The price has run to five times what you figured the business is worth, and buyers are paying for a perfect future.',
+                correct: 0,
+                fb: 'At five times your value, the margin of safety is gone and the story is doing the pricing. Take the win.' }
+            ]
+          }
+        };
+
+        function initGame(panel) {
+          var id = panel.getAttribute('data-kg');
+          var cfg = GAMES[id];
+          if (!cfg) { return; }
+          var startStage = panel.querySelector('.kg-start');
+          var playStage = panel.querySelector('.kg-play');
+          var doneStage = panel.querySelector('.kg-done');
+          var progressEl = panel.querySelector('.kg-progress');
+          var promptEl = panel.querySelector('.kg-prompt');
+          var optsEl = panel.querySelector('.kg-opts');
+          var verdictEl = panel.querySelector('.kg-verdict');
+          var fbEl = panel.querySelector('.kg-feedback');
+          var nextRow = panel.querySelector('.kg-nextrow');
+          var nextBtn = panel.querySelector('.kg-next');
+          var doneText = panel.querySelector('.kg-donetext');
+          var lastKeyEl = panel.querySelector('.kg-lastkey');
+          var idx = 0;
+          var answered = false;
+
+          function renderItem() {
+            answered = false;
+            var item = cfg.items[idx];
+            progressEl.textContent = cfg.progressWord + ' ' + (idx + 1) + ' of ' + cfg.items.length;
+            promptEl.textContent = cfg.question ? cfg.question : item.text;
+            verdictEl.textContent = '';
+            verdictEl.className = 'kg-verdict';
+            fbEl.textContent = '';
+            nextRow.hidden = true;
+            optsEl.innerHTML = '';
+            var labels = cfg.type === 'cards' ? [item.a, item.b] : cfg.labels;
+            labels.forEach(function (label, i) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = cfg.type === 'cards' ? 'kg-card' : 'kg-opt';
+              if (cfg.type === 'cards') {
+                var nm = document.createElement('b');
+                nm.textContent = i === 0 ? 'Company A' : 'Company B';
+                b.appendChild(nm);
+                b.appendChild(document.createElement('br'));
+                b.appendChild(document.createTextNode(label));
+              } else {
+                b.textContent = label;
+              }
+              b.addEventListener('click', function () { pick(i); });
+              optsEl.appendChild(b);
+            });
+          }
+          function pick(i) {
+            if (answered) { return; }
+            answered = true;
+            var item = cfg.items[idx];
+            var right = i === item.correct;
+            optsEl.querySelectorAll('button').forEach(function (b, bi) {
+              b.disabled = true;
+              if (bi === item.correct) { b.classList.add('right'); }
+              else if (bi === i) { b.classList.add('wrong'); }
+            });
+            var correctLabel = cfg.type === 'cards'
+              ? (item.correct === 0 ? 'Company A' : 'Company B')
+              : cfg.short[item.correct];
+            verdictEl.textContent = right ? 'That’s the one.' : 'It was ' + correctLabel + '.';
+            verdictEl.className = 'kg-verdict' + (right ? ' good' : '');
+            fbEl.textContent = item.fb;
+            nextBtn.textContent = idx + 1 === cfg.items.length ? 'Finish' : 'Next';
+            nextRow.hidden = false;
+          }
+          function complete() {
+            playStage.hidden = true;
+            doneStage.hidden = false;
+            var res = GibbsKeys.award(id);
+            doneText.textContent = res.firstTime
+              ? 'Key earned — ' + cfg.keyName + '.'
+              : 'Key already earned — ' + cfg.keyName + '. It stays on your ring.';
+            if (res.lastKey) {
+              lastKeyEl.innerHTML = 'That was the last key — the full videos are unlocked. <a href="#kr-panel">See them &uarr;</a>';
+              lastKeyEl.hidden = false;
+            } else {
+              lastKeyEl.hidden = true;
+            }
+          }
+          var startBtn = panel.querySelector('.kg-start-btn');
+          if (startBtn) {
+            startBtn.addEventListener('click', function () {
+              idx = 0;
+              startStage.hidden = true;
+              doneStage.hidden = true;
+              playStage.hidden = false;
+              renderItem();
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener('click', function () {
+              idx++;
+              if (idx >= cfg.items.length) { complete(); } else { renderItem(); }
+            });
+          }
+          var againBtn = panel.querySelector('.kg-again');
+          if (againBtn) {
+            againBtn.addEventListener('click', function () {
+              doneStage.hidden = true;
+              playStage.hidden = true;
+              startStage.hidden = false;
+            });
+          }
+        }
+        document.querySelectorAll('.kg-game').forEach(initGame);
       })();
     </script>
   </body>
