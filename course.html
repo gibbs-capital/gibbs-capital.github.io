@@ -1416,6 +1416,21 @@
 
         var idx = 0;
         var advancing = false;
+        var runOrder = [];
+
+        function shuffledEntries(item) {
+          var entries = item.opts.map(function (text, i) {
+            return { text: text, right: i === item.correct };
+          });
+          for (var i = entries.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = entries[i]; entries[i] = entries[j]; entries[j] = t;
+          }
+          return entries;
+        }
+        function newGame() {
+          runOrder = QUESTIONS.map(shuffledEntries);
+        }
 
         function isUnlocked() {
           try { return localStorage.getItem(UNLOCK_KEY) === '1'; } catch (e) { return false; }
@@ -1450,19 +1465,20 @@
           msgEl.textContent = '';
           msgEl.className = 'bb-msg';
           optsEl.innerHTML = '';
-          item.opts.forEach(function (text, i) {
+          var entries = runOrder[idx] || shuffledEntries(item);
+          entries.forEach(function (entry) {
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'bb-opt';
-            b.textContent = text;
-            b.addEventListener('click', function () { answer(i, b); });
+            b.textContent = entry.text;
+            b.addEventListener('click', function () { answer(entry, b); });
             optsEl.appendChild(b);
           });
         }
-        function answer(i, btn) {
+        function answer(entry, btn) {
           if (advancing) { return; }
           var item = QUESTIONS[idx];
-          if (i === item.correct) {
+          if (entry.right) {
             advancing = true;
             btn.classList.add('right');
             optsEl.querySelectorAll('.bb-opt').forEach(function (b) { b.disabled = true; });
@@ -1487,6 +1503,7 @@
         if (startBtn) {
           startBtn.addEventListener('click', function () {
             idx = 0;
+            newGame();
             startStage.hidden = true;
             quizStage.hidden = false;
             renderQuestion();
