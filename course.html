@@ -151,6 +151,7 @@
       .sources { margin-top: 22px; }
       .sources h2 { font-size: 20px; font-weight: 800; color: var(--gold-bright); margin: 0 0 6px; }
       .sources .lede { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0 0 12px; }
+      .sources-lock { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0 0 12px; }
       .source-card {
         display: block; background: var(--tile); border: 1px solid var(--tile-border);
         border-radius: var(--radius-tile); padding: 16px 20px; margin-top: 12px;
@@ -219,7 +220,7 @@
       .egg-btn.ghost { background: transparent; border-color: var(--tile-border); color: var(--muted); }
       .egg-btn.ghost:hover { background: var(--tile-hover); color: var(--text); }
 
-      .adv-links[hidden], .bb-stage[hidden], .bb-game[hidden] { display: none !important; }
+      .adv-links[hidden], .bb-stage[hidden], .bb-game[hidden], .sources-links[hidden], .sources-lock[hidden] { display: none !important; }
       .bb-game {
         border: 1px solid var(--gold); border-radius: 14px;
         background:
@@ -431,10 +432,10 @@
       @media print {
         body { background: #fff; color: #000; }
         .wrap { max-width: none; padding: 0; }
-        .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego, .egg { display: none !important; }
+        .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego, .egg, .sources-lock { display: none !important; }
         .module[hidden] { display: block !important; }
         .seg[hidden] { display: flex !important; }
-        .adv-links[hidden] { display: block !important; }
+        .adv-links[hidden], .sources-links[hidden] { display: block !important; }
         .brand, .index, .advanced, .module, .keys, .note, .rule-bubble, .source-card {
           background: #fff; border: 1px solid #888; color: #000;
         }
@@ -1703,6 +1704,8 @@
 
       <section class="sources" aria-label="Sources">
         <h2>Sources — where the original videos live</h2>
+        <p class="sources-lock" id="sources-lock">The sources unlock with the full videos — collect the seven keys.</p>
+        <div class="sources-links" id="sources-links" hidden>
         <p class="lede">The clips in this course are cut from original recordings. The full originals
         live in two free archives — anyone in Gibbs Capital, or anyone reviewing the course, can go
         straight to them.</p>
@@ -1712,12 +1715,13 @@
           Berkshire Hathaway annual meeting since 1994, in full and free to watch, with interactive
           transcripts synced to the video — click a line of the transcript to jump to that moment.</span>
         </a>
-        <a class="source-card" href="https://www.c-span.org/video/" target="_blank" rel="noopener noreferrer">
+        <a class="source-card" href="https://www.c-span.org/program/national-press-club/us-economic-investments/163874" target="_blank" rel="noopener noreferrer">
           <span class="source-name">C-SPAN Video Library</span>
           <span class="source-desc">The source for the 1994 National Press Club speech used across
           this course (C-SPAN program 60722-1, recorded October 8, 1994). The YouTube copy linked in
           the course is a re-upload of this C-SPAN footage.</span>
         </a>
+        </div>
       </section>
 
       <a class="backlink" href="index.html">&larr; Back to the Gibbs Capital Hub</a>
@@ -1918,6 +1922,8 @@
         var game = document.getElementById('bb-game');
         var links = document.getElementById('adv-links');
         if (!game || !links) { return; }
+        var srcLinks = document.getElementById('sources-links');
+        var srcLock = document.getElementById('sources-lock');
         var startStage = document.getElementById('bb-stage-start');
         var quizStage = document.getElementById('bb-stage-quiz');
         var doneStage = document.getElementById('bb-stage-done');
@@ -1986,6 +1992,8 @@
         function renderAdvanced() {
           var all = window.GibbsKeys ? GibbsKeys.all() : false;
           links.hidden = !all;
+          if (srcLinks) { srcLinks.hidden = !all; }
+          if (srcLock) { srcLock.hidden = all; }
           game.hidden = all;
           if (window.GibbsKeys) {
             var snap = GibbsKeys.snapshot();
