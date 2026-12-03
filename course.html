@@ -160,6 +160,70 @@
       .source-name { display: block; font-size: 17px; font-weight: 800; color: var(--gold-bright); }
       .source-desc { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
       .foot { margin-top: 26px; font-size: 13px; color: var(--muted); line-height: 1.5; text-align: center; }
+
+      .toolbar {
+        background: var(--tile); border: 1px solid var(--tile-border);
+        border-radius: var(--radius-tile); padding: 16px 20px; margin-top: 14px;
+      }
+      .search-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      .search-label { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+      .search-row input {
+        flex: 1 1 220px; padding: 8px 12px; border-radius: 999px;
+        border: 1px solid var(--tile-border); background: var(--icon-box);
+        color: var(--text); font: inherit; font-size: 14.5px;
+      }
+      .search-row input::placeholder { color: var(--muted); }
+      .toolbar button {
+        font: inherit; cursor: pointer; border-radius: 999px; font-weight: 700; font-size: 14px;
+        border: 1px solid var(--gold); background: transparent; color: var(--gold-bright); padding: 6px 14px;
+      }
+      .toolbar button:hover { background: var(--tile-hover); }
+      .search-count { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+      .progress-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+      .progress-count { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
+      .device-note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+      .done-toggle {
+        font: inherit; cursor: pointer; margin: 0 0 12px; padding: 5px 12px;
+        border-radius: 999px; font-weight: 700; font-size: 13px;
+        border: 1px solid var(--tile-border); background: transparent; color: var(--muted);
+      }
+      .done-toggle:hover { background: var(--tile-hover); color: var(--text); }
+      .done-toggle[aria-pressed="true"] { border-color: var(--gold); color: var(--bg-deep); background: var(--gold); }
+      .module.is-done .module-title::after { content: " \\2713"; color: var(--gold); }
+      .seg { flex-wrap: wrap; }
+      .seg[hidden], .module[hidden] { display: none !important; }
+      .seg-clip { flex: 0 0 100%; margin-top: 10px; }
+      .seg-clip video { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 10px; background: #000; }
+      .seg-clip-note { margin: 6px 0 2px; font-size: 12.5px; color: var(--muted); }
+      .music-toggle {
+        font: inherit; cursor: pointer; margin-top: 14px; padding: 5px 14px;
+        border-radius: 999px; font-weight: 700; font-size: 13px;
+        border: 1px solid var(--tile-border); background: transparent; color: var(--muted);
+      }
+      .music-toggle:hover { background: var(--tile-hover); color: var(--text); }
+      .music-toggle[aria-pressed="true"] { border-color: var(--gold); color: var(--bg-deep); background: var(--gold); }
+
+      @media print {
+        body { background: #fff; color: #000; }
+        .wrap { max-width: none; padding: 0; }
+        .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .music-toggle, .monogram { display: none !important; }
+        .module[hidden] { display: block !important; }
+        .seg[hidden] { display: flex !important; }
+        .brand, .index, .advanced, .module, .keys, .note, .rule-bubble, .source-card {
+          background: #fff; border: 1px solid #888; color: #000;
+        }
+        .brand { text-align: left; }
+        .brand-name, .module-title, .index h2, .advanced h2, .advanced h3,
+        .keys h3, .note h3, .sources h2, .source-name { color: #000; }
+        .brand-sub, .intro, .seg-point, .advanced .lede, .adv-time,
+        .source-desc, .sources .lede, .foot { color: #000; }
+        .index a, .advanced a { color: #000; }
+        a { color: #000; text-decoration: none; }
+        .seg { border-top-color: #bbb; }
+        .seg-watch { border-color: #888; color: #000; }
+        .rule-tag { background: #fff; border: 1px solid #000; color: #000; }
+        .module, .source-card { page-break-inside: avoid; }
+      }
     </style>
   </head>
   <body>
@@ -169,6 +233,7 @@
         <h1 class="brand-name">THE INVESTING COURSE</h1>
         <div class="brand-rule" aria-hidden="true"></div>
         <p class="brand-sub">Original video lessons, in plain words</p>
+        <button type="button" class="music-toggle" id="music-toggle" aria-pressed="false">&#9834; Music: Off</button>
       </header>
       <a class="backlink" href="index.html">&larr; Back to the Gibbs Capital Hub</a>
 
@@ -180,6 +245,19 @@
         meetings, and Peter Lynch in speeches and interviews — original recordings spanning 1980
         to 2025. Where no original clip teaches a subject, the module says so and the plain-text
         rule carries it.</p>
+      </div>
+      <div class="toolbar">
+        <div class="search-row">
+          <label class="search-label" for="course-search">Search the course</label>
+          <input id="course-search" type="search" placeholder="Try &ldquo;dividends&rdquo;, &ldquo;moat&rdquo;, &ldquo;sell&rdquo;&hellip;" autocomplete="off" />
+          <button type="button" id="search-clear">Clear</button>
+        </div>
+        <p class="search-count" id="search-count" aria-live="polite"></p>
+        <div class="progress-row">
+          <p class="progress-count" id="progress-count">0 of 16 modules done</p>
+          <button type="button" id="print-btn">Print the course</button>
+        </div>
+        <p class="device-note">Progress is remembered on this device only.</p>
       </div>
       <div class="index-row">
       <nav class="index" aria-label="Course modules">
@@ -259,6 +337,7 @@
 
       <section class="module" id="module-0">
         <h2 class="module-title">MODULE 0 — CIRCLE OF COMPETENCE</h2>
+        <button type="button" class="done-toggle" data-module="module-0" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Only judge businesses you understand. Knowing the edge of what you understand matters more than how much you understand. If you doubt it is inside your circle, it is not. Test for any holding: explain to a 10-year-old, in two minutes, why you own it.</p>
@@ -277,6 +356,10 @@
               <p class="seg-point">Know what you own. If you cannot explain to a 10-year-old in two minutes why you own it, you should not own it.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=680" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M00_1994_press-club_circle-10yo-test.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -284,6 +367,10 @@
               <p class="seg-point">Never buy what you do not understand. Understanding means being able to judge, with reasonable confidence, where the business will be in 10 years.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU&amp;t=3524" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M00_2000_annual-meeting_never-buy-what-we-dont-understand.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -318,6 +405,7 @@
 
       <section class="module" id="module-1">
         <h2 class="module-title">MODULE 1 — THE DEBT-ADJUSTED P/E FORMULA</h2>
+        <button type="button" class="done-toggle" data-module="module-1" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>The formula: (market cap − cash − investments + total debt) ÷ net income. It prices the whole earnings stream as if buying the business, net of its balance sheet. A multiple is a shortcut, not the valuation itself. Also judge a P/E against the growth rate: a high P/E can be cheap if the growth runway is still long.</p>
@@ -367,6 +455,7 @@
 
       <section class="module" id="module-2">
         <h2 class="module-title">MODULE 2 — TRAILING VS FORWARD: CONSERVATIVE VALUATION</h2>
+        <button type="button" class="done-toggle" data-module="module-2" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Value off earnings already earned (trailing), not earnings promised (forward). Projecting high growth far into the future is where investors lose the most. Watch facts you can check — real prices, inventories, occupancy — not forecasts.</p>
@@ -419,6 +508,7 @@
 
       <section class="module" id="module-3">
         <h2 class="module-title">MODULE 3 — THREE CASES (BEAR / BASE / BULL) &amp; THE DOWNSIDE RULE</h2>
+        <button type="button" class="done-toggle" data-module="module-3" aria-pressed="false">Mark done</button>
         <div class="rule-bubble">
           <span class="rule-tag">Written rule — no video for this one</span>
           <p class="rule-text">Build three cases for every stock: bear, base, bull. The base case must clear about 20% a year to be interesting. The bear case must not lose money. Protect the downside two other ways as well: a balance sheet that cannot kill the company, and portfolio math — being right 6 times out of 10 is enough if the winners pay for the losers.</p>
@@ -428,6 +518,7 @@
 
       <section class="module" id="module-4">
         <h2 class="module-title">MODULE 4 — COMPARABLES: STACK IT AGAINST ITS PEERS</h2>
+        <button type="button" class="done-toggle" data-module="module-4" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>A stock is only cheap or expensive relative to the alternatives. First decide what kind of stock it is — slow grower, stalwart, fast grower, cyclical, turnaround, asset play — then judge it only against its own kind. Add up the pieces of a company and compare with the price of the whole.</p>
@@ -480,6 +571,7 @@
 
       <section class="module" id="module-5">
         <h2 class="module-title">MODULE 5 — SPOTTING VALUE TRAPS</h2>
+        <button type="button" class="done-toggle" data-module="module-5" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Cheap is not the same as good. A bad business erodes the bargain every year you hold it. Turnarounds seldom turn. A shrinking moat makes a low price a mirage. And a $3 stock can lose exactly as much as a $50 stock: everything.</p>
@@ -539,6 +631,7 @@
 
       <section class="module" id="module-6">
         <h2 class="module-title">MODULE 6 — EARNINGS STORIES: COMMITTED EVIDENCE VS HYPE</h2>
+        <button type="button" class="done-toggle" data-module="module-6" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Grade management on what it has done, not what it projects. Companies that guide and hype are telling you something about themselves. Under-promise and over-deliver is the pattern worth paying for. If a pitch has to be whispered, it is bait, not a story.</p>
@@ -584,6 +677,7 @@
 
       <section class="module" id="module-7">
         <h2 class="module-title">MODULE 7 — GROWTH THAT IS PRESENT, NOT HOPED FOR</h2>
+        <button type="button" class="done-toggle" data-module="module-7" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Growth counts only when it is already visible in the numbers. Growth that needs huge amounts of capital to fuel it is worth far less. You have plenty of time: a proven grower can be bought years late and still multiply your money.</p>
@@ -636,6 +730,7 @@
 
       <section class="module" id="module-8">
         <h2 class="module-title">MODULE 8 — DIVIDENDS: YIELD, COVERAGE, AND THE RETENTION TEST</h2>
+        <button type="button" class="done-toggle" data-module="module-8" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>A dividend is only good if the business earns it comfortably. The retention test: every $1 a company keeps must create more than $1 of value, or it should be paid out. A dividend that grows every year is evidence of durability; a huge yield is usually a warning. Ask what kind of stock it is before asking what it pays.</p>
@@ -678,6 +773,7 @@
 
       <section class="module" id="module-9">
         <h2 class="module-title">MODULE 9 — BALANCE SHEET: CASH, DEBT, AND NOT GOING BROKE</h2>
+        <button type="button" class="done-toggle" data-module="module-9" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Look at the balance sheet first, not last. Debt is how bright people go broke. Cash on hand plus no near-term debts means nobody can force you to sell. Same price with opposite balance sheets means opposite risk.</p>
@@ -723,6 +819,7 @@
 
       <section class="module" id="module-10">
         <h2 class="module-title">MODULE 10 — POSITION SIZING</h2>
+        <button type="button" class="done-toggle" data-module="module-10" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Size follows understanding: the better you understand it, the more it can carry. Treat decisions as scarce — as if you only got 20 in a lifetime. Own only as many stocks as you can actually follow. A few big winners in a lifetime is enough.</p>
@@ -779,6 +876,7 @@
 
       <section class="module" id="module-11">
         <h2 class="module-title">MODULE 11 — SELL RULES / WHEN TO EXIT</h2>
+        <button type="button" class="done-toggle" data-module="module-11" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Sell when the story changes — the business breaking is the signal, not the price moving. Sell when something else is simply more attractive. Cyclicals: sell when things look terrific. Growers: sell when the written story breaks. Never sell a wonderful business just because the price moved. Do not cut the flowers to water the weeds.</p>
@@ -838,6 +936,7 @@
 
       <section class="module" id="module-12">
         <h2 class="module-title">MODULE 12 — WATCHLISTS, BUY ZONES &amp; WAITING FOR YOUR PRICE</h2>
+        <button type="button" class="done-toggle" data-module="module-12" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Do the work before the price arrives. A buy zone is a price decided in advance, calmly. In investing there are no called strikes — you can wait indefinitely. Preparing for corrections has cost investors more than corrections themselves.</p>
@@ -883,6 +982,7 @@
 
       <section class="module" id="module-13">
         <h2 class="module-title">MODULE 13 — SENTIMENT &amp; OVERREACTION SELL-OFFS (FEAR &amp; GREED)</h2>
+        <button type="button" class="done-toggle" data-module="module-13" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>The market is there to serve you, not to advise you. Fear spreads instantly; confidence returns one person at a time. Overreaction sell-offs are where buy zones get hit. Budget for declines like winter: about 50 drops of 10% or more, and about 15 bear markets, per century.</p>
@@ -949,6 +1049,7 @@
 
       <section class="module" id="module-14">
         <h2 class="module-title">MODULE 14 — THESIS WRITING: WHY, WHY DURABLE, MAIN RISK</h2>
+        <button type="button" class="done-toggle" data-module="module-14" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Every position gets a written thesis: why this business, why its earnings are durable, what breaks it. Durability is the moat — ask every year whether it is widening or shrinking. If you cannot state it plainly, it is not in your circle.</p>
@@ -1015,6 +1116,7 @@
 
       <section class="module" id="module-15">
         <h2 class="module-title">MODULE 15 — TEMPERAMENT &amp; LONG-TERM HOLDING</h2>
+        <button type="button" class="done-toggle" data-module="module-15" aria-pressed="false">Mark done</button>
         <div class="keys">
           <h3>Key ideas</h3>
           <p>The market transfers money from the active to the patient. Volatility is the real investor&#x27;s friend, not risk. The key organ in investing is the stomach, not the brain. The hard part is not finding great companies — it is sitting still afterward.</p>
@@ -1093,6 +1195,121 @@
 
       <a class="backlink" href="index.html">&larr; Back to the Gibbs Capital Hub</a>
       <p class="foot">The numbers live in the sheet. The videos explain the why behind them.</p>
+      <audio id="bg-music" loop preload="none" src="music/atmosphere.mp3"></audio>
     </main>
+    <script>
+      (function () {
+        var KEY = 'gibbsCourseProgress';
+        var done = {};
+        try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+        if (typeof done !== 'object' || done === null || Array.isArray(done)) { done = {}; }
+
+        var toggles = document.querySelectorAll('.done-toggle');
+        var total = toggles.length;
+        var countEl = document.getElementById('progress-count');
+
+        function renderProgress() {
+          var n = 0;
+          toggles.forEach(function (btn) {
+            var id = btn.getAttribute('data-module');
+            var isDone = !!done[id];
+            if (isDone) { n++; }
+            btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+            btn.textContent = isDone ? '\u2713 Done' : 'Mark done';
+            var sec = document.getElementById(id);
+            if (sec) { sec.classList.toggle('is-done', isDone); }
+          });
+          if (countEl) { countEl.textContent = n + ' of ' + total + ' modules done'; }
+        }
+        toggles.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-module');
+            if (done[id]) { delete done[id]; } else { done[id] = true; }
+            try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+            renderProgress();
+          });
+        });
+        renderProgress();
+
+        var input = document.getElementById('course-search');
+        var clearBtn = document.getElementById('search-clear');
+        var resultEl = document.getElementById('search-count');
+        var modules = document.querySelectorAll('section.module');
+
+        function applySearch() {
+          var q = (input.value || '').trim().toLowerCase();
+          if (!q) {
+            modules.forEach(function (m) {
+              m.hidden = false;
+              m.querySelectorAll('.seg').forEach(function (s) { s.hidden = false; });
+            });
+            resultEl.textContent = '';
+            return;
+          }
+          var shownSegs = 0;
+          var shownMods = 0;
+          modules.forEach(function (m) {
+            var titleEl = m.querySelector('.module-title');
+            var keysEl = m.querySelector('.keys');
+            var head = ((titleEl ? titleEl.textContent : '') + ' ' +
+                        (keysEl ? keysEl.textContent : '')).toLowerCase();
+            var segs = m.querySelectorAll('.seg');
+            if (segs.length === 0) {
+              var showBare = m.textContent.toLowerCase().indexOf(q) !== -1;
+              m.hidden = !showBare;
+              if (showBare) { shownMods++; }
+              return;
+            }
+            var modMatch = head.indexOf(q) !== -1;
+            var anySeg = false;
+            segs.forEach(function (s) {
+              var hit = modMatch || s.textContent.toLowerCase().indexOf(q) !== -1;
+              s.hidden = !hit;
+              if (hit) { anySeg = true; shownSegs++; }
+            });
+            var show = modMatch || anySeg;
+            m.hidden = !show;
+            if (show) { shownMods++; }
+          });
+          resultEl.textContent = shownSegs + (shownSegs === 1 ? ' segment' : ' segments') +
+            ' in ' + shownMods + (shownMods === 1 ? ' module' : ' modules') +
+            ' match \u201C' + input.value.trim() + '\u201D';
+        }
+        if (input && clearBtn && resultEl) {
+          input.addEventListener('input', applySearch);
+          clearBtn.addEventListener('click', function () {
+            input.value = '';
+            applySearch();
+            input.focus();
+          });
+        }
+
+        var printBtn = document.getElementById('print-btn');
+        if (printBtn) {
+          printBtn.addEventListener('click', function () { window.print(); });
+        }
+
+        var musicBtn = document.getElementById('music-toggle');
+        var music = document.getElementById('bg-music');
+        if (musicBtn && music) {
+          var musicStarted = false;
+          function musicUi(on) {
+            musicBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            musicBtn.textContent = on ? '\u266A Music: On' : '\u266A Music: Off';
+          }
+          musicBtn.addEventListener('click', function () {
+            if (music.paused) {
+              if (!musicStarted) { music.volume = 0.25; musicStarted = true; }
+              var p = music.play();
+              musicUi(true);
+              if (p && p.catch) { p.catch(function () { musicUi(false); }); }
+            } else {
+              music.pause();
+              musicUi(false);
+            }
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
