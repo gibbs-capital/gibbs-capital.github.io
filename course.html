@@ -195,13 +195,29 @@
       .seg-clip { flex: 0 0 100%; margin-top: 10px; }
       .seg-clip video { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 10px; background: #000; }
       .seg-clip-note { margin: 6px 0 2px; font-size: 12.5px; color: var(--muted); }
-      .music-toggle {
-        font: inherit; cursor: pointer; margin-top: 14px; padding: 5px 14px;
-        border-radius: 999px; font-weight: 700; font-size: 13px;
-        border: 1px solid var(--tile-border); background: transparent; color: var(--muted);
+      .brand-name, .monogram { cursor: pointer; }
+      .egg { margin-top: 14px; }
+      .egg[hidden], .egg-rolling[hidden], .egg-card[hidden], .egg-sub[hidden] { display: none !important; }
+      .egg-rolling {
+        text-align: center; font-size: 15px; font-weight: 800;
+        letter-spacing: 0.22em; color: var(--gold-bright); padding: 16px 0 2px;
       }
-      .music-toggle:hover { background: var(--tile-hover); color: var(--text); }
-      .music-toggle[aria-pressed="true"] { border-color: var(--gold); color: var(--bg-deep); background: var(--gold); }
+      .egg-card {
+        background: #182c47; border: 1px solid var(--tile-border);
+        border-radius: 12px; padding: 18px 16px; text-align: center;
+      }
+      .egg-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+      .egg-text { margin: 10px 2px 0; font-size: 17px; line-height: 1.55; color: var(--text); }
+      .egg-who { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+      .egg-sub { margin: 6px 0 0; font-size: 12.5px; font-style: italic; color: var(--muted); }
+      .egg-actions { margin-top: 14px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      .egg-btn {
+        font: inherit; cursor: pointer; border-radius: 999px; font-weight: 700; font-size: 14px;
+        border: 1px solid var(--gold); background: var(--gold); color: var(--bg-deep); padding: 8px 20px;
+      }
+      .egg-btn:hover { background: var(--gold-bright); }
+      .egg-btn.ghost { background: transparent; border-color: var(--tile-border); color: var(--muted); }
+      .egg-btn.ghost:hover { background: var(--tile-hover); color: var(--text); }
 
       .adv-links[hidden], .bb-stage[hidden], .bb-game[hidden] { display: none !important; }
       .bb-game {
@@ -415,7 +431,7 @@
       @media print {
         body { background: #fff; color: #000; }
         .wrap { max-width: none; padding: 0; }
-        .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .music-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego { display: none !important; }
+        .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego, .egg { display: none !important; }
         .module[hidden] { display: block !important; }
         .seg[hidden] { display: flex !important; }
         .adv-links[hidden] { display: block !important; }
@@ -443,8 +459,20 @@
         <h1 class="brand-name">THE INVESTING COURSE</h1>
         <div class="brand-rule" aria-hidden="true"></div>
         <p class="brand-sub">Original video lessons, in plain words</p>
-        <button type="button" class="music-toggle" id="music-toggle" aria-pressed="false">&#9834; Music: Off</button>
       </header>
+      <div class="egg" id="joke-egg" hidden>
+        <div class="egg-rolling" id="egg-rolling" hidden>DRUMROLL&hellip;</div>
+        <div class="egg-card" id="egg-card" hidden>
+          <div class="egg-tag" id="egg-tag"></div>
+          <p class="egg-text" id="egg-text"></p>
+          <p class="egg-who" id="egg-who"></p>
+          <p class="egg-sub" id="egg-sub" hidden></p>
+          <div class="egg-actions">
+            <button type="button" class="egg-btn" id="egg-another">Another one</button>
+            <button type="button" class="egg-btn ghost" id="egg-hide">Hide it again</button>
+          </div>
+        </div>
+      </div>
       <a class="backlink" href="index.html">&larr; Back to the Gibbs Capital Hub</a>
 
       <div class="intro">
@@ -1694,7 +1722,6 @@
 
       <a class="backlink" href="index.html">&larr; Back to the Gibbs Capital Hub</a>
       <p class="foot">The numbers live in the sheet. The videos explain the why behind them.</p>
-      <audio id="bg-music" loop preload="none" src="music/atmosphere.mp3"></audio>
     </main>
     <script>
       (function () {
@@ -1786,27 +1813,6 @@
         var printBtn = document.getElementById('print-btn');
         if (printBtn) {
           printBtn.addEventListener('click', function () { window.print(); });
-        }
-
-        var musicBtn = document.getElementById('music-toggle');
-        var music = document.getElementById('bg-music');
-        if (musicBtn && music) {
-          var musicStarted = false;
-          function musicUi(on) {
-            musicBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-            musicBtn.textContent = on ? '\u266A Music: On' : '\u266A Music: Off';
-          }
-          musicBtn.addEventListener('click', function () {
-            if (music.paused) {
-              if (!musicStarted) { music.volume = 0.25; musicStarted = true; }
-              var p = music.play();
-              musicUi(true);
-              if (p && p.catch) { p.catch(function () { musicUi(false); }); }
-            } else {
-              music.pause();
-              musicUi(false);
-            }
-          });
         }
       })();
 
@@ -2734,6 +2740,149 @@
           }
         }
         document.querySelectorAll('.kg-game').forEach(initGame);
+      })();
+
+      (function () {
+        var CARDS = [
+          { who: 'Warren Buffett', tag: 'THE JOKE', text: 'I try to invest in businesses that are so wonderful that an idiot can run them. Because sooner or later, one will.' },
+          { who: 'Warren Buffett', tag: 'THE JOKE', text: 'Wall Street is the only place where people ride in a Rolls-Royce to get advice from people who take the subway.' },
+          { who: 'Warren Buffett', tag: 'ONE-LINER', text: 'If you aren’t thinking about owning a stock for ten years, don’t even think about owning it for ten minutes.' },
+          { who: 'Warren Buffett', tag: 'THE JOKE', text: 'I buy expensive suits. They just look cheap on me.' },
+          { who: 'Warren Buffett', tag: 'ONE-LINER', text: 'Rule No. 1: Never lose money. Rule No. 2: Never forget Rule No. 1.' },
+          { who: 'Warren Buffett', tag: 'THE JOKE', text: 'Only when the tide goes out do you discover who’s been swimming naked.' },
+          { who: 'Warren Buffett', tag: 'THE JOKE', text: 'I made my first investment at age eleven. I was wasting my life up until then.' },
+          { who: 'Warren Buffett', tag: 'ONE-LINER', text: 'Forecasts may tell you a great deal about the forecaster; they tell you nothing about the future.' },
+          { who: 'Warren Buffett', tag: 'ONE-LINER', text: 'In the business world, the rearview mirror is always clearer than the windshield.' },
+          { who: 'Warren Buffett', tag: 'ONE-LINER', text: 'What we learn from history is that people don’t learn from history.' },
+          { who: 'Charlie Munger', tag: 'ONE-LINER', text: 'Show me the incentive and I’ll show you the outcome.' },
+          { who: 'Charlie Munger', tag: 'THE JOKE', text: 'All I want to know is where I’m going to die, so I’ll never go there.' },
+          { who: 'Charlie Munger', tag: 'ONE-LINER', text: 'To a man with a hammer, everything looks like a nail.' },
+          { who: 'Charlie Munger', tag: 'ONE-LINER', text: 'The big money is not in the buying and the selling, but in the waiting.' },
+          { who: 'Charlie Munger', tag: 'ONE-LINER', text: 'It’s not supposed to be easy. Anyone who finds it easy is stupid.' },
+          { who: 'Charlie Munger', tag: 'ONE-LINER', text: 'People calculate too much and think too little.' },
+          { who: 'Charlie Munger', tag: 'THE JOKE', text: 'Every time you see the word EBITDA, substitute the words ‘bullshit earnings.’' },
+          { who: 'Charlie Munger', tag: 'THE JOKE', text: 'If I can be optimistic when I’m nearly dead, surely the rest of you can handle a little inflation.' },
+          { who: 'Charlie Munger', tag: 'THE JOKE', text: 'Envy is a really stupid sin — it’s the only one you could never possibly have any fun at.' },
+          { who: 'Charlie Munger', tag: 'THE JOKE', text: 'If you don’t get elementary probability into your repertoire, you go through life like a one-legged man in an ass-kicking contest.' },
+          { who: 'Charlie Munger', tag: 'ONE-LINER', text: 'It is remarkable how much long-term advantage we’ve gotten by trying to be consistently not stupid, instead of trying to be very intelligent.' },
+          { who: 'Charlie Munger', tag: 'ONE-LINER', text: 'Knowing what you don’t know is more useful than being brilliant.' },
+          { who: 'Peter Lynch', tag: 'THE JOKE', text: 'Selling your winners and holding your losers is like cutting the flowers and watering the weeds.' },
+          { who: 'Peter Lynch', tag: 'ONE-LINER', text: 'Never invest in any idea you can’t illustrate with a crayon.' },
+          { who: 'Peter Lynch', tag: 'THE JOKE', text: 'If you spend more than 13 minutes analyzing economic and market forecasts, you’ve wasted 10 minutes.' },
+          { who: 'Peter Lynch', tag: 'ONE-LINER', text: 'More money has been lost by investors preparing for corrections than has been lost in corrections themselves.' },
+          { who: 'Peter Lynch', tag: 'ONE-LINER', text: 'In this business, if you’re good, you’re right six times out of ten. You’re never going to be right nine times out of ten.' },
+          { who: 'Peter Lynch', tag: 'ONE-LINER', text: 'The person that turns over the most rocks wins the game.' },
+          { who: 'Peter Lynch', tag: 'ONE-LINER', text: 'Everyone has the brainpower to make money in stocks. Not everyone has the stomach.' },
+          { who: 'Peter Lynch', tag: 'ONE-LINER', text: 'A stock-market decline is as routine as a January blizzard in Colorado. If you’re prepared, it can’t hurt you.' },
+          { who: 'Peter Lynch', tag: 'THE JOKE', text: 'Go for a business that any idiot can run, because sooner or later any idiot probably is going to run it.', sub: 'Lynch’s version — Buffett tells it too.' }
+        ];
+
+        var egg = document.getElementById('joke-egg');
+        var rollingEl = document.getElementById('egg-rolling');
+        var cardEl = document.getElementById('egg-card');
+        var tagEl = document.getElementById('egg-tag');
+        var textEl = document.getElementById('egg-text');
+        var whoEl = document.getElementById('egg-who');
+        var subEl = document.getElementById('egg-sub');
+        var anotherBtn = document.getElementById('egg-another');
+        var hideBtn = document.getElementById('egg-hide');
+        if (!egg || !rollingEl || !cardEl || !anotherBtn || !hideBtn) { return; }
+
+        var phase = 'hidden';
+        var current = -1;
+        var timer = null;
+
+        function drumroll(dur) {
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) { return; }
+            var ctx = new AC();
+            var len = ctx.sampleRate * 0.1;
+            var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+            var d = buf.getChannelData(0);
+            for (var i = 0; i < len; i++) { d[i] = Math.random() * 2 - 1; }
+            var t = ctx.currentTime;
+            var end = t + dur;
+            var gap = 0.13;
+            while (t < end) {
+              var src = ctx.createBufferSource(); src.buffer = buf;
+              var f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1700; f.Q.value = 0.8;
+              var g = ctx.createGain();
+              g.gain.setValueAtTime(0.20, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+              src.connect(f); f.connect(g); g.connect(ctx.destination);
+              src.start(t); src.stop(t + 0.1);
+              t += gap; gap = Math.max(0.028, gap * 0.82);
+            }
+            var t2 = end;
+            var src2 = ctx.createBufferSource(); src2.buffer = buf;
+            var f2 = ctx.createBiquadFilter(); f2.type = 'highpass'; f2.frequency.value = 6000;
+            var g2 = ctx.createGain();
+            g2.gain.setValueAtTime(0.12, t2);
+            g2.gain.exponentialRampToValueAtTime(0.0001, t2 + 0.7);
+            src2.connect(f2); f2.connect(g2); g2.connect(ctx.destination);
+            src2.start(t2); src2.stop(t2 + 0.75);
+            var o = ctx.createOscillator();
+            var g3 = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(160, t2);
+            o.frequency.exponentialRampToValueAtTime(60, t2 + 0.25);
+            g3.gain.setValueAtTime(0.25, t2);
+            g3.gain.exponentialRampToValueAtTime(0.0001, t2 + 0.3);
+            o.connect(g3); g3.connect(ctx.destination);
+            o.start(t2); o.stop(t2 + 0.32);
+          } catch (e) {}
+        }
+
+        function nextIdx(cur) {
+          var n;
+          do { n = Math.floor(Math.random() * CARDS.length); } while (n === cur && CARDS.length > 1);
+          return n;
+        }
+
+        function showCard(i) {
+          current = i;
+          var c = CARDS[i];
+          tagEl.textContent = c.tag;
+          textEl.textContent = '“' + c.text + '”';
+          whoEl.textContent = '— ' + c.who;
+          if (c.sub) {
+            subEl.textContent = c.sub;
+            subEl.hidden = false;
+          } else {
+            subEl.hidden = true;
+          }
+          rollingEl.hidden = true;
+          cardEl.hidden = false;
+          phase = 'shown';
+        }
+
+        function tap() {
+          if (phase === 'rolling') { return; }
+          var first = phase === 'hidden';
+          var ni = nextIdx(current);
+          drumroll(first ? 1.15 : 0.6);
+          egg.hidden = false;
+          cardEl.hidden = true;
+          rollingEl.hidden = false;
+          phase = 'rolling';
+          if (timer) { clearTimeout(timer); }
+          timer = setTimeout(function () { showCard(ni); }, first ? 1250 : 700);
+        }
+
+        function hide() {
+          if (timer) { clearTimeout(timer); timer = null; }
+          egg.hidden = true;
+          cardEl.hidden = true;
+          rollingEl.hidden = true;
+          phase = 'hidden';
+        }
+
+        document.querySelectorAll('.brand-name, .monogram').forEach(function (el) {
+          el.addEventListener('click', tap);
+        });
+        anotherBtn.addEventListener('click', tap);
+        hideBtn.addEventListener('click', hide);
       })();
     </script>
   </body>
