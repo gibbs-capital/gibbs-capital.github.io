@@ -204,6 +204,8 @@
       .seg-clip { flex: 0 0 100%; margin-top: 10px; }
       .seg-clip video { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 10px; background: #000; }
       .seg-clip-note { margin: 6px 0 2px; font-size: 12.5px; color: var(--muted); }
+      .clip-progress { width: 100%; max-width: 560px; height: 6px; margin-top: 6px; border-radius: 999px; background: rgba(0, 0, 0, 0.55); overflow: hidden; }
+      .clip-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, 0.85), 0 0 2px rgba(255, 255, 255, 0.85); transition: width 0.35s linear; }
       .pip-btn {
         font: inherit; cursor: pointer; margin: 8px 0 0; padding: 5px 12px;
         border-radius: 999px; font-weight: 700; font-size: 13px;
@@ -516,7 +518,7 @@
       @media print {
         body { background: #fff; color: #000; }
         .wrap { max-width: none; padding: 0; }
-        .toolbar, .backlink, .seg-link, .seg-clip, .pip-btn, .done-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego, .egg, .sources-lock { display: none !important; }
+        .toolbar, .backlink, .seg-link, .seg-clip, .clip-progress, .pip-btn, .done-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego, .egg, .sources-lock { display: none !important; }
         .daily, .clips-view, .listen-btn, .continue-row { display: none !important; }
         #cheat-sheet { display: none !important; }
         body.print-cheat .wrap { display: none !important; }
@@ -793,6 +795,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=680" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M00_1994_press-club_circle-10yo-test.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -805,6 +808,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU&amp;t=3524" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M00_2000_annual-meeting_never-buy-what-we-dont-understand.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -817,6 +821,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=-84kQ63go00&amp;t=11874" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M00_2002_annual-meeting_doubts-mean-outside-the-circle.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -886,6 +891,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=865" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M01_1994_press-club_price-follows-earnings.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -898,6 +904,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=jvsYMSopeSg&amp;t=7468" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M01_1995_annual-meeting_the-future-counts.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -910,6 +917,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=-84kQ63go00&amp;t=3633" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M01_2002_annual-meeting_people-always-want-a-formula.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -968,6 +976,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=893" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M02_1994_press-club_watch-facts-not-forecasts.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -987,6 +996,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=DfmrHg5zKTU&amp;t=7913" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M02_1997_annual-meeting_coupons-not-printed.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -999,6 +1009,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=XHpOzR7BtzQ&amp;t=2228" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M02_2004_annual-meeting_growth-rate-paradox.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1011,6 +1022,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=too4qE-HG6s&amp;t=6586" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M02_2005_annual-meeting_kidding-investors-kidding-themselves.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1042,6 +1054,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1435" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M03_1994_press-club_no-debt-sum-of-parts.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1054,6 +1067,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=jvsYMSopeSg&amp;t=7773" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M03_1995_annual-meeting_return-of-principal.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1066,6 +1080,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=_E2FRCRRuMk&amp;t=8227" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M03_1995_annual-meeting_grahams-three-lessons.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1114,6 +1129,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=fjXZbW8ALRA&amp;t=11364" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M04_1994_annual-meeting_ten-percent-or-two.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1126,6 +1142,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1435" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M03_1994_press-club_no-debt-sum-of-parts.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1138,6 +1155,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=_E2FRCRRuMk&amp;t=8518" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M04_1995_annual-meeting_two-threshold-questions.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1189,6 +1207,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1397" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M05_1994_press-club_down-is-not-cheap.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1201,6 +1220,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1573" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M05_1994_press-club_always-come-back.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1213,6 +1233,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M05_2000_annual-meeting_cigar-butt-confession.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1225,6 +1246,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=kA42-y1y8PU&amp;t=2844" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M05_2017_annual-meeting_the-pain-of-a-lousy-business.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1262,6 +1284,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1728" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M06_1994_press-club_whisper-stocks.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1281,6 +1304,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=iciNJLMpACQ" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M06_2016_annual-meeting_never-make-a-forecast.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1293,6 +1317,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=npRYd31diFo&amp;t=8380" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M06_2021_annual-meeting_put-on-an-appearance.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1344,6 +1369,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=fjXZbW8ALRA&amp;t=11364" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M04_1994_annual-meeting_ten-percent-or-two.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1356,6 +1382,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1120" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M07_1994_press-club_plenty-of-time.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1368,6 +1395,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU&amp;t=74" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M07_2000_annual-meeting_growth-part-of-value.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1380,6 +1408,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=XHpOzR7BtzQ&amp;t=2228" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M02_2004_annual-meeting_growth-rate-paradox.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1421,6 +1450,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=DfmrHg5zKTU" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M08_1997_annual-meeting_the-retention-test.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1465,6 +1495,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=830" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M09_1994_press-club_balance-sheet-first.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1477,6 +1508,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=EyGwt5qVflY&amp;t=1488" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M09_1999_annual-meeting_leverage-is-how-you-go-broke.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1496,6 +1528,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=M1dA3R0BUC4&amp;t=5041" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M09_2012_annual-meeting_liquid-reserves-no-near-term-debts.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1537,6 +1570,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1290" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M10_1994_press-club_your-own-industry.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1595,6 +1629,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1691" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M11_1994_press-club_stock-doesnt-know-you.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1674,6 +1709,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1089" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M12_1994_press-club_liked-it-at-14.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1686,6 +1722,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1120" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M07_1994_press-club_plenty-of-time.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1705,6 +1742,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=w2XK-j7deEQ&amp;t=4392" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M12_1998_annual-meeting_wait-indefinitely.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1735,6 +1773,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1030" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M13_1994_press-club_fifty-declines.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1761,6 +1800,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=M1dA3R0BUC4&amp;t=4660" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M13_2012_annual-meeting_mr-market-serves-not-advises.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1773,6 +1813,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=1LWBphTImy4&amp;t=4196" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M13_2025_annual-meeting_nobody-knows.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1851,6 +1892,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=EyGwt5qVflY&amp;t=683" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M14_1999_annual-meeting_businesses-not-wiggles.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1863,6 +1905,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=2i3j88ehTpQ&amp;t=12698" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M14_1999_annual-meeting_a-big-enough-moat.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1875,6 +1918,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M14_2000_annual-meeting_widen-the-moat.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1926,6 +1970,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1937" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M15_1994_press-club_stomach-not-brain.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1945,6 +1990,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=RzGFP4n7zVE&amp;t=2417" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M15_1997_annual-meeting_volatility-is-a-huge-plus.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1957,6 +2003,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=w2XK-j7deEQ&amp;t=3532" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M15_1998_annual-meeting_no-attention-to-beta.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1969,6 +2016,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU&amp;t=613" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M15_2000_annual-meeting_voting-vs-weighing-machine.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -1981,6 +2029,7 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
             <div class="seg-clip">
               <video controls preload="none" autopictureinpicture src="clips/M15_2000_annual-meeting_two-ways-to-invest.mp4" style="max-width:100%"></video>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
               <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
@@ -3543,6 +3592,182 @@
             if (attempt && attempt.catch) { attempt.catch(function () {}); }
           } catch (e) {}
         });
+      })();
+    </script>
+    <script>
+      /* ---------- Watched-progress indicator under every clip ----------
+         A white glowing fill grows across a slim track as a clip is watched.
+         The fill shows the share of the clip ACTUALLY watched: it is built
+         from the union of the intervals the viewer really played (the
+         video's played ranges, merged with the intervals earlier visits
+         saved), so seeking past unwatched parts adds nothing and
+         rewatching a part never counts twice. At >=97% unique coverage —
+         or at the end of the clip with >=95% covered — the clip counts as
+         fully watched and the fill snaps solid. Progress is saved per clip
+         file in localStorage, so the two players that share one clip file
+         always show the same fill. */
+      (function () {
+        var STORE_KEY = 'gibbsClipProgress';
+
+        function mergeIntervals(list) {
+          var sorted = (list || []).filter(function (p) {
+            return p && isFinite(p[0]) && isFinite(p[1]) && p[1] > p[0];
+          }).slice().sort(function (a, b) { return a[0] - b[0]; });
+          var merged = [];
+          sorted.forEach(function (p) {
+            var last = merged[merged.length - 1];
+            if (last && p[0] <= last[1] + 0.05) {
+              if (p[1] > last[1]) { last[1] = p[1]; }
+            } else {
+              merged.push([p[0], p[1]]);
+            }
+          });
+          return merged;
+        }
+        function watchedSeconds(entry) {
+          var total = 0;
+          entry.intervals.forEach(function (p) { total += p[1] - p[0]; });
+          return total;
+        }
+        function round2(n) { return Math.round(n * 100) / 100; }
+
+        /* Stored entries: { intervals: [[start, end], ...], complete: bool }.
+           Older saves stored a plain fraction (furthest point reached, which
+           seeking could inflate). Those migrate gracefully: a fraction of
+           0.97 or more was already displayed as fully watched, so it becomes
+           complete; a smaller fraction cannot be turned back into honestly
+           watched intervals, so that clip starts fresh. Nothing here throws
+           on an unexpected shape. */
+        function normalizeEntry(value) {
+          if (typeof value === 'number' && isFinite(value)) {
+            return value >= 0.97
+              ? { intervals: [], complete: true }
+              : { intervals: [], complete: false };
+          }
+          if (value && typeof value === 'object' && Array.isArray(value.intervals)) {
+            return { intervals: mergeIntervals(value.intervals), complete: !!value.complete };
+          }
+          return { intervals: [], complete: false };
+        }
+
+        var store = {};
+        try {
+          var raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+          if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+            Object.keys(raw).forEach(function (k) { store[k] = normalizeEntry(raw[k]); });
+          }
+        } catch (e) { store = {}; }
+
+        function save() {
+          try {
+            var out = {};
+            Object.keys(store).forEach(function (k) {
+              var e = store[k];
+              out[k] = {
+                intervals: e.intervals.map(function (p) { return [round2(p[0]), round2(p[1])]; }),
+                complete: !!e.complete
+              };
+            });
+            localStorage.setItem(STORE_KEY, JSON.stringify(out));
+          } catch (e) {}
+        }
+        function entryFor(key) {
+          if (!store[key]) { store[key] = { intervals: [], complete: false }; }
+          return store[key];
+        }
+        function clipKey(video) {
+          var src = video.getAttribute('src') || video.src || '';
+          return src.split('/').pop();
+        }
+        function pct(frac) { return (Math.round(frac * 1000) / 10) + '%'; }
+
+        var byKey = {};
+        var players = [];
+        document.querySelectorAll('.seg-clip video').forEach(function (video) {
+          var wrap = video.closest ? video.closest('.seg-clip') : video.parentNode;
+          var track = wrap ? wrap.querySelector('.clip-progress') : null;
+          var fill = track ? track.querySelector('.clip-progress-fill') : null;
+          if (!fill) { return; }
+          var entry = { video: video, fill: fill, key: clipKey(video) };
+          players.push(entry);
+          (byKey[entry.key] = byKey[entry.key] || []).push(entry);
+        });
+
+        function fractionFor(key, duration) {
+          var entry = store[key];
+          if (!entry) { return 0; }
+          if (entry.complete) { return 1; }
+          if (!duration || !isFinite(duration) || duration <= 0) { return 0; }
+          var frac = watchedSeconds(entry) / duration;
+          return frac >= 0.97 ? 1 : Math.max(0, Math.min(1, frac));
+        }
+        function applyFill(key) {
+          var group = byKey[key] || [];
+          /* Twins share one file, so they share one duration: use the first
+             valid duration in the group for all of them, so a twin whose
+             metadata has not loaded yet still shows the shared fill. */
+          var duration = 0;
+          group.forEach(function (entry) {
+            var d = entry.video.duration;
+            if (!duration && d && isFinite(d) && d > 0) { duration = d; }
+          });
+          var width = pct(fractionFor(key, duration));
+          group.forEach(function (entry) { entry.fill.style.width = width; });
+        }
+
+        /* Merge whatever this player has actually played this session into
+           the saved intervals for the clip, then refresh the fill. */
+        function syncFromPlayed(video, key) {
+          var entry = entryFor(key);
+          if (!entry.complete) {
+            var ranges = [];
+            try {
+              var played = video.played;
+              if (played) {
+                for (var i = 0; i < played.length; i++) {
+                  ranges.push([played.start(i), played.end(i)]);
+                }
+              }
+            } catch (e) { ranges = []; }
+            if (ranges.length) {
+              entry.intervals = mergeIntervals(entry.intervals.concat(ranges));
+            }
+            var d = video.duration;
+            if (d && isFinite(d) && d > 0 && watchedSeconds(entry) / d >= 0.97) {
+              entry.complete = true;
+            }
+            save();
+          }
+          applyFill(key);
+        }
+
+        players.forEach(function (entry) {
+          var video = entry.video;
+          var key = entry.key;
+          applyFill(key);
+          video.addEventListener('loadedmetadata', function () { applyFill(key); });
+          video.addEventListener('durationchange', function () { applyFill(key); });
+          video.addEventListener('timeupdate', function () { syncFromPlayed(video, key); });
+          video.addEventListener('pause', function () { syncFromPlayed(video, key); });
+          video.addEventListener('ended', function () {
+            syncFromPlayed(video, key);
+            var e = entryFor(key);
+            var d = video.duration;
+            if (!e.complete && d && isFinite(d) && d > 0 &&
+                watchedSeconds(e) / d >= 0.95) {
+              e.complete = true;
+              save();
+            }
+            applyFill(key);
+          });
+        });
+
+        window.GibbsClipProgress = {
+          store: store,
+          fractionFor: fractionFor,
+          mergeIntervals: mergeIntervals,
+          watchedSeconds: watchedSeconds
+        };
       })();
     </script>
   </body>
