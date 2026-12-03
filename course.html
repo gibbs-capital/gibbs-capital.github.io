@@ -233,10 +233,52 @@
       .bb-lock { padding: 4px 12px; font-size: 12.5px; border-color: var(--tile-border); color: var(--muted); }
       .bb-lock:hover { background: var(--tile-hover); color: var(--text); }
 
+      .tc-game {
+        border: 1px solid var(--tile-border); border-radius: 12px;
+        background: var(--icon-box); padding: 14px 16px; margin: 0 0 14px;
+      }
+      .tc-game h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: var(--gold-bright); }
+      .tc-intro { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+      .tc-picker { display: flex; flex-direction: column; gap: 8px; }
+      .tc-picker[hidden], .tc-stage[hidden] { display: none !important; }
+      .tc-co, .tc-opt, .tc-btn {
+        font: inherit; cursor: pointer; font-weight: 700;
+        border: 1px solid var(--gold); background: transparent; color: var(--gold-bright);
+      }
+      .tc-co { text-align: left; padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.45; }
+      .tc-co:hover, .tc-opt:hover, .tc-btn:hover { background: var(--tile-hover); }
+      .tc-co-name { display: block; font-size: 15px; color: var(--text); }
+      .tc-co-meta, .tc-co-blurb { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+      .tc-co-blurb { font-style: italic; }
+      .tc-played { color: var(--gold-bright); font-weight: 700; }
+      .tc-back { margin: 0 0 10px; }
+      .tc-head { margin: 0 0 2px; font-size: 16px; font-weight: 800; color: var(--text); }
+      .tc-meta { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+      .tc-progress { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+      .tc-case { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--text); }
+      .tc-note { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+      .tc-q { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; color: var(--text); }
+      .tc-opts { display: flex; flex-direction: column; gap: 8px; }
+      .tc-opt { text-align: left; padding: 8px 14px; border-radius: 999px; font-size: 14px; line-height: 1.4; }
+      .tc-board { margin: 12px 0 0; }
+      .tc-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid rgba(167, 188, 212, 0.18); font-size: 14px; line-height: 1.45; }
+      .tc-row-name { font-weight: 700; color: var(--text); white-space: nowrap; }
+      .tc-row-nums { color: var(--muted); text-align: right; }
+      .tc-row-nums b { color: var(--text); }
+      .tc-verdict { margin: 14px 0 0; font-size: 15px; line-height: 1.55; color: var(--text); }
+      .tc-pass { color: var(--gold-bright); font-weight: 800; }
+      .tc-fail { color: #e0a08c; font-weight: 800; }
+      .tc-lesson { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+      .tc-caution { margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: #e0a08c; }
+      .tc-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+      .tc-btn { padding: 7px 18px; border-radius: 999px; font-size: 14px; }
+      .tc-btn.ghost { border-color: var(--tile-border); color: var(--muted); }
+      .tc-btn.ghost:hover { color: var(--text); }
+
       @media print {
         body { background: #fff; color: #000; }
         .wrap { max-width: none; padding: 0; }
-        .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .music-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win { display: none !important; }
+        .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .music-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game { display: none !important; }
         .module[hidden] { display: block !important; }
         .seg[hidden] { display: flex !important; }
         .adv-links[hidden] { display: block !important; }
@@ -476,6 +518,10 @@
               <p class="seg-point">Price follows earnings over time: one famous drink company earned 30 times more per share over 32 years, and the stock rose 30-fold. There is a company behind every stock.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=865" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M01_1994_press-club_price-follows-earnings.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -522,6 +568,10 @@
               <p class="seg-point">Nobody can predict the market or the economy; 14 minutes a year on economics wastes 12. Watch facts instead: used-car prices for autos, occupancy for hotels, inventories for materials.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=893" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M02_1994_press-club_watch-facts-not-forecasts.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -569,6 +619,36 @@
           <p class="rule-text">Build three cases for every stock: bear, base, bull. The base case must clear about 20% a year to be interesting. The bear case must not lose money. Protect the downside two other ways as well: a balance sheet that cannot kill the company, and portfolio math — being right 6 times out of 10 is enough if the winners pay for the losers.</p>
           <p class="rule-note">The case method itself is taught in the plain text above — no original clip teaches it.</p>
         </div>
+        <ul class="segs">
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">Press club speech, 1994</span><span class="seg-watch">23:55</span>
+              <p class="seg-point">Your bear case is the balance sheet: a company with valuable assets and no debt fell from $14 to $3 and still paid out about $50. It is very hard to go bankrupt if you do not have any debt.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1435" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M03_1994_press-club_no-debt-sum-of-parts.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
+          </li>
+        </ul>
+        <div class="tc-game" id="tc-game">
+          <h3>Play it — the Three Cases game</h3>
+          <p class="tc-intro">Pick a company. For each case — bear, base, bull — pick the earnings per share four years out, then the multiple the market will pay for them. The two rules from the bubble above decide the verdict: the base case must clear about 20% a year, and the bear case must not lose money.</p>
+          <div class="tc-picker" id="tc-picker"></div>
+          <div class="tc-stage" id="tc-stage" hidden>
+            <p class="tc-back"><button type="button" class="tc-btn ghost" id="tc-quit">&larr; Pick a different company</button></p>
+            <p class="tc-head" id="tc-head"></p>
+            <p class="tc-meta" id="tc-meta"></p>
+            <p class="tc-progress" id="tc-progress"></p>
+            <p class="tc-case" id="tc-case"></p>
+            <p class="tc-note" id="tc-note"></p>
+            <p class="tc-q" id="tc-q"></p>
+            <div class="tc-opts" id="tc-opts"></div>
+            <div class="tc-board" id="tc-board"></div>
+            <div id="tc-after"></div>
+          </div>
+        </div>
       </section>
 
       <section class="module" id="module-4">
@@ -592,6 +672,10 @@
               <p class="seg-point">Sum of the parts: one company held stakes in steel, aluminum, cement, broadcasting, and a vehicle maker, with no debt — and the whole company sold for about $75 million. The market had done the math wrong.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1435" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M03_1994_press-club_no-debt-sum-of-parts.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -645,6 +729,10 @@
               <p class="seg-point">One famous camera company fell from $130 to $100 — &#x27;what a buy&#x27; — then to $18 within a year. It had no debt; it was just overpriced. Down is not cheap.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1397" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M05_1994_press-club_down-is-not-cheap.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -652,6 +740,10 @@
               <p class="seg-point">&#x27;They always come back&#x27; is a fallacy: some famous names took over 50 years to regain an old high, and many never came back at all.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1573" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M05_1994_press-club_always-come-back.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -698,6 +790,10 @@
               <p class="seg-point">Avoid long shots and &#x27;whisper stocks.&#x27; Real stories can be said out loud and checked against the business.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1728" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M06_1994_press-club_whisper-stocks.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -751,6 +847,10 @@
               <p class="seg-point">You have plenty of time. One retailer could be bought 10 years after going public and still return 35 times your money; a drug already on sale for two full years still returned 5 to 6 times. Buy growth you can already see working.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1120" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M07_1994_press-club_plenty-of-time.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -758,6 +858,10 @@
               <p class="seg-point">Growth and value are not two distinct categories. Growth is one component of value, not a separate religion.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU&amp;t=74" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M07_2000_annual-meeting_growth-part-of-value.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -840,6 +944,10 @@
               <p class="seg-point">People put half their savings into a tip heard on a bus and never looked at the balance sheet. Before the story, before the price: the balance sheet.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=830" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M09_1994_press-club_balance-sheet-first.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -897,6 +1005,10 @@
               <p class="seg-point">In your own industry you will see plenty of stocks. You do not need a lot of five-baggers in a lifetime to make serious money.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1290" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M10_1994_press-club_your-own-industry.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -950,6 +1062,10 @@
               <p class="seg-point">Do not get attached to a stock. If the fundamentals slip, you have to say goodbye — the stock does not know you own it. The best stocks pay off in the fifth, sixth, and seventh year, not the fifth day.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1691" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M11_1994_press-club_stock-doesnt-know-you.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -1003,6 +1119,10 @@
               <p class="seg-point">If you like a stock at $14 and it goes to $6, that is great: you understand the company, the balance sheet is fine, and your target was $22. $14 to $22 is terrific; $6 to $22 is exceptional. Declines are the plan working.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1089" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M12_1994_press-club_liked-it-at-14.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -1010,6 +1130,10 @@
               <p class="seg-point">You have plenty of time. Waiting is not missing out — patience is a position.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1120" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M07_1994_press-club_plenty-of-time.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -1049,6 +1173,10 @@
               <p class="seg-point">In 93 years the market had 50 declines of 10% or more; 15 of those were 25% or more — a bear market about every six years. If you are not ready for that, you should not own stocks.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1030" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M13_1994_press-club_fifty-declines.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -1183,6 +1311,10 @@
               <p class="seg-point">There is always something to worry about, and the key organ in your body in the stock market is your stomach — it is not the brain. The only math you need: add 8 and 8 and get reasonably close to 16.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=72Pq5zKEi_g&amp;t=1937" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M15_1994_press-club_stomach-not-brain.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -1211,6 +1343,10 @@
               <p class="seg-point">In the short run the market is a voting machine; in the long run it is a weighing machine. Sooner or later the cash a business can produce governs its value — but it can take a long time.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=aQ1KARX2mwU&amp;t=613" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M15_2000_annual-meeting_voting-vs-weighing-machine.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -1517,6 +1653,263 @@
           });
         }
         if (isUnlocked()) { showUnlocked(false); } else { showLocked(); }
+      })();
+
+      (function () {
+        var picker = document.getElementById('tc-picker');
+        var stage = document.getElementById('tc-stage');
+        if (!picker || !stage) { return; }
+        var headEl = document.getElementById('tc-head');
+        var metaEl = document.getElementById('tc-meta');
+        var progressEl = document.getElementById('tc-progress');
+        var caseEl = document.getElementById('tc-case');
+        var noteEl = document.getElementById('tc-note');
+        var qEl = document.getElementById('tc-q');
+        var optsEl = document.getElementById('tc-opts');
+        var boardEl = document.getElementById('tc-board');
+        var afterEl = document.getElementById('tc-after');
+        var quitBtn = document.getElementById('tc-quit');
+
+        var YEARS = 4;
+        var COMPANIES = [
+          { name: 'Buckeye Tool Co.', blurb: 'A plain tool maker at a plain price.',
+            price: 18, eps: 2.00,
+            bear: { eps: [1.40, 1.80, 2.20], pe: [8, 10, 12] },
+            base: { eps: [2.60, 3.20, 3.80], pe: [12, 15, 18] },
+            bull: { eps: [4.40, 5.20, 6.00], pe: [16, 20, 24] } },
+          { name: 'Great Lakes Foods', blurb: 'A steady food stalwart.',
+            price: 26, eps: 2.50,
+            bear: { eps: [2.20, 2.50, 2.80], pe: [9, 11, 13] },
+            base: { eps: [3.10, 3.60, 4.20], pe: [12, 14, 16] },
+            bull: { eps: [4.60, 5.40, 6.20], pe: [15, 18, 21] } },
+          { name: 'Skyline Drones', blurb: 'A story stock priced for perfection.',
+            price: 60, eps: 1.00,
+            bear: { eps: [0.60, 0.90, 1.20], pe: [15, 20, 25] },
+            base: { eps: [1.60, 2.20, 3.00], pe: [25, 35, 45] },
+            bull: { eps: [3.60, 4.60, 5.60], pe: [35, 45, 55] },
+            trapBear: 'No honest build fixes a price that already assumes perfection: even the friendliest bear case here lands miles below $60. When the price assumes perfection, there is no margin of safety to protect you.' },
+          { name: 'Iron Range Mining', blurb: 'Earnings are at a cyclical peak.',
+            price: 22, eps: 3.00,
+            bear: { eps: [0.80, 1.20, 1.80], pe: [8, 10, 12] },
+            base: { eps: [2.00, 2.60, 3.20], pe: [12, 15, 18] },
+            bull: { eps: [3.40, 4.00, 4.60], pe: [14, 17, 20] },
+            trapBear: 'Cheap on peak earnings is a trap: today\u2019s $3.00 a share is the high-water mark, so when earnings fall back toward normal, the bear case can\u2019t reach today\u2019s price. The E in this P/E was the peak.' }
+        ];
+        var CASES = [
+          { key: 'bear', name: 'Bear case', sub: 'It goes badly',
+            note: 'A real bear case hurts: earnings flat or down, and the market pays less for them.' },
+          { key: 'base', name: 'Base case', sub: 'What you actually expect',
+            note: 'Growth has to be present, not just hoped for.' },
+          { key: 'bull', name: 'Bull case', sub: 'It goes well',
+            note: 'The upside, if things break right.' }
+        ];
+
+        var played = {};
+        var cur = -1;
+        var caseIdx = 0;
+        var phase = 'eps';
+        var picks = null;
+
+        function money(x) { return '$' + x.toFixed(2); }
+        function pct(x) { return (x >= 0 ? '+' : '\u2212') + Math.abs(x * 100).toFixed(1) + '%'; }
+        function todayPe(co) { return co.price / co.eps; }
+        function peText(x) {
+          var r = Math.round(x * 10) / 10;
+          return r % 1 === 0 ? String(r) : r.toFixed(1);
+        }
+        function fut(p) { return p.eps * p.pe; }
+        function ann(co, p) { return Math.pow(fut(p) / co.price, 1 / YEARS) - 1; }
+        function optBtn(label, fn) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'tc-opt';
+          b.textContent = label;
+          b.addEventListener('click', fn);
+          return b;
+        }
+
+        function renderPicker() {
+          picker.innerHTML = '';
+          COMPANIES.forEach(function (co, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'tc-co';
+            var name = document.createElement('span');
+            name.className = 'tc-co-name';
+            name.textContent = co.name;
+            if (played[i]) {
+              var tag = document.createElement('span');
+              tag.className = 'tc-played';
+              tag.textContent = played[i].pass ? ' \u2713 passed the test' : ' \u2713 ran it \u2014 didn\u2019t pass';
+              name.appendChild(tag);
+            }
+            var meta = document.createElement('span');
+            meta.className = 'tc-co-meta';
+            meta.textContent = money(co.price) + ' a share today \u00B7 earns ' + money(co.eps) +
+              ' a share \u00B7 P/E ' + peText(todayPe(co));
+            var blurb = document.createElement('span');
+            blurb.className = 'tc-co-blurb';
+            blurb.textContent = co.blurb;
+            b.appendChild(name);
+            b.appendChild(meta);
+            b.appendChild(blurb);
+            b.addEventListener('click', function () { startCompany(i); });
+            picker.appendChild(b);
+          });
+        }
+
+        function startCompany(i) {
+          cur = i;
+          caseIdx = 0;
+          phase = 'eps';
+          picks = { bear: {}, base: {}, bull: {} };
+          picker.hidden = true;
+          stage.hidden = false;
+          renderStep();
+        }
+        function showPicker() {
+          stage.hidden = true;
+          picker.hidden = false;
+          renderPicker();
+        }
+
+        function renderBoard() {
+          var co = COMPANIES[cur];
+          boardEl.innerHTML = '';
+          CASES.forEach(function (c) {
+            var p = picks[c.key];
+            if (p.eps == null || p.pe == null) { return; }
+            var row = document.createElement('div');
+            row.className = 'tc-row';
+            var nm = document.createElement('span');
+            nm.className = 'tc-row-name';
+            nm.textContent = c.name;
+            var nums = document.createElement('span');
+            nums.className = 'tc-row-nums';
+            nums.appendChild(document.createTextNode('EPS ' + money(p.eps) + ' \u00D7 ' + p.pe + ' = '));
+            var b = document.createElement('b');
+            b.textContent = money(fut(p));
+            nums.appendChild(b);
+            nums.appendChild(document.createTextNode(' (' + pct(ann(co, p)) + '/yr)'));
+            row.appendChild(nm);
+            row.appendChild(nums);
+            boardEl.appendChild(row);
+          });
+        }
+
+        function renderStep() {
+          var co = COMPANIES[cur];
+          headEl.textContent = co.name;
+          metaEl.textContent = money(co.price) + ' a share today \u00B7 earns ' + money(co.eps) +
+            ' a share \u00B7 today\u2019s P/E is ' + peText(todayPe(co)) + '\u00D7';
+          afterEl.innerHTML = '';
+          renderBoard();
+          if (phase === 'verdict') { renderVerdict(); return; }
+          var c = CASES[caseIdx];
+          var data = co[c.key];
+          progressEl.textContent = 'Case ' + (caseIdx + 1) + ' of 3';
+          caseEl.textContent = c.name + ' \u2014 ' + c.sub.toLowerCase();
+          noteEl.textContent = c.note;
+          optsEl.innerHTML = '';
+          if (phase === 'eps') {
+            qEl.textContent = 'Earnings per share in ' + YEARS + ' years?';
+            data.eps.forEach(function (v) {
+              optsEl.appendChild(optBtn(money(v) + ' a share', function () {
+                picks[c.key].eps = v;
+                phase = 'pe';
+                renderStep();
+              }));
+            });
+          } else if (phase === 'pe') {
+            var e = picks[c.key].eps;
+            qEl.textContent = 'EPS of ' + money(e) + ' \u2014 what multiple will the market pay?';
+            data.pe.forEach(function (v) {
+              optsEl.appendChild(optBtn(v + '\u00D7 earnings \u2192 ' + money(e * v), function () {
+                picks[c.key].pe = v;
+                phase = 'caseDone';
+                renderStep();
+              }));
+            });
+          } else {
+            qEl.textContent = '';
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tc-btn';
+            btn.textContent = caseIdx >= 2 ? 'See the verdict' : 'Next: ' + CASES[caseIdx + 1].name;
+            btn.addEventListener('click', function () {
+              if (caseIdx >= 2) { phase = 'verdict'; } else { caseIdx++; phase = 'eps'; }
+              renderStep();
+            });
+            afterEl.appendChild(btn);
+          }
+        }
+
+        function renderVerdict() {
+          var co = COMPANIES[cur];
+          progressEl.textContent = 'The verdict';
+          caseEl.textContent = '';
+          noteEl.textContent = '';
+          qEl.textContent = '';
+          optsEl.innerHTML = '';
+          var bearOk = fut(picks.bear) >= co.price - 1e-9;
+          var baseOk = ann(co, picks.base) >= 0.20 - 1e-9;
+          var pass = bearOk && baseOk;
+          played[cur] = { pass: pass };
+          var v = document.createElement('div');
+          v.className = 'tc-verdict';
+          var head = document.createElement('span');
+          head.className = pass ? 'tc-pass' : 'tc-fail';
+          head.textContent = pass ? 'PASSES THE TEST' : 'FAILS THE TEST';
+          v.appendChild(head);
+          v.appendChild(document.createElement('br'));
+          v.appendChild(document.createTextNode(pass
+            ? 'At ' + money(co.price) + ', the downside is covered and the base case pays. This is what a buy zone looks like.'
+            : 'At ' + money(co.price) + ', this one doesn\u2019t clear the bar. You pass on it and wait for your price.'));
+          afterEl.appendChild(v);
+          if (!bearOk) {
+            var l1 = document.createElement('p');
+            l1.className = 'tc-lesson';
+            l1.textContent = co.trapBear || 'The bear case loses money \u2014 no margin of safety at this price.';
+            afterEl.appendChild(l1);
+          }
+          if (!baseOk) {
+            var l2 = document.createElement('p');
+            l2.className = 'tc-lesson';
+            l2.textContent = 'The base case doesn\u2019t clear about 20% a year \u2014 not enough growth for the price.';
+            afterEl.appendChild(l2);
+          }
+          var bear = picks.bear;
+          var epsTop = bear.eps >= Math.max.apply(null, co.bear.eps);
+          var peTop = bear.pe >= Math.max.apply(null, co.bear.pe);
+          if (epsTop || peTop) {
+            var c1 = document.createElement('p');
+            c1.className = 'tc-caution';
+            c1.textContent = 'One caution: your bear case assumed ' +
+              (epsTop ? 'the rosiest earnings on offer' : '') +
+              (epsTop && peTop ? ' and ' : '') +
+              (peTop ? 'the rosiest multiple on offer' : '') +
+              '. A bear case that friendly isn\u2019t protecting anybody.';
+            afterEl.appendChild(c1);
+          }
+          var actions = document.createElement('div');
+          actions.className = 'tc-actions';
+          var again = document.createElement('button');
+          again.type = 'button';
+          again.className = 'tc-btn';
+          again.textContent = 'Run ' + co.name + ' again';
+          again.addEventListener('click', function () { startCompany(cur); });
+          var other = document.createElement('button');
+          other.type = 'button';
+          other.className = 'tc-btn ghost';
+          other.textContent = 'Try another company';
+          other.addEventListener('click', showPicker);
+          actions.appendChild(again);
+          actions.appendChild(other);
+          afterEl.appendChild(actions);
+        }
+
+        if (quitBtn) { quitBtn.addEventListener('click', showPicker); }
+        renderPicker();
       })();
     </script>
   </body>
