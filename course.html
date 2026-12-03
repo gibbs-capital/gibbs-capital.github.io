@@ -205,30 +205,58 @@
 
       .adv-links[hidden], .bb-stage[hidden], .bb-game[hidden] { display: none !important; }
       .bb-game {
-        border: 1px solid var(--tile-border); border-radius: 12px;
-        background: var(--icon-box); padding: 14px 16px; margin-top: 12px;
+        border: 1px solid var(--gold); border-radius: 14px;
+        background:
+          radial-gradient(ellipse 90% 55% at 50% 0%, rgba(216, 178, 74, 0.10), transparent 70%),
+          linear-gradient(180deg, var(--icon-box), var(--bg-deep));
+        box-shadow:
+          inset 0 0 0 3px var(--bg-deep),
+          inset 0 0 0 4px var(--tile-border),
+          inset 0 0 34px rgba(0, 0, 0, 0.55);
+        padding: 18px 18px 16px; margin-top: 12px;
       }
-      .bb-game h3 { margin: 0 0 6px; }
+      .bb-game h3 { margin: 0 0 6px; color: var(--gold-bright); letter-spacing: 0.03em; }
       .bb-intro { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
       .bb-btn, .bb-opt, .bb-lock {
         font: inherit; cursor: pointer; border-radius: 999px; font-weight: 700;
         border: 1px solid var(--gold); background: transparent; color: var(--gold-bright);
       }
-      .bb-btn { padding: 7px 18px; font-size: 14px; }
+      .bb-btn { padding: 8px 22px; font-size: 14px; letter-spacing: 0.04em; }
       .bb-btn:hover, .bb-opt:hover { background: var(--tile-hover); }
-      .bb-progress { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
-      .bb-dots { display: flex; gap: 6px; margin: 0 0 12px; }
-      .bb-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--gold); }
-      .bb-dot.on { background: var(--gold); }
-      .bb-block { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--text); }
+      .bb-progress { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+      .bb-dots { display: flex; gap: 10px; margin: 2px 0 16px; align-items: center; }
+      .bb-dot {
+        flex: 0 0 auto; width: 11px; height: 11px; border-radius: 2px;
+        transform: rotate(45deg);
+        border: 1px solid var(--gold); background: rgba(216, 178, 74, 0.08);
+        box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.5);
+      }
+      .bb-dot.on { background: var(--gold); box-shadow: 0 0 8px rgba(216, 178, 74, 0.7); }
+      .bb-block { margin: 0 0 4px; font-size: 17px; font-weight: 800; letter-spacing: 0.02em; color: var(--gold-bright); }
       .bb-q { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; color: var(--text); }
-      .bb-opts { display: flex; flex-direction: column; gap: 8px; }
-      .bb-opt { text-align: left; padding: 8px 14px; font-size: 14px; line-height: 1.4; }
+      .bb-opts { display: flex; flex-direction: column; gap: 9px; }
+      .bb-opt {
+        text-align: left; padding: 11px 15px; font-size: 14px; line-height: 1.45;
+        border-radius: 8px; border: 1px solid #2c4a6b; color: var(--text);
+        background: linear-gradient(180deg, #16293f, #0d1d33);
+        box-shadow:
+          inset 0 1px 0 rgba(243, 246, 250, 0.07),
+          inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+          0 2px 5px rgba(0, 0, 0, 0.35);
+      }
+      .bb-opt:hover { background: linear-gradient(180deg, #1b324e, #11253c); }
       .bb-opt:disabled { opacity: 0.55; cursor: default; }
-      .bb-opt.right { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); opacity: 1; }
+      .bb-opt.right {
+        background: var(--gold); color: var(--bg-deep); border-color: var(--gold-bright);
+        opacity: 1; animation: bb-flash 0.55s ease-out;
+      }
+      @keyframes bb-flash {
+        0% { box-shadow: 0 0 0 0 rgba(240, 205, 99, 0.85); }
+        100% { box-shadow: 0 0 26px 8px rgba(240, 205, 99, 0); }
+      }
       .bb-msg { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); min-height: 1.2em; }
       .bb-msg.good { color: var(--gold-bright); font-weight: 700; }
-      .bb-win { margin: 12px 0 0; font-size: 14.5px; font-weight: 700; line-height: 1.5; color: var(--gold-bright); }
+      .bb-win { margin: 12px 0 0; font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--gold-bright); }
       .bb-lock-row { margin: 14px 0 0; }
       .bb-lock { padding: 4px 12px; font-size: 12.5px; border-color: var(--tile-border); color: var(--muted); }
       .bb-lock:hover { background: var(--tile-hover); color: var(--text); }
@@ -275,10 +303,41 @@
       .tc-btn.ghost { border-color: var(--tile-border); color: var(--muted); }
       .tc-btn.ghost:hover { color: var(--text); }
 
+      .gf-game {
+        border: 1px solid var(--tile-border); border-radius: 12px;
+        background: var(--icon-box); padding: 14px 16px; margin: 12px 0 0;
+      }
+      .gf-game h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: var(--gold-bright); }
+      .gf-intro { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+      .gf-stage[hidden], .gf-fact[hidden] { display: none !important; }
+      .gf-btn, .gf-opt {
+        font: inherit; cursor: pointer; border-radius: 999px; font-weight: 700;
+        border: 1px solid var(--gold); background: transparent; color: var(--gold-bright);
+      }
+      .gf-btn { padding: 7px 18px; font-size: 14px; }
+      .gf-btn:hover, .gf-opt:hover { background: var(--tile-hover); }
+      .gf-progress { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+      .gf-dots { display: flex; gap: 6px; margin: 0 0 12px; }
+      .gf-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--gold); }
+      .gf-dot.on { background: var(--gold); }
+      .gf-clue { margin: 0 0 12px; font-size: 15px; font-style: italic; line-height: 1.55; color: var(--text); }
+      .gf-opts { display: flex; flex-direction: column; gap: 8px; }
+      .gf-opt { text-align: left; padding: 8px 14px; font-size: 14px; line-height: 1.4; }
+      .gf-opt:disabled { opacity: 0.55; cursor: default; }
+      .gf-opt.right { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); opacity: 1; }
+      .gf-opt.wrong { border-color: #b0503c; color: #e0a08c; opacity: 1; }
+      .gf-fact { margin: 14px 0 0; }
+      .gf-verdict { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: #e0a08c; }
+      .gf-verdict.good { color: var(--gold-bright); }
+      .gf-facttext { margin: 0 0 8px; font-size: 14px; line-height: 1.55; color: var(--text); }
+      .gf-lesson { margin: 0 0 12px; font-size: 14px; line-height: 1.55; color: var(--gold-bright); }
+      .gf-score { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--text); }
+      .gf-close { margin: 0 0 12px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+
       @media print {
         body { background: #fff; color: #000; }
         .wrap { max-width: none; padding: 0; }
-        .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .music-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game { display: none !important; }
+        .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .music-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game { display: none !important; }
         .module[hidden] { display: block !important; }
         .seg[hidden] { display: flex !important; }
         .adv-links[hidden] { display: block !important; }
@@ -359,14 +418,16 @@
         <p class="lede">Every segment in this course is cut from one of these complete
         recordings. Open the full video when you want to go deeper than the segment.</p>
         <div class="bb-game" id="bb-game">
-          <h3>The 7 Building Blocks</h3>
-          <p class="bb-intro">The full videos are the deep end of this course. Answer all seven
-          building blocks — the foundation everything here stands on — and they unlock.</p>
+          <h3>Seven Keys to the Full Videos</h3>
+          <p class="bb-intro">The full videos are locked — and seven keys open them, one for each
+          building block, the foundation everything here stands on. Answer all seven
+          building blocks to earn the keys and unlock the deep end.</p>
           <div class="bb-stage" id="bb-stage-start">
+            <div class="bb-dots" aria-hidden="true"><span class="bb-dot"></span><span class="bb-dot"></span><span class="bb-dot"></span><span class="bb-dot"></span><span class="bb-dot"></span><span class="bb-dot"></span><span class="bb-dot"></span></div>
             <button type="button" class="bb-btn" id="bb-start">Start the game</button>
           </div>
           <div class="bb-stage" id="bb-stage-quiz" hidden>
-            <p class="bb-progress" id="bb-progress">Building block 1 of 7</p>
+            <p class="bb-progress" id="bb-progress">Key 1 of 7</p>
             <div class="bb-dots" id="bb-dots" aria-hidden="true"></div>
             <p class="bb-block" id="bb-block"></p>
             <p class="bb-q" id="bb-q"></p>
@@ -422,8 +483,8 @@
           <li><a href="https://www.youtube.com/watch?v=2j4FVxjHsnw" target="_blank" rel="noopener noreferrer">Compiled meeting clips</a></li>
           <li><a href="https://www.youtube.com/watch?v=-acgETxJxwo" target="_blank" rel="noopener noreferrer">Compiled interview clips</a></li>
         </ul>
-        <p class="bb-win" id="bb-win" hidden>You named all seven building blocks — the full videos are unlocked. Enjoy the deep end.</p>
-        <p class="bb-lock-row"><button type="button" class="bb-lock" id="bb-lock">Lock again</button></p>
+        <p class="bb-win" id="bb-win" hidden>ALL SEVEN KEYS. You named all seven building blocks — the full videos are unlocked. Enjoy the deep end.</p>
+        <p class="bb-lock-row"><button type="button" class="bb-lock" id="bb-lock">Lock it again</button></p>
         </div>
       </aside>
       </div>
@@ -1228,6 +1289,30 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=-acgETxJxwo&amp;t=197" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
         </ul>
+        <div class="gf-game" id="gf-game">
+          <h3>Play it — The Great Falls</h3>
+          <p class="gf-intro">Ten times the market fell off a cliff. Each round gives you the scene — the fear, the headlines, the size of the fall. Name the fall.</p>
+          <div class="gf-stage" id="gf-stage-start">
+            <button type="button" class="gf-btn" id="gf-start">Start</button>
+          </div>
+          <div class="gf-stage" id="gf-stage-quiz" hidden>
+            <p class="gf-progress" id="gf-progress"></p>
+            <div class="gf-dots" id="gf-dots"></div>
+            <p class="gf-clue" id="gf-clue"></p>
+            <div class="gf-opts" id="gf-opts"></div>
+            <div class="gf-fact" id="gf-fact" hidden>
+              <p class="gf-verdict" id="gf-verdict"></p>
+              <p class="gf-facttext" id="gf-facttext"></p>
+              <p class="gf-lesson" id="gf-lesson"></p>
+              <button type="button" class="gf-btn" id="gf-next">Next fall</button>
+            </div>
+          </div>
+          <div class="gf-stage" id="gf-stage-done" hidden>
+            <p class="gf-score" id="gf-score"></p>
+            <p class="gf-close">Every one of those falls felt like the end of the world while it was happening. Every one of them ended. The building blocks are how you behave while it&rsquo;s falling.</p>
+            <button type="button" class="gf-btn" id="gf-again">Play again</button>
+          </div>
+        </div>
       </section>
 
       <section class="module" id="module-14">
@@ -1594,9 +1679,12 @@
         function renderQuestion() {
           advancing = false;
           var item = QUESTIONS[idx];
-          progressEl.textContent = 'Building block ' + (idx + 1) + ' of ' + QUESTIONS.length;
+          progressEl.textContent = 'Key ' + (idx + 1) + ' of ' + QUESTIONS.length;
           renderDots();
-          blockEl.textContent = item.block;
+          var keyName = item.block;
+          var keySep = keyName.indexOf('\u2014 ');
+          if (keySep >= 0) { keyName = keyName.slice(keySep + 2); }
+          blockEl.textContent = keyName;
           qEl.textContent = item.q;
           msgEl.textContent = '';
           msgEl.className = 'bb-msg';
@@ -1619,8 +1707,8 @@
             btn.classList.add('right');
             optsEl.querySelectorAll('.bb-opt').forEach(function (b) { b.disabled = true; });
             msgEl.textContent = idx + 1 === QUESTIONS.length
-              ? 'That\u2019s it \u2014 that was the last one\u2026'
-              : 'That\u2019s it. On to the next building block\u2026';
+              ? 'Key earned \u2014 that was the last one\u2026'
+              : 'Key earned. On to the next key\u2026';
             msgEl.className = 'bb-msg good';
             idx++;
             renderDots();
@@ -1628,7 +1716,7 @@
               if (idx >= QUESTIONS.length) { finish(); } else { renderQuestion(); }
             }, 1100);
           } else {
-            msgEl.textContent = 'Not quite \u2014 that one is covered in ' + item.hint + '. Have another go.';
+            msgEl.textContent = 'That key stays out of reach. Review ' + item.hint + ', then try again.';
             msgEl.className = 'bb-msg';
           }
         }
@@ -1910,6 +1998,162 @@
 
         if (quitBtn) { quitBtn.addEventListener('click', showPicker); }
         renderPicker();
+      })();
+
+      (function () {
+        var game = document.getElementById('gf-game');
+        if (!game) { return; }
+        var startStage = document.getElementById('gf-stage-start');
+        var quizStage = document.getElementById('gf-stage-quiz');
+        var doneStage = document.getElementById('gf-stage-done');
+        var startBtn = document.getElementById('gf-start');
+        var againBtn = document.getElementById('gf-again');
+        var progressEl = document.getElementById('gf-progress');
+        var dotsEl = document.getElementById('gf-dots');
+        var clueEl = document.getElementById('gf-clue');
+        var optsEl = document.getElementById('gf-opts');
+        var factEl = document.getElementById('gf-fact');
+        var verdictEl = document.getElementById('gf-verdict');
+        var factTextEl = document.getElementById('gf-facttext');
+        var lessonEl = document.getElementById('gf-lesson');
+        var nextBtn = document.getElementById('gf-next');
+        var scoreEl = document.getElementById('gf-score');
+
+        var ROUNDS = [
+          { clue: 'October. Banks are failing, breadlines are forming, and stocks bought on borrowed money are being wiped out.',
+            opts: ['The 1929 Crash', 'Black Monday, 1987', 'The 2020 COVID Crash'], correct: 0,
+            fact: 'The Dow fell about 89% from its 1929 peak to its 1932 low, and didn\u2019t regain that high until 1954 \u2014 twenty-five years. The investors it destroyed were the ones who had borrowed to buy.',
+            lesson: 'Leverage is what turns a fall into a funeral.' },
+          { clue: 'An oil embargo, gas lines, inflation running wild, a president resigning \u2014 and stocks bleed for two straight years.',
+            opts: ['The 1973\u201374 Stagflation Bear', 'The 1929 Crash', 'The 2022 Rate Shock'], correct: 0,
+            fact: 'The S&P 500 lost about 48% from January 1973 to October 1974. By the end of it, stocks were so hated that people were declaring them dead for a decade.',
+            lesson: 'Even the decade everyone gave up on ended \u2014 and the buyers of those years were made for a generation.' },
+          { clue: 'A single Monday. The Dow drops 22.6% in one day \u2014 still the biggest one-day fall in history. No war. And no depression follows.',
+            opts: ['Black Monday, 1987', 'The 2008 Financial Crisis', 'The 1929 Crash'], correct: 0,
+            fact: 'October 19, 1987. Selling fed on itself all day \u2014 panic in a loop. Then the economy kept growing anyway, and the market took back its high within about two years.',
+            lesson: 'Prices fell. Business value mostly didn\u2019t. Those aren\u2019t the same thing.' },
+          { clue: 'Russia defaults on its debt, and a giant hedge fund that borrowed too much starts to unwind. Stocks drop about 19% in six weeks.',
+            opts: ['1998 \u2014 Russia & LTCM', 'The 2008 Financial Crisis', 'The 2010 Flash Crash'], correct: 0,
+            fact: 'Summer 1998. The fund \u2014 Long-Term Capital Management \u2014 had to be bailed out, the Fed cut rates, and by November of the same year the market was at new highs.',
+            lesson: 'Somebody else\u2019s margin call can knock your stocks down. If you\u2019re not leveraged, that\u2019s an opportunity wearing a disguise.' },
+          { clue: 'Internet stocks with no earnings double on their first day of trading. A sock puppet is selling pet food online. Then the NASDAQ loses 78%.',
+            opts: ['The Dot-Com Bust, 2000\u201302', 'The 2020 COVID Crash', 'The 1973\u201374 Stagflation Bear'], correct: 0,
+            fact: 'The NASDAQ peaked in March 2000 and didn\u2019t get back to that high for 15 years. The businesses were stories. The prices were real.',
+            lesson: 'Price is what you pay \u2014 for earnings that never showed up.' },
+          { clue: 'Houses were the sure thing. Lehman Brothers falls, credit freezes around the world, the S&P 500 loses 57% \u2014 and Buffett writes an article titled \u201CBuy American. I Am.\u201D',
+            opts: ['The 2008 Financial Crisis', 'The 1973\u201374 Stagflation Bear', 'Black Monday, 1987'], correct: 0,
+            fact: 'The market bottomed on March 9, 2009, while the headlines were still terrible, and took back its high by 2013. The opportunity wore a disguise: fear.',
+            lesson: 'Let the market instruct you, not scare you \u2014 Building Block 6.' },
+          { clue: 'An ordinary Thursday afternoon \u2014 and in about twenty minutes the Dow falls nearly 1,000 points, then claws most of it back before the close.',
+            opts: ['The 2010 Flash Crash', 'Black Monday, 1987', 'The 2018 Christmas Eve Bottom'], correct: 0,
+            fact: 'May 6, 2010. A cascade of automated selling knocked solid blue-chip stocks down to pennies for a few minutes \u2014 then most of the fall reversed the same day.',
+            lesson: 'Sometimes the fall is the machine, not the business. A price can be plain wrong for an afternoon.' },
+          { clue: 'Trade-war headlines and a central banker saying rates are on \u201Cautopilot.\u201D By Christmas Eve the S&P 500 is down almost 20%.',
+            opts: ['The 2018 Christmas Eve Bottom', 'The 2022 Rate Shock', 'The 2010 Flash Crash'], correct: 0,
+            fact: 'The fall ran from September to December 24, 2018 \u2014 the S&P 500 down 19.8%. In January the Fed changed its tune, and by April 2019 the market was at new highs.',
+            lesson: 'A near-20% fall over a comment. Sentiment moved; the businesses barely did.' },
+          { clue: 'A virus shuts the whole world down. The S&P 500 falls 34% in about a month \u2014 the fastest bear market ever recorded.',
+            opts: ['The 2020 COVID Crash', 'The 2008 Financial Crisis', 'The Dot-Com Bust, 2000\u201302'], correct: 0,
+            fact: 'Fastest down, and one of the fastest back \u2014 new highs by August 2020. Anyone who panic-sold in March locked in the bottom.',
+            lesson: 'The fall isn\u2019t the risk. Your reaction to it is.' },
+          { clue: 'Inflation hits a 40-year high, the Fed hikes rates at the fastest pace in decades, and yesterday\u2019s pandemic darlings lose half to three-quarters of their value.',
+            opts: ['The 2022 Rate Shock', 'The 1973\u201374 Stagflation Bear', 'The 2018 Christmas Eve Bottom'], correct: 0,
+            fact: 'The S&P 500 fell about 25% from January to October 2022. It bottomed that October and reached new highs by January 2024.',
+            lesson: 'The same stories got priced twice \u2014 once on the way up, once on the way down. The price you pay decides which fall you can survive.' }
+        ];
+
+        var idx = 0;
+        var score = 0;
+        var answered = false;
+        var runOrder = [];
+
+        function shuffledEntries(item) {
+          var entries = item.opts.map(function (text, i) {
+            return { text: text, right: i === item.correct };
+          });
+          for (var i = entries.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = entries[i]; entries[i] = entries[j]; entries[j] = t;
+          }
+          return entries;
+        }
+        function newGame() {
+          runOrder = ROUNDS.map(shuffledEntries);
+        }
+        function renderDots() {
+          dotsEl.innerHTML = '';
+          for (var i = 0; i < ROUNDS.length; i++) {
+            var d = document.createElement('span');
+            d.className = 'gf-dot' + (i < idx || (i === idx && answered) ? ' on' : '');
+            dotsEl.appendChild(d);
+          }
+        }
+        function renderRound() {
+          answered = false;
+          var item = ROUNDS[idx];
+          progressEl.textContent = 'Fall ' + (idx + 1) + ' of ' + ROUNDS.length;
+          renderDots();
+          clueEl.textContent = '\u201C' + item.clue + '\u201D';
+          factEl.hidden = true;
+          optsEl.innerHTML = '';
+          var entries = runOrder[idx] || shuffledEntries(item);
+          entries.forEach(function (entry) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'gf-opt';
+            b.textContent = entry.text;
+            b._gfEntry = entry;
+            b.addEventListener('click', function () { answer(entry, b); });
+            optsEl.appendChild(b);
+          });
+        }
+        function answer(entry, btn) {
+          if (answered) { return; }
+          answered = true;
+          var item = ROUNDS[idx];
+          if (entry.right) { score++; }
+          optsEl.querySelectorAll('.gf-opt').forEach(function (b) {
+            b.disabled = true;
+            if (b._gfEntry && b._gfEntry.right) { b.classList.add('right'); }
+            else if (b === btn) { b.classList.add('wrong'); }
+          });
+          verdictEl.textContent = entry.right ? 'That\u2019s the one.' : 'It was ' + item.opts[item.correct] + '.';
+          verdictEl.className = 'gf-verdict' + (entry.right ? ' good' : '');
+          factTextEl.textContent = item.fact;
+          lessonEl.textContent = 'The lesson: ' + item.lesson;
+          nextBtn.textContent = idx + 1 === ROUNDS.length ? 'See the score' : 'Next fall';
+          factEl.hidden = false;
+          renderDots();
+        }
+        function finish() {
+          quizStage.hidden = true;
+          doneStage.hidden = false;
+          scoreEl.textContent = 'You called ' + score + ' of ' + ROUNDS.length + '.';
+        }
+        if (startBtn) {
+          startBtn.addEventListener('click', function () {
+            idx = 0;
+            score = 0;
+            newGame();
+            startStage.hidden = true;
+            doneStage.hidden = true;
+            quizStage.hidden = false;
+            renderRound();
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            idx++;
+            if (idx >= ROUNDS.length) { finish(); } else { renderRound(); }
+          });
+        }
+        if (againBtn) {
+          againBtn.addEventListener('click', function () {
+            doneStage.hidden = true;
+            quizStage.hidden = true;
+            startStage.hidden = false;
+          });
+        }
       })();
     </script>
   </body>
