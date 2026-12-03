@@ -203,12 +203,43 @@
       .music-toggle:hover { background: var(--tile-hover); color: var(--text); }
       .music-toggle[aria-pressed="true"] { border-color: var(--gold); color: var(--bg-deep); background: var(--gold); }
 
+      .adv-links[hidden], .bb-stage[hidden], .bb-game[hidden] { display: none !important; }
+      .bb-game {
+        border: 1px solid var(--tile-border); border-radius: 12px;
+        background: var(--icon-box); padding: 14px 16px; margin-top: 12px;
+      }
+      .bb-game h3 { margin: 0 0 6px; }
+      .bb-intro { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+      .bb-btn, .bb-opt, .bb-lock {
+        font: inherit; cursor: pointer; border-radius: 999px; font-weight: 700;
+        border: 1px solid var(--gold); background: transparent; color: var(--gold-bright);
+      }
+      .bb-btn { padding: 7px 18px; font-size: 14px; }
+      .bb-btn:hover, .bb-opt:hover { background: var(--tile-hover); }
+      .bb-progress { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+      .bb-dots { display: flex; gap: 6px; margin: 0 0 12px; }
+      .bb-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--gold); }
+      .bb-dot.on { background: var(--gold); }
+      .bb-block { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--text); }
+      .bb-q { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; color: var(--text); }
+      .bb-opts { display: flex; flex-direction: column; gap: 8px; }
+      .bb-opt { text-align: left; padding: 8px 14px; font-size: 14px; line-height: 1.4; }
+      .bb-opt:disabled { opacity: 0.55; cursor: default; }
+      .bb-opt.right { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); opacity: 1; }
+      .bb-msg { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); min-height: 1.2em; }
+      .bb-msg.good { color: var(--gold-bright); font-weight: 700; }
+      .bb-win { margin: 12px 0 0; font-size: 14.5px; font-weight: 700; line-height: 1.5; color: var(--gold-bright); }
+      .bb-lock-row { margin: 14px 0 0; }
+      .bb-lock { padding: 4px 12px; font-size: 12.5px; border-color: var(--tile-border); color: var(--muted); }
+      .bb-lock:hover { background: var(--tile-hover); color: var(--text); }
+
       @media print {
         body { background: #fff; color: #000; }
         .wrap { max-width: none; padding: 0; }
-        .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .music-toggle, .monogram { display: none !important; }
+        .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .music-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win { display: none !important; }
         .module[hidden] { display: block !important; }
         .seg[hidden] { display: flex !important; }
+        .adv-links[hidden] { display: block !important; }
         .brand, .index, .advanced, .module, .keys, .note, .rule-bubble, .source-card {
           background: #fff; border: 1px solid #888; color: #000;
         }
@@ -285,6 +316,23 @@
         <h2>Advanced — the full videos</h2>
         <p class="lede">Every segment in this course is cut from one of these complete
         recordings. Open the full video when you want to go deeper than the segment.</p>
+        <div class="bb-game" id="bb-game">
+          <h3>The 7 Building Blocks</h3>
+          <p class="bb-intro">The full videos are the deep end of this course. Answer all seven
+          building blocks — the foundation everything here stands on — and they unlock.</p>
+          <div class="bb-stage" id="bb-stage-start">
+            <button type="button" class="bb-btn" id="bb-start">Start the game</button>
+          </div>
+          <div class="bb-stage" id="bb-stage-quiz" hidden>
+            <p class="bb-progress" id="bb-progress">Building block 1 of 7</p>
+            <div class="bb-dots" id="bb-dots" aria-hidden="true"></div>
+            <p class="bb-block" id="bb-block"></p>
+            <p class="bb-q" id="bb-q"></p>
+            <div class="bb-opts" id="bb-opts"></div>
+            <p class="bb-msg" id="bb-msg" role="status"></p>
+          </div>
+        </div>
+        <div class="adv-links" id="adv-links" hidden>
         <h3>Annual meetings</h3>
         <ul>
           <li><a href="https://www.youtube.com/watch?v=fjXZbW8ALRA" target="_blank" rel="noopener noreferrer">Annual meeting, 1994</a></li>
@@ -332,6 +380,9 @@
           <li><a href="https://www.youtube.com/watch?v=2j4FVxjHsnw" target="_blank" rel="noopener noreferrer">Compiled meeting clips</a></li>
           <li><a href="https://www.youtube.com/watch?v=-acgETxJxwo" target="_blank" rel="noopener noreferrer">Compiled interview clips</a></li>
         </ul>
+        <p class="bb-win" id="bb-win" hidden>You named all seven building blocks — the full videos are unlocked. Enjoy the deep end.</p>
+        <p class="bb-lock-row"><button type="button" class="bb-lock" id="bb-lock">Lock again</button></p>
+        </div>
       </aside>
       </div>
 
@@ -378,6 +429,10 @@
               <p class="seg-point">If you have doubts about whether it is inside your circle, it is not. Stay well inside the line, not on it.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=-84kQ63go00&amp;t=11874" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" src="clips/M00_2002_annual-meeting_doubts-mean-outside-the-circle.mp4" style="max-width:100%"></video>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
+            </div>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -1309,6 +1364,142 @@
             }
           });
         }
+      })();
+
+      (function () {
+        var UNLOCK_KEY = 'gibbsAdvancedUnlocked';
+        var game = document.getElementById('bb-game');
+        var links = document.getElementById('adv-links');
+        if (!game || !links) { return; }
+        var startStage = document.getElementById('bb-stage-start');
+        var quizStage = document.getElementById('bb-stage-quiz');
+        var startBtn = document.getElementById('bb-start');
+        var progressEl = document.getElementById('bb-progress');
+        var dotsEl = document.getElementById('bb-dots');
+        var blockEl = document.getElementById('bb-block');
+        var qEl = document.getElementById('bb-q');
+        var optsEl = document.getElementById('bb-opts');
+        var msgEl = document.getElementById('bb-msg');
+        var winEl = document.getElementById('bb-win');
+        var lockBtn = document.getElementById('bb-lock');
+
+        var QUESTIONS = [
+          { block: 'Building block 1 \u2014 The price you pay',
+            q: 'Finish Buffett\u2019s sentence: \u201CPrice is what you pay. Value is what you\u2026\u201D',
+            opts: ['get', 'borrow', 'advertise'], correct: 0,
+            hint: 'Module 2 \u2014 Trailing vs Forward: Conservative Valuation' },
+          { block: 'Building block 2 \u2014 The value you get',
+            q: 'Before buying a stock, what\u2019s the first job?',
+            opts: ['Work out what the business is actually worth', 'See what the stock did last week', 'Find out what\u2019s hot right now'], correct: 0,
+            hint: 'Module 1 \u2014 The Debt-Adjusted P/E Formula' },
+          { block: 'Building block 3 \u2014 Margin of safety',
+            q: 'A margin of safety means\u2026',
+            opts: ['Buying well below what you think it\u2019s worth, so being wrong doesn\u2019t wipe you out', 'A guarantee the stock won\u2019t go down', 'Buying extra shares just in case'], correct: 0,
+            hint: 'Module 3 \u2014 Three Cases (Bear / Base / Bull) & the Downside Rule' },
+          { block: 'Building block 4 \u2014 Good companies with honest managers',
+            q: 'Which one fits the building blocks?',
+            opts: ['A wonderful company run by honest managers', 'An exciting story a friend tipped you on', 'The cheapest stock on the screen'], correct: 0,
+            hint: 'Module 6 \u2014 Earnings Stories: Committed Evidence vs Hype' },
+          { block: 'Building block 5 \u2014 Knowing what you own',
+            q: 'Knowing what you own means\u2026',
+            opts: ['You can explain in plain words how the business makes money', 'You check its price every day', 'You once bought it at a low price'], correct: 0,
+            hint: 'Module 0 \u2014 Circle of Competence' },
+          { block: 'Building block 6 \u2014 Not letting the stock market scare you \u2014 letting it instruct you',
+            q: 'When the market falls hard, the building-block response is\u2026',
+            opts: ['Don\u2019t let it scare you \u2014 let it instruct you: check the business, not your feelings', 'Sell first and ask questions later', 'Buy whatever fell the most, no questions asked'], correct: 0,
+            hint: 'Module 13 \u2014 Sentiment & Overreaction Sell-Offs (Fear & Greed)' },
+          { block: 'Building block 7 \u2014 Knowing when to sell',
+            q: 'Knowing when to sell means selling when\u2026',
+            opts: ['Your reason for owning it is gone, or you realize you were wrong', 'The price dips for a week', 'A scary headline shows up'], correct: 0,
+            hint: 'Module 11 \u2014 Sell Rules / When to Exit' }
+        ];
+
+        var idx = 0;
+        var advancing = false;
+
+        function isUnlocked() {
+          try { return localStorage.getItem(UNLOCK_KEY) === '1'; } catch (e) { return false; }
+        }
+        function showLocked() {
+          links.hidden = true;
+          game.hidden = false;
+          startStage.hidden = false;
+          quizStage.hidden = true;
+          if (winEl) { winEl.hidden = true; }
+        }
+        function showUnlocked(justWon) {
+          game.hidden = true;
+          links.hidden = false;
+          if (winEl) { winEl.hidden = !justWon; }
+        }
+        function renderDots() {
+          dotsEl.innerHTML = '';
+          for (var i = 0; i < QUESTIONS.length; i++) {
+            var d = document.createElement('span');
+            d.className = 'bb-dot' + (i < idx ? ' on' : '');
+            dotsEl.appendChild(d);
+          }
+        }
+        function renderQuestion() {
+          advancing = false;
+          var item = QUESTIONS[idx];
+          progressEl.textContent = 'Building block ' + (idx + 1) + ' of ' + QUESTIONS.length;
+          renderDots();
+          blockEl.textContent = item.block;
+          qEl.textContent = item.q;
+          msgEl.textContent = '';
+          msgEl.className = 'bb-msg';
+          optsEl.innerHTML = '';
+          item.opts.forEach(function (text, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'bb-opt';
+            b.textContent = text;
+            b.addEventListener('click', function () { answer(i, b); });
+            optsEl.appendChild(b);
+          });
+        }
+        function answer(i, btn) {
+          if (advancing) { return; }
+          var item = QUESTIONS[idx];
+          if (i === item.correct) {
+            advancing = true;
+            btn.classList.add('right');
+            optsEl.querySelectorAll('.bb-opt').forEach(function (b) { b.disabled = true; });
+            msgEl.textContent = idx + 1 === QUESTIONS.length
+              ? 'That\u2019s it \u2014 that was the last one\u2026'
+              : 'That\u2019s it. On to the next building block\u2026';
+            msgEl.className = 'bb-msg good';
+            idx++;
+            renderDots();
+            setTimeout(function () {
+              if (idx >= QUESTIONS.length) { finish(); } else { renderQuestion(); }
+            }, 1100);
+          } else {
+            msgEl.textContent = 'Not quite \u2014 that one is covered in ' + item.hint + '. Have another go.';
+            msgEl.className = 'bb-msg';
+          }
+        }
+        function finish() {
+          try { localStorage.setItem(UNLOCK_KEY, '1'); } catch (e) {}
+          showUnlocked(true);
+        }
+        if (startBtn) {
+          startBtn.addEventListener('click', function () {
+            idx = 0;
+            startStage.hidden = true;
+            quizStage.hidden = false;
+            renderQuestion();
+          });
+        }
+        if (lockBtn) {
+          lockBtn.addEventListener('click', function () {
+            try { localStorage.removeItem(UNLOCK_KEY); } catch (e) {}
+            idx = 0;
+            showLocked();
+          });
+        }
+        if (isUnlocked()) { showUnlocked(false); } else { showLocked(); }
       })();
     </script>
   </body>
