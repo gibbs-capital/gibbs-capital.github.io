@@ -4,7 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0a1a30" />
+    <meta name="theme-color" content="#0d1b2e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Gibbs Capital" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+    <link rel="manifest" href="site.webmanifest" />
     <title>The Investing Course — Gibbs Capital</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -429,10 +437,93 @@
       .gf-keyline { margin: 0 0 8px; font-size: 15px; font-weight: 800; line-height: 1.5; color: var(--gold-bright); }
       .gf-keyline[hidden], .gf-lastkey[hidden] { display: none !important; }
       .gf-lastkey { margin: 0 0 12px; font-size: 14.5px; line-height: 1.55; color: var(--text); }
+      .continue-row { margin-top: 12px; }
+      .continue-row[hidden] { display: none !important; }
+      #continue-btn { background: var(--gold); border-color: var(--gold); color: var(--bg-deep); }
+      #continue-btn:hover { background: var(--gold-bright); }
+      .daily {
+        background: var(--tile); border: 1px solid var(--tile-border);
+        border-radius: var(--radius-tile); padding: 14px 20px; margin-top: 14px;
+        display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap;
+      }
+      .daily h2 { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+      .daily-title { font-size: 15px; font-weight: 700; color: var(--text); }
+      .daily a {
+        display: inline-flex; align-items: center; min-height: 2rem;
+        padding: 6px 14px; border: 1px solid var(--gold); border-radius: 999px;
+        color: var(--gold-bright); font-weight: 700; font-size: 14px; text-decoration: none;
+      }
+      .daily a:hover { background: var(--tile-hover); }
+      .listen-btn {
+        font: inherit; cursor: pointer; margin: 0 0 12px 8px; padding: 5px 12px;
+        border-radius: 999px; font-weight: 700; font-size: 13px;
+        border: 1px solid var(--tile-border); background: transparent; color: var(--muted);
+      }
+      .listen-btn:hover { background: var(--tile-hover); color: var(--text); }
+      .listen-btn.is-speaking { border-color: var(--gold); color: var(--bg-deep); background: var(--gold); }
+      .clips-view {
+        background: var(--tile); border: 1px solid var(--tile-border);
+        border-radius: var(--radius-tile); padding: 16px 20px; margin-top: 14px;
+      }
+      .clips-view[hidden] { display: none !important; }
+      .clips-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+      .clips-head h2 { margin: 0; font-size: 16px; font-weight: 800; color: var(--gold-bright); }
+      .clips-head button {
+        font: inherit; cursor: pointer; border-radius: 999px; font-weight: 700; font-size: 14px;
+        border: 1px solid var(--gold); background: transparent; color: var(--gold-bright); padding: 6px 14px;
+      }
+      .clips-head button:hover { background: var(--tile-hover); }
+      .clips-head button.primary { background: var(--gold); color: var(--bg-deep); }
+      .clips-head button.primary:hover { background: var(--gold-bright); }
+      .clips-status { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+      .clips-list { list-style: none; margin: 0; padding: 0; }
+      .clips-item { padding: 12px 10px; border-top: 1px solid rgba(167, 188, 212, 0.18); border-radius: 10px; }
+      .clips-item.is-current { background: rgba(216, 178, 74, 0.08); box-shadow: inset 0 0 0 2px var(--gold); }
+      .clips-meta { margin: 0 0 2px; font-size: 12px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold); }
+      .clips-name { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
+      .clips-item .seg-clip { margin-top: 8px; }
+      body.clips-on .intro, body.clips-on .index-row, body.clips-on section.module,
+      body.clips-on .sources, body.clips-on .daily { display: none !important; }
+      .cheat {
+        position: fixed; inset: 0; z-index: 60; overflow: auto;
+        background: rgba(3, 8, 16, 0.88); padding: 18px 12px 30px;
+      }
+      .cheat[hidden] { display: none !important; }
+      .cheat-panel {
+        max-width: 880px; margin: 0 auto; background: var(--tile);
+        border: 1px solid var(--tile-border); border-radius: var(--radius-tile); padding: 20px 22px;
+      }
+      .cheat-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+      .cheat-head h2 { margin: 0; flex: 1 1 auto; font-size: 19px; font-weight: 800; color: var(--gold-bright); }
+      .cheat-head button {
+        font: inherit; cursor: pointer; border-radius: 999px; font-weight: 700; font-size: 14px;
+        border: 1px solid var(--gold); background: transparent; color: var(--gold-bright); padding: 6px 14px;
+      }
+      .cheat-head button:hover { background: var(--tile-hover); }
+      .cheat-cols { columns: 2; column-gap: 22px; }
+      @media (max-width: 640px) { .cheat-cols { columns: 1; } }
+      .cheat-mod { break-inside: avoid; margin: 0 0 10px; }
+      .cheat-mod h3 { margin: 0 0 3px; font-size: 13.5px; font-weight: 800; color: var(--gold-bright); line-height: 1.35; }
+      .cheat-mod p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--text); }
+      .cheat-foot { margin: 12px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
       @media print {
         body { background: #fff; color: #000; }
         .wrap { max-width: none; padding: 0; }
         .toolbar, .backlink, .seg-link, .seg-clip, .done-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego, .egg, .sources-lock { display: none !important; }
+        .daily, .clips-view, .listen-btn, .continue-row { display: none !important; }
+        #cheat-sheet { display: none !important; }
+        body.print-cheat .wrap { display: none !important; }
+        body.print-cheat #cheat-sheet { display: block !important; position: static; overflow: visible; background: #fff; padding: 0; }
+        body.print-cheat .cheat-panel { background: #fff; border: none; border-radius: 0; padding: 0; max-width: none; }
+        body.print-cheat .cheat-head { margin-bottom: 8px; }
+        body.print-cheat .cheat-head button { display: none !important; }
+        body.print-cheat .cheat-head h2 { color: #000; font-size: 15px; }
+        body.print-cheat .cheat-cols { columns: 2; column-gap: 16px; }
+        body.print-cheat .cheat-mod { margin-bottom: 7px; }
+        body.print-cheat .cheat-mod h3 { color: #000; font-size: 10.5px; }
+        body.print-cheat .cheat-mod p { color: #000; font-size: 9.5px; line-height: 1.35; }
+        body.print-cheat .cheat-foot { color: #000; margin-top: 6px; }
+        @page { margin: 12mm; }
         .module[hidden] { display: block !important; }
         .seg[hidden] { display: flex !important; }
         .adv-links[hidden], .sources-links[hidden] { display: block !important; }
@@ -492,12 +583,31 @@
           <button type="button" id="search-clear">Clear</button>
         </div>
         <p class="search-count" id="search-count" aria-live="polite"></p>
+        <div class="continue-row" id="continue-row" hidden>
+          <button type="button" id="continue-btn">Continue where you left off</button>
+        </div>
         <div class="progress-row">
           <p class="progress-count" id="progress-count">0 of 16 modules done</p>
           <button type="button" id="print-btn">Print the course</button>
+          <button type="button" id="clips-toggle" aria-pressed="false">Clips only</button>
+          <button type="button" id="cheat-btn">Cheat sheet</button>
         </div>
         <p class="device-note">Progress is remembered on this device only.</p>
       </div>
+      <div class="daily" id="daily-panel">
+        <h2>Today&rsquo;s lesson</h2>
+        <span class="daily-title" id="daily-title"></span>
+        <a href="#module-0" id="daily-link">Go to the lesson &rarr;</a>
+      </div>
+      <section class="clips-view" id="clips-view" hidden aria-label="Clips only — every cut clip as one playlist">
+        <div class="clips-head">
+          <h2>Clips only — every lesson, just the point</h2>
+          <button type="button" class="primary" id="clips-playall">&#9654; Play all</button>
+          <button type="button" id="clips-exit">Back to the course</button>
+        </div>
+        <p class="clips-status" id="clips-status" aria-live="polite"></p>
+        <ol class="clips-list" id="clips-list"></ol>
+      </section>
       <div class="index-row">
       <nav class="index" aria-label="Course modules">
         <h2>The 16 modules</h2>
@@ -927,6 +1037,13 @@
               <video controls preload="none" src="clips/M03_1995_annual-meeting_grahams-three-lessons.mp4" style="max-width:100%"></video>
               <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
+          </li>
+          <li class="seg">
+            <div class="seg-main">
+              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
+              <p class="seg-point">If you are good, you are right six times out of ten — never nine. The winners must be allowed to get big enough to pay for the losers.</p>
+            </div>
+            <a class="seg-link" href="https://www.youtube.com/watch?v=AIBodH7s6Cs" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
         </ul>
         <div class="tc-game" id="tc-game">
@@ -1773,6 +1890,17 @@
       <a class="backlink" href="index.html">&larr; Back to the Gibbs Capital Hub</a>
       <p class="foot">The numbers live in the sheet. The videos explain the why behind them.</p>
     </main>
+    <div class="cheat" id="cheat-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="cheat-title">
+      <div class="cheat-panel">
+        <div class="cheat-head">
+          <h2 id="cheat-title">The Investing Course — Cheat Sheet</h2>
+          <button type="button" id="cheat-print">Print the cheat sheet</button>
+          <button type="button" id="cheat-close">Close</button>
+        </div>
+        <div class="cheat-cols" id="cheat-cols"></div>
+        <p class="cheat-foot">Gibbs Capital — the key ideas from all 16 modules, in plain words.</p>
+      </div>
+    </div>
     <script>
       (function () {
         var KEY = 'gibbsCourseProgress';
@@ -2937,6 +3065,291 @@
         });
         anotherBtn.addEventListener('click', tap);
         hideBtn.addEventListener('click', hide);
+      })();
+    </script>
+    <script>
+      (function () {
+        var modules = Array.prototype.slice.call(document.querySelectorAll('section.module'));
+
+        function moduleTitle(mod) {
+          var t = mod.querySelector('.module-title');
+          return t ? t.textContent.trim() : mod.id;
+        }
+        function keyIdeas(mod) {
+          var keys = mod.querySelector('.keys p');
+          if (keys) { return keys.textContent.trim(); }
+          var rule = mod.querySelector('.rule-bubble .rule-text');
+          if (rule) { return rule.textContent.trim(); }
+          return '';
+        }
+        function spokenText(mod) {
+          var parts = [moduleTitle(mod), keyIdeas(mod)];
+          var note = mod.querySelector('.note p');
+          if (note) { parts.push(note.textContent.trim()); }
+          return parts.filter(function (s) { return !!s; }).join('. ');
+        }
+
+        /* ---------- Daily lesson ---------- */
+        function dailyIndexFor(date, count) {
+          var day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+          return ((day % count) + count) % count;
+        }
+        var dailyTitle = document.getElementById('daily-title');
+        var dailyLink = document.getElementById('daily-link');
+        if (dailyTitle && dailyLink && modules.length) {
+          var todayMod = modules[dailyIndexFor(new Date(), modules.length)];
+          dailyTitle.textContent = moduleTitle(todayMod);
+          dailyLink.setAttribute('href', '#' + todayMod.id);
+          var todayClip = todayMod.querySelector('.seg-clip');
+          if (todayClip) {
+            dailyLink.textContent = 'Watch today\u2019s clip \u2192';
+            dailyLink.addEventListener('click', function (ev) {
+              ev.preventDefault();
+              todayClip.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              if (window.history && history.replaceState) { history.replaceState(null, '', '#' + todayMod.id); }
+            });
+          } else {
+            dailyLink.textContent = 'Go to the lesson \u2192';
+          }
+        }
+
+        /* ---------- Continue where you left off ---------- */
+        var continueRow = document.getElementById('continue-row');
+        var continueBtn = document.getElementById('continue-btn');
+        function readDone() {
+          try {
+            var d = JSON.parse(localStorage.getItem('gibbsCourseProgress') || '{}');
+            return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
+          } catch (e) { return {}; }
+        }
+        function firstUndone(doneMap) {
+          for (var i = 0; i < modules.length; i++) {
+            if (!doneMap[modules[i].id]) { return modules[i]; }
+          }
+          return null;
+        }
+        function refreshContinue() {
+          if (!continueRow) { return; }
+          var doneMap = readDone();
+          var anyDone = modules.some(function (m) { return !!doneMap[m.id]; });
+          var anyKeys = !!(window.GibbsKeys && GibbsKeys.count() > 0);
+          continueRow.hidden = !((anyDone || anyKeys) && firstUndone(doneMap));
+        }
+        if (continueBtn) {
+          continueBtn.addEventListener('click', function () {
+            var target = firstUndone(readDone());
+            if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          });
+        }
+        document.querySelectorAll('.done-toggle').forEach(function (b) {
+          b.addEventListener('click', function () { setTimeout(refreshContinue, 0); });
+        });
+        if (window.GibbsKeys && GibbsKeys.onChange) { GibbsKeys.onChange(refreshContinue); }
+        refreshContinue();
+
+        /* ---------- Cheat sheet ---------- */
+        var cheat = document.getElementById('cheat-sheet');
+        var cheatCols = document.getElementById('cheat-cols');
+        var cheatBtn = document.getElementById('cheat-btn');
+        var cheatClose = document.getElementById('cheat-close');
+        var cheatPrint = document.getElementById('cheat-print');
+        function buildCheat() {
+          if (!cheatCols || cheatCols.childNodes.length) { return; }
+          modules.forEach(function (mod) {
+            var div = document.createElement('div');
+            div.className = 'cheat-mod';
+            var h = document.createElement('h3');
+            h.textContent = moduleTitle(mod);
+            var p = document.createElement('p');
+            p.textContent = keyIdeas(mod);
+            div.appendChild(h);
+            div.appendChild(p);
+            cheatCols.appendChild(div);
+          });
+        }
+        function openCheat() {
+          if (!cheat) { return; }
+          buildCheat();
+          cheat.hidden = false;
+          if (cheatClose) { cheatClose.focus(); }
+        }
+        function closeCheat() {
+          if (!cheat) { return; }
+          cheat.hidden = true;
+          if (cheatBtn) { cheatBtn.focus(); }
+        }
+        if (cheatBtn) { cheatBtn.addEventListener('click', openCheat); }
+        if (cheatClose) { cheatClose.addEventListener('click', closeCheat); }
+        if (cheatPrint) {
+          cheatPrint.addEventListener('click', function () {
+            document.body.classList.add('print-cheat');
+            window.print();
+            setTimeout(function () { document.body.classList.remove('print-cheat'); }, 500);
+          });
+        }
+        window.addEventListener('afterprint', function () { document.body.classList.remove('print-cheat'); });
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape' && cheat && !cheat.hidden) { closeCheat(); }
+        });
+
+        /* ---------- Listen mode ---------- */
+        var synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+        var speakingId = null;
+        var listenBtns = [];
+        function renderListen() {
+          listenBtns.forEach(function (b) {
+            var on = b.getAttribute('data-listen') === speakingId;
+            b.classList.toggle('is-speaking', on);
+            b.textContent = on ? '\u25A0 Stop' : 'Listen';
+          });
+        }
+        if (synth) {
+          modules.forEach(function (mod) {
+            var toggle = mod.querySelector('.done-toggle');
+            if (!toggle || !toggle.parentNode) { return; }
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'listen-btn';
+            b.setAttribute('data-listen', mod.id);
+            b.textContent = 'Listen';
+            toggle.parentNode.insertBefore(b, toggle.nextSibling);
+            listenBtns.push(b);
+            b.addEventListener('click', function () {
+              if (speakingId === mod.id) {
+                synth.cancel();
+                speakingId = null;
+                renderListen();
+                return;
+              }
+              synth.cancel();
+              var u = new SpeechSynthesisUtterance(spokenText(mod));
+              speakingId = mod.id;
+              renderListen();
+              u.onend = function () { if (speakingId === mod.id) { speakingId = null; renderListen(); } };
+              u.onerror = u.onend;
+              synth.speak(u);
+            });
+          });
+          window.addEventListener('pagehide', function () { synth.cancel(); });
+        }
+
+        /* ---------- Clips-only mode ---------- */
+        var clipsToggle = document.getElementById('clips-toggle');
+        var clipsView = document.getElementById('clips-view');
+        var clipsList = document.getElementById('clips-list');
+        var clipsStatus = document.getElementById('clips-status');
+        var playAllBtn = document.getElementById('clips-playall');
+        var clipsExit = document.getElementById('clips-exit');
+        var clipItems = [];
+        var clipsBuilt = false;
+        var clipsOn = false;
+        var current = -1;
+
+        function updateClipsStatus() {
+          if (!clipsStatus) { return; }
+          if (current >= 0 && clipItems[current]) {
+            clipsStatus.textContent = 'Clip ' + (current + 1) + ' of ' + clipItems.length +
+              ' \u2014 ' + clipItems[current].moduleTitle;
+          } else {
+            clipsStatus.textContent = clipItems.length +
+              ' clips, in course order. Press Play all, or play any clip.';
+          }
+        }
+        function setCurrent(i, scroll) {
+          current = i;
+          clipItems.forEach(function (item, j) { item.row.classList.toggle('is-current', j === i); });
+          updateClipsStatus();
+          if (scroll && clipItems[i]) { clipItems[i].row.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        }
+        function playAt(i) {
+          if (i < 0 || i >= clipItems.length) { return; }
+          setCurrent(i, true);
+          var p = clipItems[i].video.play();
+          if (p && p.catch) { p.catch(function () {}); }
+        }
+        function onClipEnded(i) {
+          if (!clipsOn || i !== current) { return; }
+          if (i + 1 < clipItems.length) { playAt(i + 1); }
+          else if (clipsStatus) { clipsStatus.textContent = 'That\u2019s all ' + clipItems.length + ' clips \u2014 the whole course, just the points.'; }
+        }
+        function buildClips() {
+          if (clipsBuilt) { return; }
+          modules.forEach(function (mod) {
+            mod.querySelectorAll('.seg-clip').forEach(function (wrap) {
+              var video = wrap.querySelector('video');
+              if (!video) { return; }
+              var seg = wrap.closest('.seg');
+              var labelEl = seg ? seg.querySelector('.seg-label') : null;
+              var item = {
+                wrap: wrap, video: video,
+                moduleTitle: moduleTitle(mod),
+                label: labelEl ? labelEl.textContent.trim() : '',
+                homeParent: wrap.parentNode, homeNext: wrap.nextSibling, row: null
+              };
+              var idx = clipItems.length;
+              clipItems.push(item);
+              var li = document.createElement('li');
+              li.className = 'clips-item';
+              var meta = document.createElement('p');
+              meta.className = 'clips-meta';
+              meta.textContent = 'Clip ' + (idx + 1) + ' of 28';
+              var name = document.createElement('p');
+              name.className = 'clips-name';
+              name.textContent = item.moduleTitle + (item.label ? ' \u2014 ' + item.label : '');
+              li.appendChild(meta);
+              li.appendChild(name);
+              item.row = li;
+              video.addEventListener('ended', function () { onClipEnded(idx); });
+              video.addEventListener('play', function () { if (clipsOn) { setCurrent(idx, false); } });
+              clipsList.appendChild(li);
+            });
+          });
+          clipItems.forEach(function (item, i) {
+            var meta = item.row.querySelector('.clips-meta');
+            if (meta) { meta.textContent = 'Clip ' + (i + 1) + ' of ' + clipItems.length; }
+          });
+          clipsBuilt = true;
+        }
+        function enterClips() {
+          buildClips();
+          clipItems.forEach(function (item) { item.row.appendChild(item.wrap); });
+          clipsView.hidden = false;
+          document.body.classList.add('clips-on');
+          clipsOn = true;
+          current = -1;
+          updateClipsStatus();
+          if (clipsToggle) {
+            clipsToggle.setAttribute('aria-pressed', 'true');
+            clipsToggle.textContent = 'Course view';
+          }
+          clipsView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function exitClips() {
+          clipItems.forEach(function (item) {
+            try { item.video.pause(); } catch (e) {}
+            if (item.homeNext && item.homeNext.parentNode === item.homeParent) {
+              item.homeParent.insertBefore(item.wrap, item.homeNext);
+            } else {
+              item.homeParent.appendChild(item.wrap);
+            }
+            item.row.classList.remove('is-current');
+          });
+          clipsView.hidden = true;
+          document.body.classList.remove('clips-on');
+          clipsOn = false;
+          current = -1;
+          if (clipsToggle) {
+            clipsToggle.setAttribute('aria-pressed', 'false');
+            clipsToggle.textContent = 'Clips only';
+          }
+        }
+        if (clipsToggle && clipsView && clipsList) {
+          clipsToggle.addEventListener('click', function () { if (clipsOn) { exitClips(); } else { enterClips(); } });
+        }
+        if (playAllBtn) { playAllBtn.addEventListener('click', function () { playAt(0); }); }
+        if (clipsExit) { clipsExit.addEventListener('click', exitClips); }
+
+        window.GCFeatures = { dailyIndexFor: dailyIndexFor, moduleCount: modules.length };
       })();
     </script>
   </body>
