@@ -202,6 +202,7 @@
       .seg { flex-wrap: wrap; }
       .seg[hidden], .module[hidden] { display: none !important; }
       .seg-clip { flex: 0 0 100%; margin-top: 10px; }
+      .seg > .rule-bubble { flex: 0 0 100%; margin: 10px 0 2px; }
       .seg-clip video { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 10px; background: #000; }
       .seg-clip-note { margin: 6px 0 2px; font-size: 12.5px; color: var(--muted); }
       .seg-yt { flex: 0 0 100%; margin-top: 10px; }
@@ -536,10 +537,6 @@
       .cheat-mod p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--text); }
       .cheat-foot { margin: 12px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
       @media print {
-        body { background: #fff; color: #000; }
-        .wrap { max-width: none; padding: 0; }
-        .toolbar, .backlink, .seg-link, .seg-clip, .seg-yt, .clip-progress, .resume-cue, .pip-btn, .done-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego, .egg, .sources-lock, #move-dialog { display: none !important; }
-        .daily, .clips-view, .continue-row { display: none !important; }
         #cheat-sheet { display: none !important; }
         body.print-cheat .wrap { display: none !important; }
         body.print-cheat #cheat-sheet { display: block !important; position: static; overflow: visible; background: #fff; padding: 0; }
@@ -553,23 +550,6 @@
         body.print-cheat .cheat-mod p { color: #000; font-size: 9.5px; line-height: 1.35; }
         body.print-cheat .cheat-foot { color: #000; margin-top: 6px; }
         @page { margin: 12mm; }
-        .module[hidden] { display: block !important; }
-        .seg[hidden] { display: flex !important; }
-        .adv-links[hidden], .sources-links[hidden] { display: block !important; }
-        .brand, .index, .advanced, .module, .keys, .note, .rule-bubble, .source-card {
-          background: #fff; border: 1px solid #888; color: #000;
-        }
-        .brand { text-align: left; }
-        .brand-name, .module-title, .index h2, .advanced h2, .advanced h3,
-        .keys h3, .note h3, .sources h2, .source-name { color: #000; }
-        .brand-sub, .intro, .seg-point, .advanced .lede, .adv-time,
-        .source-desc, .sources .lede, .foot { color: #000; }
-        .index a, .advanced a { color: #000; }
-        a { color: #000; text-decoration: none; }
-        .seg { border-top-color: #bbb; }
-        .seg-watch { border-color: #888; color: #000; }
-        .rule-tag { background: #fff; border: 1px solid #000; color: #000; }
-        .module, .source-card { page-break-inside: avoid; }
       }
     </style>
   </head>
@@ -617,7 +597,6 @@
         </div>
         <div class="progress-row">
           <p class="progress-count" id="progress-count">0 of 16 modules done</p>
-          <button type="button" id="print-btn">Print the course</button>
           <button type="button" id="clips-toggle" aria-pressed="false">Clips only</button>
           <button type="button" id="cheat-btn">Cheat sheet</button>
           <button type="button" id="watch-btn" hidden>Continue watching</button>
@@ -771,7 +750,7 @@
           <li><a href="https://www.youtube.com/watch?v=f74MweTRICM" target="_blank" rel="noopener noreferrer">TV investment show, c. 1980s</a> <span class="adv-time">&middot; 4 min</span></li>
           <li><a href="https://www.youtube.com/watch?v=LluFn2uBQ0k" target="_blank" rel="noopener noreferrer">TV interview, 1993</a> <span class="adv-time">&middot; 20 min</span></li>
           <li><a href="https://www.youtube.com/watch?v=72Pq5zKEi_g" target="_blank" rel="noopener noreferrer">Press club speech, 1994</a> <span class="adv-time">&middot; 1:00:51</span></li>
-          <li><a href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">TV documentary interview, 1996</a></li>
+          <li><a href="https://archive.org/details/BettingontheMarket" target="_blank" rel="noopener noreferrer">Frontline: Betting on the Market, 1997 &mdash; full episode</a> <span class="adv-time">&middot; 56:49</span></li>
           <li><a href="https://www.youtube.com/watch?v=sTI1HlhNSP8" target="_blank" rel="noopener noreferrer">TV interview, day after a crash, 1997</a> <span class="adv-time">&middot; 13 min</span></li>
           <li><a href="https://www.youtube.com/watch?v=qZONsm6V9Mg" target="_blank" rel="noopener noreferrer">TV investment show, 2002</a> <span class="adv-time">&middot; 13&ndash;16 min</span></li>
           <li><a href="https://www.youtube.com/watch?v=f4-VA_PpWvA" target="_blank" rel="noopener noreferrer">TV interview, c. 2007</a> <span class="adv-time">&middot; 6 min</span></li>
@@ -1053,18 +1032,14 @@
           </li>
           <li class="seg">
             <div class="seg-main">
-              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
+              <span class="seg-label">Frontline written interview, 1996</span>
               <p class="seg-point">Headlines about money supply, oil, and presidents do not decide returns. Earnings do. Even the central bank chairman could not predict interest rates.</p>
             </div>
-            <div class="seg-yt" data-yt="QgK30-QbynI">
-              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
-                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
-                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
-              </button>
-              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
-              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            <div class="rule-bubble">
+              <span class="rule-tag">Written lesson &mdash; no video for this one</span>
+              <p class="rule-text">Stop watching the macro: money supply, oil prices, and who is president do not decide long-run returns &mdash; earnings do. Even Alan Greenspan couldn&rsquo;t predict interest rates. Trying to forecast the economy instead of understanding businesses is, in Lynch&rsquo;s word, &ldquo;crazy.&rdquo;</p>
+              <p class="rule-note">Lynch gave this answer in writing to Frontline&rsquo;s interview &mdash; it wasn&rsquo;t part of the TV episode. <a href="https://www.pbs.org/wgbh/pages/frontline/shows/betting/pros/lynch.html" target="_blank" rel="noopener noreferrer">Read the full interview</a></p>
             </div>
-            <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -1165,18 +1140,14 @@
           </li>
           <li class="seg">
             <div class="seg-main">
-              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
+              <span class="seg-label">Frontline written interview, 1996</span>
               <p class="seg-point">If you are good, you are right six times out of ten — never nine. The winners must be allowed to get big enough to pay for the losers.</p>
             </div>
-            <div class="seg-yt" data-yt="QgK30-QbynI">
-              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
-                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
-                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
-              </button>
-              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
-              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            <div class="rule-bubble">
+              <span class="rule-tag">Written lesson &mdash; no video for this one</span>
+              <p class="rule-text">&ldquo;In this business, if you&rsquo;re good, you&rsquo;re right six times out of ten. You&rsquo;re never going to be right nine times out of ten.&rdquo; Six out of ten is enough &mdash; if the winners are allowed to get big enough to pay for the losers. That is the portfolio half of the downside rule.</p>
+              <p class="rule-note">Lynch gave this answer in writing to Frontline&rsquo;s interview &mdash; it wasn&rsquo;t part of the TV episode. <a href="https://www.pbs.org/wgbh/pages/frontline/shows/betting/pros/lynch.html" target="_blank" rel="noopener noreferrer">Read the full interview</a></p>
             </div>
-            <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
         </ul>
         <div class="tc-game" id="tc-game">
@@ -1417,18 +1388,16 @@
           </li>
           <li class="seg">
             <div class="seg-main">
-              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
-              <p class="seg-point">The hype tell is social, not numerical: when everybody at the party has a stock tip, the speculative phase is peaking.</p>
+              <span class="seg-label">Frontline documentary, 1997</span><span class="seg-watch">37:23</span>
+              <p class="seg-point">The worked example of buying from excitement instead of earnings: everyone piles into Iomega because it keeps going up &mdash; the Motley Fool boards cheering, people pouring in their livelihoods, a company with $14 million in profits valued over $5.5 billion at the peak. Then it bursts, and the boards fill with howls of pain.</p>
             </div>
-            <div class="seg-yt" data-yt="QgK30-QbynI">
-              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
-                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
-                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
-              </button>
+            <a class="seg-link" href="https://archive.org/details/BettingontheMarket" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" autopictureinpicture src="clips/M06_1997_frontline_the-iomega-fomo-story.mp4" style="max-width:100%"></video>
               <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
-              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+              <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
-            <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -1774,18 +1743,14 @@
           </li>
           <li class="seg">
             <div class="seg-main">
-              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
+              <span class="seg-label">Frontline written interview, 1996</span>
               <p class="seg-point">Look at 10 companies, find 1 interesting; look at 100, find 10. The person who turns over the most rocks wins — and owns only what they can follow.</p>
             </div>
-            <div class="seg-yt" data-yt="QgK30-QbynI">
-              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
-                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
-                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
-              </button>
-              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
-              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            <div class="rule-bubble">
+              <span class="rule-tag">Written lesson &mdash; no video for this one</span>
+              <p class="rule-text">&ldquo;If you looked at ten companies, you&rsquo;d find one that&rsquo;s interesting; if you look at 20, you&rsquo;d find two; if you look at a hundred, you&rsquo;ll find ten.&rdquo; The person who turns over the most rocks wins &mdash; and then owns only what they can actually follow.</p>
+              <p class="rule-note">Lynch gave this answer in writing to Frontline&rsquo;s interview &mdash; it wasn&rsquo;t part of the TV episode. <a href="https://www.pbs.org/wgbh/pages/frontline/shows/betting/pros/lynch.html" target="_blank" rel="noopener noreferrer">Read the full interview</a></p>
             </div>
-            <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -1834,18 +1799,14 @@
           </li>
           <li class="seg">
             <div class="seg-main">
-              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
+              <span class="seg-label">Frontline written interview, 1996</span>
               <p class="seg-point">The classic error: sell the winners up 20 to 30 percent and hold onto the dogs. That is watering the weeds and cutting the flowers. Let the winners run.</p>
             </div>
-            <div class="seg-yt" data-yt="QgK30-QbynI">
-              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
-                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
-                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
-              </button>
-              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
-              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            <div class="rule-bubble">
+              <span class="rule-tag">Written lesson &mdash; no video for this one</span>
+              <p class="rule-text">&ldquo;Some stocks go up 20&ndash;30 percent and they get rid of it and they hold onto the dogs. And it&rsquo;s sort of like watering the weeds and cutting out the flowers. You want to let the winners run.&rdquo;</p>
+              <p class="rule-note">Lynch gave this answer in writing to Frontline&rsquo;s interview &mdash; it wasn&rsquo;t part of the TV episode. <a href="https://www.pbs.org/wgbh/pages/frontline/shows/betting/pros/lynch.html" target="_blank" rel="noopener noreferrer">Read the full interview</a></p>
             </div>
-            <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -1951,18 +1912,14 @@
           </li>
           <li class="seg">
             <div class="seg-main">
-              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
+              <span class="seg-label">Frontline written interview, 1996</span>
               <p class="seg-point">Far more money has been lost by investors preparing for corrections, or trying to anticipate them, than has been lost in corrections themselves. Keep the list ready and the cash ready instead.</p>
             </div>
-            <div class="seg-yt" data-yt="QgK30-QbynI">
-              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
-                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
-                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
-              </button>
-              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
-              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            <div class="rule-bubble">
+              <span class="rule-tag">Written lesson &mdash; no video for this one</span>
+              <p class="rule-text">&ldquo;Far more money has been lost by investors preparing for corrections, or trying to anticipate corrections, than has been lost in corrections themselves.&rdquo; You don&rsquo;t time the buy zone; you prepare for it &mdash; list ready, cash ready.</p>
+              <p class="rule-note">Lynch gave this answer in writing to Frontline&rsquo;s interview &mdash; it wasn&rsquo;t part of the TV episode. <a href="https://www.pbs.org/wgbh/pages/frontline/shows/betting/pros/lynch.html" target="_blank" rel="noopener noreferrer">Read the full interview</a></p>
             </div>
-            <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -2247,18 +2204,16 @@
           </li>
           <li class="seg">
             <div class="seg-main">
-              <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
-              <p class="seg-point">Declines are a known cost of admission on an unknown schedule: a 10 percent correction every couple of years. When they start, no one knows.</p>
+              <span class="seg-label">Frontline documentary, 1997</span><span class="seg-watch">24:31</span>
+              <p class="seg-point">The Magellan story, cut whole from the episode: the method behind the record &mdash; 200 company visits a year, prowling shopping malls to see what people actually buy &mdash; the Chrysler bet, a fund up nearly 3,000% in 13 years, and the patience under it all: his best stocks paid off in the third year he owned them, not the third week.</p>
             </div>
-            <div class="seg-yt" data-yt="QgK30-QbynI">
-              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
-                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
-                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
-              </button>
+            <a class="seg-link" href="https://archive.org/details/BettingontheMarket" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
+            <div class="seg-clip">
+              <video controls preload="none" autopictureinpicture src="clips/M15_1997_frontline_the-magellan-story.mp4" style="max-width:100%"></video>
               <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
-              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+              <button type="button" class="pip-btn" hidden>&#x29C9; Pop out</button>
+              <p class="seg-clip-note">The cut clip plays right here &mdash; the Watch link opens the full original video.</p>
             </div>
-            <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
             <div class="seg-main">
@@ -2335,7 +2290,7 @@
         <p class="sources-lock" id="sources-lock">The sources unlock with the full videos — collect the seven keys.</p>
         <div class="sources-links" id="sources-links" hidden>
         <p class="lede">The clips in this course are cut from original recordings. The full originals
-        live in two free archives — anyone in Gibbs Capital, or anyone reviewing the course, can go
+        live in free archives — anyone in Gibbs Capital, or anyone reviewing the course, can go
         straight to them.</p>
         <a class="source-card" href="https://buffett.cnbc.com" target="_blank" rel="noopener noreferrer">
           <span class="source-name">CNBC Warren Buffett Archive</span>
@@ -2348,6 +2303,12 @@
           <span class="source-desc">The source for the 1994 National Press Club speech used across
           this course (C-SPAN program 60722-1, recorded October 8, 1994). The YouTube copy linked in
           the course is a re-upload of this C-SPAN footage.</span>
+        </a>
+        <a class="source-card" href="https://archive.org/details/BettingontheMarket" target="_blank" rel="noopener noreferrer">
+          <span class="source-name">Internet Archive &mdash; Frontline: Betting on the Market</span>
+          <span class="source-desc">The source for the Frontline documentary cut into Modules 6 and 15:
+          the full 1997 episode &ldquo;Betting on the Market&rdquo; (56:49), free to watch. Five other Lynch
+          lessons in this course come from his written answers to Frontline&rsquo;s interview, published by PBS.</span>
         </a>
         </div>
       </section>
@@ -2472,10 +2433,6 @@
           });
         }
 
-        var printBtn = document.getElementById('print-btn');
-        if (printBtn) {
-          printBtn.addEventListener('click', function () { window.print(); });
-        }
       })();
 
       (function () {
