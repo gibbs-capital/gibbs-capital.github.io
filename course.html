@@ -463,13 +463,6 @@
         color: var(--gold-bright); font-weight: 700; font-size: 14px; text-decoration: none;
       }
       .daily a:hover { background: var(--tile-hover); }
-      .listen-btn {
-        font: inherit; cursor: pointer; margin: 0 0 12px 8px; padding: 5px 12px;
-        border-radius: 999px; font-weight: 700; font-size: 13px;
-        border: 1px solid var(--tile-border); background: transparent; color: var(--muted);
-      }
-      .listen-btn:hover { background: var(--tile-hover); color: var(--text); }
-      .listen-btn.is-speaking { border-color: var(--gold); color: var(--bg-deep); background: var(--gold); }
       .clips-view {
         background: var(--tile); border: 1px solid var(--tile-border);
         border-radius: var(--radius-tile); padding: 16px 20px; margin-top: 14px;
@@ -519,7 +512,7 @@
         body { background: #fff; color: #000; }
         .wrap { max-width: none; padding: 0; }
         .toolbar, .backlink, .seg-link, .seg-clip, .clip-progress, .pip-btn, .done-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego, .egg, .sources-lock { display: none !important; }
-        .daily, .clips-view, .listen-btn, .continue-row { display: none !important; }
+        .daily, .clips-view, .continue-row { display: none !important; }
         #cheat-sheet { display: none !important; }
         body.print-cheat .wrap { display: none !important; }
         body.print-cheat #cheat-sheet { display: block !important; position: static; overflow: visible; background: #fff; padding: 0; }
@@ -3261,13 +3254,6 @@
           if (rule) { return rule.textContent.trim(); }
           return '';
         }
-        function spokenText(mod) {
-          var parts = [moduleTitle(mod), keyIdeas(mod)];
-          var note = mod.querySelector('.note p');
-          if (note) { parts.push(note.textContent.trim()); }
-          return parts.filter(function (s) { return !!s; }).join('. ');
-        }
-
         /* ---------- Daily lesson ---------- */
         function dailyIndexFor(date, count) {
           var day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
@@ -3370,47 +3356,6 @@
         document.addEventListener('keydown', function (ev) {
           if (ev.key === 'Escape' && cheat && !cheat.hidden) { closeCheat(); }
         });
-
-        /* ---------- Listen mode ---------- */
-        var synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
-        var speakingId = null;
-        var listenBtns = [];
-        function renderListen() {
-          listenBtns.forEach(function (b) {
-            var on = b.getAttribute('data-listen') === speakingId;
-            b.classList.toggle('is-speaking', on);
-            b.textContent = on ? '\u25A0 Stop' : 'Listen';
-          });
-        }
-        if (synth) {
-          modules.forEach(function (mod) {
-            var toggle = mod.querySelector('.done-toggle');
-            if (!toggle || !toggle.parentNode) { return; }
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'listen-btn';
-            b.setAttribute('data-listen', mod.id);
-            b.textContent = 'Listen';
-            toggle.parentNode.insertBefore(b, toggle.nextSibling);
-            listenBtns.push(b);
-            b.addEventListener('click', function () {
-              if (speakingId === mod.id) {
-                synth.cancel();
-                speakingId = null;
-                renderListen();
-                return;
-              }
-              synth.cancel();
-              var u = new SpeechSynthesisUtterance(spokenText(mod));
-              speakingId = mod.id;
-              renderListen();
-              u.onend = function () { if (speakingId === mod.id) { speakingId = null; renderListen(); } };
-              u.onerror = u.onend;
-              synth.speak(u);
-            });
-          });
-          window.addEventListener('pagehide', function () { synth.cancel(); });
-        }
 
         /* ---------- Clips-only mode ---------- */
         var clipsToggle = document.getElementById('clips-toggle');
