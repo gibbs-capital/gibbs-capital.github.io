@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Stock Surfer — Gibbs Capital</title>
+<meta name="description" content="The kids' stock-picking game from Gibbs Capital. Learn the tells, ride the chart, challenge a friend with a QR code." />
+<link rel="icon" type="image/svg+xml" href="icon.svg" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+<link rel="manifest" href="site.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a1a29; --panel:#12283f; --panel2:#17334f; --line:rgba(216,178,74,.38);
+    --gold:#d8b24a; --ink:#f2f5f8; --muted:#a9bccb; --green:#3ecf6f; --red:#ff6b5e;
+    --purple:#b48ce8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;}
+  body{padding:14px 14px 40px;}
+  .wrap{max-width:560px;margin:0 auto;}
+  a{color:var(--gold);}
+  .backlink{display:inline-block;color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;margin-bottom:8px;}
+  h1{font-size:30px;font-weight:900;letter-spacing:.5px;margin:2px 0 0;text-align:center;}
+  h1 .gold{color:var(--gold);}
+  .tagline{text-align:center;color:var(--muted);font-size:14px;margin:6px 0 14px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 12px;}
+  .card h2{margin:0 0 8px;font-size:17px;font-weight:800;}
+  .bestline{text-align:center;color:var(--gold);font-weight:800;font-size:14px;margin:0 0 12px;min-height:18px;}
+  .co-grid{display:grid;gap:10px;}
+  .co{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;color:var(--ink);cursor:pointer;font-family:inherit;}
+  .co.sel{border-color:var(--gold);background:var(--panel2);box-shadow:0 0 0 1px var(--gold);}
+  .co .emoji{font-size:30px;line-height:1;}
+  .co .nm{font-weight:800;font-size:16px;}
+  .co .ds{color:var(--muted);font-size:13px;margin-top:2px;}
+  .co .tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.4px;color:#0a1a29;background:var(--gold);border-radius:20px;padding:2px 8px;}
+  .rowlabel{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--muted);margin:14px 0 6px;text-transform:uppercase;}
+  .seg{display:flex;gap:8px;}
+  .seg button{flex:1;padding:11px 6px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;}
+  .seg button.sel{background:var(--gold);color:#0a1a29;border-color:var(--gold);}
+  .seg button:disabled{opacity:.45;cursor:default;}
+  .seg .sub{display:block;font-size:11px;font-weight:600;color:inherit;opacity:.75;margin-top:2px;}
+  .bigbtn{display:block;width:100%;padding:16px;border:none;border-radius:16px;background:var(--gold);color:#0a1a29;font-family:inherit;font-weight:900;font-size:18px;cursor:pointer;margin-top:14px;letter-spacing:.3px;}
+  .bigbtn:active{transform:scale(.985);}
+  .bigbtn.purple{background:var(--purple);}
+  .bigbtn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);}
+  .rules{margin:8px 0 0;padding-left:18px;color:var(--ink);font-size:14px;line-height:1.5;}
+  .watchout{background:rgba(255,107,94,.12);border:1px solid rgba(255,107,94,.5);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px;line-height:1.45;}
+  .watchout b{color:var(--red);}
+  .chalbox{display:flex;gap:8px;}
+  .chalbox input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font-family:inherit;font-size:15px;text-transform:uppercase;}
+  .chalbox button{padding:12px 16px;border-radius:12px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-family:inherit;font-weight:800;cursor:pointer;}
+  .chalbanner{background:rgba(62,207,111,.14);border:1px solid var(--green);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px;line-height:1.45;}
+  .hidden{display:none !important;}
+  .p2panel{transform:rotate(180deg);background:#241536;border:1px solid var(--purple);border-radius:16px;padding:10px 12px;margin-bottom:10px;}
+  .p2panel .who{color:var(--purple);font-weight:900;font-size:13px;letter-spacing:1px;}
+  .hud{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+  .price{font-size:30px;font-weight:900;}
+  .price.up{color:var(--green);} .price.dn{color:var(--red);}
+  .timerwrap{height:8px;background:#0d2236;border-radius:6px;overflow:hidden;margin:8px 0;}
+  .timerbar{height:100%;background:var(--gold);width:100%;}
+  .news{min-height:40px;background:#0d2236;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;display:flex;align-items:center;margin:8px 0;}
+  canvas#chart{width:100%;height:230px;display:block;background:#0d2236;border:1px solid var(--line);border-radius:14px;}
+  .caption{font-size:13px;color:var(--muted);min-height:18px;margin:6px 2px 0;}
+  .board{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0;}
+  .board .cell{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;}
+  .board .who{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;}
+  .board .val{font-size:17px;font-weight:900;margin-top:2px;}
+  .board .st{font-size:11px;color:var(--muted);}
+  .board .me{border-color:var(--gold);}
+  .tradebtn{width:100%;padding:18px;border:none;border-radius:16px;font-family:inherit;font-weight:900;font-size:20px;cursor:pointer;letter-spacing:.3px;}
+  .tradebtn.buy{background:var(--green);color:#06280f;}
+  .tradebtn.sell{background:var(--red);color:#330d0a;}
+  .tradebtn:active{transform:scale(.985);}
+  .tradebtn.small{padding:12px;font-size:15px;margin-top:8px;}
+  .feed{min-height:22px;font-size:13.5px;color:var(--gold);font-weight:600;margin:8px 2px 0;line-height:1.4;}
+  .minibtn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}
+  .endbig{font-size:26px;font-weight:900;text-align:center;margin:6px 0;}
+  .storyline{font-size:14.5px;line-height:1.55;margin:8px 0;}
+  .qrwrap{text-align:center;}
+  .qrwrap svg{width:200px;height:200px;background:#fff;border-radius:12px;padding:6px;}
+  .code{font-size:20px;font-weight:900;letter-spacing:2px;color:var(--gold);text-align:center;margin:8px 0;}
+  .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px;line-height:1.5;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="backlink" href="index.html">&#8249; Gibbs Capital home</a>
+  <h1>STOCK <span class="gold">SURFER</span></h1>
+  <p class="tagline">Ride the chart. Buy low, sell high, beat your friends.</p>
+
+  <section id="scr-pick">
+    <p class="bestline" id="best-line"></p>
+    <div id="chal-banner" class="chalbanner hidden"></div>
+    <div class="rowlabel" style="margin-top:0">1 &middot; Pick your company</div>
+    <div class="co-grid" id="co-grid"></div>
+    <div class="rowlabel">2 &middot; Pick your level</div>
+    <div class="seg" id="lv-seg"></div>
+    <div class="rowlabel">3 &middot; Pick your chart</div>
+    <div class="seg" id="ch-seg">
+      <button data-ch="line" class="sel">Line chart<span class="sub">start here</span></button>
+      <button data-ch="candle">Candlesticks<span class="sub">read the fight</span></button>
+    </div>
+    <button class="bigbtn" id="btn-brief">SEE THE BRIEFING &#8250;</button>
+    <button class="bigbtn purple" id="btn-duel">2-PLAYER DUEL &mdash; SAME PHONE</button>
+    <div class="card" style="margin-top:14px">
+      <h2>Got a challenge?</h2>
+      <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px;line-height:1.45">A friend beat a score and sent you a code (or you scanned their QR code)? Type the code here &mdash; you&rsquo;ll play the exact same chart they did.</p>
+      <div class="chalbox">
+        <input id="chal-input" placeholder="ENTER CODE" autocomplete="off" />
+        <button id="chal-go">PLAY IT</button>
+      </div>
+      <p id="chal-err" style="color:var(--red);font-size:13px;min-height:16px;margin:6px 0 0"></p>
+    </div>
+  </section>
+
+  <section id="scr-brief" class="hidden">
+    <div class="card">
+      <h2 id="br-title"></h2>
+      <p id="br-what" style="margin:0;font-size:14.5px;line-height:1.5"></p>
+      <div class="rowlabel">How to play &mdash; the whole game</div>
+      <ul class="rules">
+        <li>You start with <b>$1,000</b>. One button: <b>BUY IN</b> spends it all, <b>SELL OUT</b> cashes it all.</li>
+        <li>Finish with more than $1,000 and you clear the level.</li>
+        <li>Every sale has a buyer. Watch Eddie and Tina trade the same chart &mdash; their mistakes are your chances.</li>
+      </ul>
+      <div class="rowlabel">This stock&rsquo;s rules</div>
+      <ul class="rules" id="br-rules"></ul>
+      <div class="watchout" id="br-watch"></div>
+      <p id="br-mode" style="color:var(--muted);font-size:13px;margin:10px 0 0"></p>
+    </div>
+    <button class="bigbtn" id="btn-start">START &mdash; $1,000 ON THE LINE</button>
+    <button class="bigbtn ghost" id="btn-back">&#8249; BACK</button>
+  </section>
+
+  <section id="scr-game" class="hidden">
+    <div id="p2panel" class="p2panel hidden">
+      <div class="hud"><span class="who">PLAYER 2</span><span class="val" id="p2-val" style="font-weight:900"></span></div>
+      <div class="st" id="p2-st" style="color:var(--muted);font-size:12px"></div>
+      <button class="tradebtn buy small" id="p2-btn">BUY IN</button>
+    </div>
+    <div class="hud">
+      <span class="price" id="g-price">$0.00</span>
+      <span id="g-clock" style="color:var(--muted);font-weight:700"></span>
+    </div>
+    <div class="timerwrap"><div class="timerbar" id="g-timer"></div></div>
+    <div class="news" id="g-news">Get ready&hellip;</div>
+    <canvas id="chart" width="520" height="230"></canvas>
+    <p class="caption" id="g-caption"></p>
+    <div class="board" id="g-board"></div>
+    <button class="tradebtn buy" id="g-btn">BUY IN</button>
+    <p class="feed" id="g-feed"></p>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="minibtn" id="g-switch">Switch chart</button>
+      <button class="minibtn" id="g-quit">Quit run</button>
+    </div>
+  </section>
+
+  <section id="scr-end" class="hidden">
+    <p class="endbig" id="e-title"></p>
+    <div class="card">
+      <div id="e-lines"></div>
+    </div>
+    <div class="card" id="e-chal-card">
+      <h2>Challenge a friend</h2>
+      <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px;line-height:1.45">They scan this QR code with their phone camera and play the <b>exact same chart</b> you just did. Beat your score&hellip; if they can.</p>
+      <div class="qrwrap" id="e-qr"></div>
+      <div class="code" id="e-code"></div>
+      <button class="bigbtn ghost" id="e-copy" style="margin-top:4px">COPY CHALLENGE LINK</button>
+    </div>
+    <button class="bigbtn" id="e-again">PLAY AGAIN</button>
+    <button class="bigbtn ghost" id="e-change">CHANGE COMPANY</button>
+  </section>
+
+  <p class="foot">A Gibbs Capital game. Fake money, real lessons:<br/>buy low, sell high, and don&rsquo;t be Early Eddie.</p>
+</div>
+<script>
+/**
+ * Minified by jsDelivr using Terser v5.37.0.
+ * Original file: /npm/qrcode-generator@1.4.4/qrcode.js
+ *
+ * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
+ */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+//# sourceMappingURL=/sm/26b4b0d0b1e283d6b3ec9857ac597d7a60c76ac17be1ef4c965f03086de426bb.map
+</script>
+<script>
+'use strict';
+/* Stock Surfer — publish build. Seeded engine: a seed replays the identical chart. */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+var COMPANIES=[
+ {id:'lemonade',emoji:'\uD83C\uDF4B',name:'Steady Lemonade Co.',short:'Lemonade',
+  what:'A lemonade stand chain on every sunny corner in town. Nothing fancy — it just sells more lemonade every single week.',
+  acts:'Slow and steady. It usually dips early while everyone waits, then climbs as the day heats up.',
+  tag:'CALM · WAVES', vol:0.55,
+  rules:['It dips early, then climbs late. Patience pays here.','Buy the morning dip, sell into the afternoon climb.','Small moves only — do not expect fireworks.'],
+  watch:'<b>Watch out:</b> the early dip looks scary but it is normal for this stock. Panic-selling the dip is how Eddie loses here.',
+  good:['Sun\u2019s out! Lemonade lines around the block.','Steady Lemonade opens 10 new stands.','A heat wave is coming this weekend.'],
+  bad:['Rain all week. Lemonade stands are empty.','Sugar prices just jumped.','A rival lemonade truck parked on the same corner.']},
+ {id:'dogwash',emoji:'\uD83D\uDC36',name:'Robot Dog Wash Inc.',short:'Dog Wash',
+  what:'Robot arms that wash muddy dogs in 3 minutes flat. Pet stores keep ordering more machines.',
+  acts:'Quiet, quiet, quiet — then it JUMPS. News about a new store deal lands all at once.',
+  tag:'JUMPY · STEP MOVES', vol:1.15,
+  rules:['Long quiet stretches, then a sudden jump up or down.','The jump is the news arriving — decide fast.','Sitting ready beats chasing: the second jump is usually smaller.'],
+  watch:'<b>Watch out:</b> a jump up feels like you missed it. Chasing the top is Eddie\u2019s favorite mistake.',
+  good:['BIG DEAL: a pet store chain orders 200 dog washers!','Robot Dog Wash wins "best pet invention" award.','A famous dog influencer posted her muddy pup in one.'],
+  bad:['A washer sprayed a cat. The video is everywhere.','Robot Dog Wash recalls one soapy part.','Pet store chain pauses new orders.']},
+ {id:'icecream',emoji:'\uD83D\uDE80',name:'Space Ice Cream Labs',short:'Ice Cream',
+  what:'Freeze-dried ice cream for astronauts — and every kid who wants to eat like one. Super hyped, super wild.',
+  acts:'It can rocket up on hype… then slowly bleed back down for a long time.',
+  tag:'WILD · SPIKE & BLEED', vol:1.9,
+  rules:['Spikes are for SELLING, not buying.','After a rocket ride, it usually leaks back down slowly.','If everyone is screaming about it, the top is close.'],
+  watch:'<b>Watch out:</b> the rocket feels amazing. Buying the top of the spike is the most expensive lesson in this game.',
+  good:['A REAL ASTRONAUT ate Space Ice Cream on TV!','Space Ice Cream sells out in every store!','A rocket launch will carry their ice cream to space!'],
+  bad:['The hype fades. Nobody is posting about it anymore.','A kid reports: "it tastes like chalk."','Space Ice Cream missed its big launch date.']}
+];
+var LEVELS=[
+ {id:'easy',name:'Easy',sub:'slow + rumor warnings',tickMs:170,secs:80,volMult:0.7,warn:true,fake:0},
+ {id:'hard',name:'Hard',sub:'normal speed',tickMs:120,secs:70,volMult:1.0,warn:false,fake:0},
+ {id:'extreme',name:'Extreme',sub:'fast + fake headlines',tickMs:85,secs:60,volMult:1.45,warn:false,fake:0.25}
+];
+var STORE_KEY='gibbsStockSurfer';
+var store={best:0,unlocked:0};
+try{var raw=localStorage.getItem(STORE_KEY); if(raw){var p=JSON.parse(raw); if(typeof p.best==='number')store.best=p.best; if(typeof p.unlocked==='number')store.unlocked=p.unlocked;}}catch(e){}
+function saveStore(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}catch(e){}}
+
+function $(id){return document.getElementById(id);}
+function money(n){return '$'+n.toFixed(2);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+
+/* ---------- challenge code ---------- */
+function encodeCode(seed,co,lv,cents){
+  var body=seed.toString(36)+'x'+co+'x'+lv+'x'+cents.toString(36);
+  var sum=0; for(var i=0;i<body.length;i++)sum=(sum+body.charCodeAt(i)*(i+3))%46656;
+  return (body+'x'+sum.toString(36)).toUpperCase();
+}
+function decodeCode(str){
+  try{
+    var s=(''+str).trim().toLowerCase().replace(/[^0-9a-zx]/g,'');
+    var parts=s.split('x'); if(parts.length!==5)return null;
+    var body=parts.slice(0,4).join('x');
+    var sum=0; for(var i=0;i<body.length;i++)sum=(sum+body.charCodeAt(i)*(i+3))%46656;
+    if(sum.toString(36)!==parts[4])return null;
+    var seed=parseInt(parts[0],36), co=parseInt(parts[1],36), lv=parseInt(parts[2],36), cents=parseInt(parts[3],36);
+    if(!(seed>0)||co<0||co>2||lv<0||lv>2||!(cents>0))return null;
+    return {seed:seed,co:co,lv:lv,money:cents/100};
+  }catch(e){return null;}
+}
+var GAME_URL='https://gibbs-capital.github.io/stock-surfer.html';
+
+/* ---------- selection state ---------- */
+var sel={co:0,lv:0,chart:'line'};
+var pendingChallenge=null; /* {seed,co,lv,money} for the next run */
+
+function show(id){
+  ['scr-pick','scr-brief','scr-game','scr-end'].forEach(function(s){$(s).classList.toggle('hidden',s!==id);});
+  window.scrollTo(0,0);
+}
+function renderPick(){
+  $('best-line').textContent=store.best>0?('Your best finish: '+money(store.best)):'';
+  var grid=$('co-grid'); grid.innerHTML='';
+  COMPANIES.forEach(function(c,i){
+    var b=document.createElement('button'); b.className='co'+(sel.co===i?' sel':'');
+    b.innerHTML='<span class="emoji">'+c.emoji+'</span><span><span class="nm">'+c.name+'</span><div class="ds">'+c.acts+'</div><span class="tag">'+c.tag+'</span></span>';
+    b.onclick=function(){sel.co=i; pendingChallenge=null; $('chal-banner').classList.add('hidden'); renderPick();};
+    grid.appendChild(b);
+  });
+  var seg=$('lv-seg'); seg.innerHTML='';
+  LEVELS.forEach(function(l,i){
+    var b=document.createElement('button');
+    var locked=i>store.unlocked;
+    b.innerHTML=l.name+'<span class="sub">'+(locked?'clear the level before to unlock':l.sub)+'</span>';
+    if(i===sel.lv)b.className='sel';
+    b.disabled=locked;
+    b.onclick=function(){sel.lv=i; pendingChallenge=null; $('chal-banner').classList.add('hidden'); renderPick();};
+    seg.appendChild(b);
+  });
+  var chs=$('ch-seg').querySelectorAll('button');
+  chs.forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-ch')===sel.chart); b.onclick=function(){sel.chart=b.getAttribute('data-ch'); renderPick();};});
+  if(pendingChallenge){
+    var pc=pendingChallenge;
+    var bn=$('chal-banner');
+    bn.innerHTML='<b>Challenge loaded!</b> Beat <b>'+money(pc.money)+'</b> on '+COMPANIES[pc.co].name+' ('+LEVELS[pc.lv].name+'). Same chart, same news — your moves decide it.';
+    bn.classList.remove('hidden');
+  }
+}
+
+/* ---------- game state ---------- */
+var G=null;
+function newTrader(name){return {name:name,cash:1000,shares:0,buyPrice:0,cool:0,perfects:0,wins:0,streak:0,bestStreak:0,trades:[]};}
+function traderValue(t,price){return t.cash+t.shares*price;}
+function doBuy(t,price,why){
+  if(t.shares>0||t.cash<=0.01)return false;
+  t.shares=t.cash/price; t.cash=0; t.buyPrice=price;
+  t.trades.push({type:'buy',price:price,tick:G.tick,why:why||''});
+  return true;
+}
+function doSell(t,price,why){
+  if(t.shares<=0)return null;
+  var proceeds=t.shares*price; var profit=proceeds-(t.shares*t.buyPrice);
+  t.cash=proceeds; t.shares=0;
+  var rec={type:'sell',price:price,tick:G.tick,why:why||'',profit:profit};
+  t.trades.push(rec);
+  if(profit>0){t.wins++; t.streak++; if(t.streak>t.bestStreak)t.bestStreak=t.streak;} else t.streak=0;
+  return rec;
+}
+
+var BUY_LINES={
+ up:['The seller says: "Sold! I was hoping someone would buy up here."','Someone just sold you those — they think the run is done.','The seller took their profit and handed you the shares.'],
+ dn:['The seller says: "Take them. I can\u2019t watch this anymore."','Someone panic-sold right into your hands.','The seller gave up. You bought their fear.'],
+ flat:['A quiet trade. Someone rebalanced right into your buy.','The seller shrugged: "Your turn to hold them."']};
+var SELL_LINES={
+ up:['The buyer says: "I NEED in before it goes higher!"','Someone chased the price up and bought your shares.','A buyer grabbed them, scared of missing out.'],
+ dn:['The buyer says: "It has to bounce… right?"','Someone is catching a falling knife — your shares.','A hopeful buyer took them off your hands.'],
+ flat:['A calm buyer took your shares at a fair price.','Someone building a slow position bought yours.']};
+function pickLine(pool){return pool[Math.floor(G.rand()*pool.length)];}
+function contextKey(){var r=recentPct(5); return r>0.015?'up':(r<-0.015?'dn':'flat');}
+function recentPct(n){if(!G||G.prices.length<n+1)return 0; var a=G.prices[G.prices.length-1-n],b=G.prices[G.prices.length-1]; return a?(b-a)/a:0;}
+function recentHigh(n){var m=0; if(!G)return 0; for(var i=Math.max(0,G.prices.length-n);i<G.prices.length;i++)if(G.prices[i]>m)m=G.prices[i]; return m;}
+
+function startRun(mode){
+  var coIdx=sel.co, lvIdx=sel.lv, seed;
+  if(pendingChallenge){coIdx=pendingChallenge.co; lvIdx=pendingChallenge.lv; seed=pendingChallenge.seed;}
+  else seed=(Date.now()%2000000000)+Math.floor(Math.random()*99991)+7;
+  var lv=LEVELS[lvIdx], co=COMPANIES[coIdx];
+  var totalTicks=Math.round(lv.secs*1000/lv.tickMs);
+  var randFn=mulberry32(seed);
+  var startPrice=60+randFn()*50;
+  G={mode:mode, co:co, coIdx:coIdx, lv:lv, lvIdx:lvIdx, seed:seed,
+     rand:randFn, tick:0, totalTicks:totalTicks,
+     price:startPrice, prices:[], candles:[], curCandle:null,
+     impulse:0, impulseTicks:0, spike:0, spikeLeft:0, bleedLeft:0,
+     events:[], nextEvent:0, warned:false,
+     you:newTrader('You'), p2:newTrader('Player 2'),
+     eddie:newTrader('Early Eddie'), tina:newTrader('Patient Tina'),
+     chart:sel.chart, timer:null, challenge:pendingChallenge, feed:''};
+  G.prices.push(G.price);
+  /* schedule news events */
+  var nEv=3+Math.floor(G.rand()*3);
+  for(var i=0;i<nEv;i++){
+    var t=Math.floor(totalTicks*(0.15+0.75*((i+G.rand()*0.8)/nEv)));
+    var good=G.rand()<0.5;
+    var fake=(lv.fake>0&&G.rand()<lv.fake);
+    var mag=0.02+G.rand()*0.04;
+    G.events.push({tick:t,good:good,fake:fake,mag:mag,fired:false,
+      headline:(good?co.good:co.bad)[Math.floor(G.rand()*(good?co.good.length:co.bad.length))],
+      fakeHeadline:(!good?co.good:co.bad)[Math.floor(G.rand()*(good?co.good.length:co.bad.length))]});
+  }
+  G.events.sort(function(a,b){return a.tick-b.tick;});
+  show('scr-game');
+  $('p2panel').classList.toggle('hidden',mode!=='duel');
+  $('g-news').textContent=co.emoji+' '+co.name+' — the market is open!';
+  $('g-feed').textContent='';
+  buildBoard();
+  updateHUD();
+  drawChart();
+  G.timer=setInterval(tick,lv.tickMs);
+}
+function stopTimer(){if(G&&G.timer){clearInterval(G.timer); G.timer=null;}}
+
+function tick(){
+  if(!G)return;
+  G.tick++;
+  var co=G.co, lv=G.lv;
+  var pct=(G.rand()*2-1)*co.vol*lv.volMult*0.006;
+  if(co.id==='lemonade'){
+    var phase=G.tick/G.totalTicks;
+    pct+=Math.sin((phase*1.25-0.32)*Math.PI)*0.0038;
+  }
+  if(co.id==='dogwash'){
+    if(G.rand()<1/55)pct+=(G.rand()<0.5?-1:1)*(0.03+G.rand()*0.03);
+  }
+  if(co.id==='icecream'){
+    if(G.spikeLeft>0){pct+=0.011+G.rand()*0.006; G.spikeLeft--; if(G.spikeLeft===0)G.bleedLeft=22;}
+    else if(G.bleedLeft>0){pct-=0.0055; G.bleedLeft--;}
+    else if(G.rand()<1/70){G.spikeLeft=8+Math.floor(G.rand()*6);}
+  }
+  if(G.impulseTicks>0){pct+=G.impulse; G.impulseTicks--;}
+  pct=clamp(pct,-0.08,0.08);
+  var prev=G.price;
+  G.price=Math.max(5,G.price*(1+pct));
+  G.prices.push(G.price);
+  feedCandle(prev,G.price,pct);
+  /* news */
+  var ev=G.events[G.nextEvent];
+  if(ev){
+    if(lv.warn&&!ev.fired&&!ev.warned&&G.tick>=ev.tick-7){ev.warned=true; $('g-news').textContent='\uD83D\uDCE2 Rumor going around: something is brewing at '+co.short+'…';}
+    if(!ev.fired&&G.tick>=ev.tick){
+      ev.fired=true; G.nextEvent++;
+      var realGood=ev.good;
+      var shown=ev.fake?(ev.fakeHeadline):ev.headline;
+      G.impulse=(realGood?1:-1)*ev.mag/8; G.impulseTicks=8;
+      $('g-news').textContent=(realGood?'\uD83D\uDFE2 ':'\uD83D\uDD34 ')+shown+(ev.fake?' (that headline was FAKE — watch the price, not the words!)':'');
+    }
+  }
+  if(G.mode==='solo'){eddieThink(); tinaThink();}
+  updateHUD();
+  drawChart();
+  if(G.tick>=G.totalTicks){stopTimer(); endRun();}
+}
+function feedCandle(openP,closeP,pct){
+  /* build intra-candle path so wicks are REAL: price pushed around inside the candle before settling */
+  if(!G.curCandle)G.curCandle={o:openP,h:Math.max(openP,closeP),l:Math.min(openP,closeP),c:closeP,n:0};
+  var c=G.curCandle;
+  var steps=3;
+  for(var i=1;i<=steps;i++){
+    var base=openP+(closeP-openP)*(i/steps);
+    var push=(G.impulseTicks>0?G.impulse*22:0)+(pct*0.55)*(G.rand()*0.9+0.4);
+    var jitter=(G.rand()*2-1)*G.co.vol*G.lv.volMult*0.0042;
+    var mid=base*(1+push+jitter);
+    if(mid>c.h)c.h=mid;
+    if(mid<c.l)c.l=mid;
+  }
+  c.c=closeP; c.n++;
+  if(c.n>=6){G.candles.push(c); G.curCandle=null; updateCaption();}
+}
+function candleRead(c){
+  var range=c.h-c.l; if(range<=0)return 'a flat line — nobody won that round.';
+  var body=Math.abs(c.c-c.o), up=c.c>=c.o;
+  var topWick=c.h-Math.max(c.o,c.c), botWick=Math.min(c.o,c.c)-c.l;
+  if(body<range*0.12)return 'a DOJI — buyers and sellers tied. The next candle decides.';
+  if(botWick>range*0.5&&body<range*0.35)return 'a HAMMER — sellers pushed it way down, buyers fought back. Often a bottom.';
+  if(topWick>range*0.5&&body<range*0.35)return 'a LONG TOP WICK — buyers pushed it way up, sellers shoved it back. Often a top.';
+  if(body>range*0.7)return up?'a BIG GREEN candle — buyers won that round, big.':'a BIG RED candle — sellers won that round, big.';
+  return up?'a green candle — buyers won, but not by a mile.':'a red candle — sellers won, but not by a mile.';
+}
+function updateCaption(){
+  if(!G||G.chart!=='candle'||G.candles.length===0){$('g-caption').textContent=''; return;}
+  var c=G.candles[G.candles.length-1];
+  $('g-caption').textContent='Last candle: '+candleRead(c);
+}
+
+function eddieThink(){
+  var e=G.eddie; if(e.cool>0){e.cool--; return;}
+  var r5=recentPct(5);
+  if(e.shares<=0&&r5>0.022){if(doBuy(e,G.price,'chased the jump')){flagFeed('Eddie bought in — right AFTER the jump up. Classic Eddie.'); e.cool=6;}}
+  else if(e.shares>0&&r5<-0.018){if(doSell(e,G.price,'panic-sold the dip')){flagFeed('Eddie panic-sold into the dip!'); e.cool=6;}}
+  else if(e.shares>0&&(G.price-e.buyPrice)/e.buyPrice>0.025&&G.rand()<0.3){if(doSell(e,G.price,'took the first tiny profit')){flagFeed('Eddie sold for a tiny profit. He can\u2019t stand to wait.'); e.cool=6;}}
+}
+function tinaThink(){
+  var t=G.tina; if(t.cool>0){t.cool--; return;}
+  if(t.shares<=0){
+    var hi=recentHigh(20); if(!hi)return;
+    var drop=(hi-G.price)/hi;
+    var lo=G.prices.slice(-3), range=(Math.max.apply(null,lo)-Math.min.apply(null,lo))/G.price;
+    if(drop>0.04&&range<0.009){if(doBuy(t,G.price,'bought the dip after it settled')){flagFeed('Tina bought the dip — after it stopped falling. Patient.'); t.cool=8;}}
+  }else{
+    var r8=recentPct(8);
+    if(r8>0.06){if(doSell(t,G.price,'sold into the spike')){flagFeed('Tina sold into the spike. That\u2019s the move this game teaches.'); t.cool=8;}}
+  }
+}
+function flagFeed(msg){G.feed=msg; $('g-feed').textContent=msg;}
+
+function playerTrade(){
+  if(!G)return;
+  var you=G.you;
+  if(you.shares<=0){
+    if(doBuy(you,G.price,''))flagFeed(pickLine(BUY_LINES[contextKey()]));
+  }else{
+    var wasPerfect=false;
+    var hi=recentHigh(40);
+    if(G.price>=hi*0.985&&G.prices.indexOf(hi)>=G.prices.length-26)wasPerfect=true;
+    var rec=doSell(you,G.price,'');
+    if(rec&&wasPerfect&&rec.profit>0){you.cash+=25; you.perfects++; flagFeed('PERFECT SELL! +$25 bonus — you sold right at the top. '+pickLine(SELL_LINES[contextKey()]));}
+    else if(rec)flagFeed(pickLine(SELL_LINES[contextKey()]));
+  }
+  updateHUD(); drawChart();
+}
+function p2Trade(){
+  if(!G)return;
+  var t=G.p2;
+  if(t.shares<=0){if(doBuy(t,G.price,''))flagFeed('Player 2 bought in at '+money(G.price)+'. Somebody just sold them those shares.');}
+  else{var rec=doSell(t,G.price,''); if(rec)flagFeed('Player 2 sold at '+money(G.price)+' ('+(rec.profit>=0?'+':'')+money(rec.profit)+'). Somebody just bought them.');}
+  updateHUD(); drawChart();
+}
+
+/* ---------- HUD / chart ---------- */
+function buildBoard(){
+  var b=$('g-board'); b.innerHTML='';
+  if(G.mode==='duel'){b.style.gridTemplateColumns='1fr 1fr'; addCell(b,'Player 1','p1',true); addCell(b,'Player 2','p2v',false);}
+  else{b.style.gridTemplateColumns='1fr 1fr 1fr'; addCell(b,'You','you',true); addCell(b,'Early Eddie','eddie',false); addCell(b,'Patient Tina','tina',false);}
+}
+function addCell(b,who,id,me){
+  var d=document.createElement('div'); d.className='cell'+(me?' me':'');
+  d.innerHTML='<div class="who">'+who+'</div><div class="val" id="bv-'+id+'">$1,000</div><div class="st" id="bs-'+id+'">cash</div>';
+  b.appendChild(d);
+}
+function setCell(id,t){
+  var v=traderValue(t,G.price);
+  $('bv-'+id).textContent=money(v);
+  $('bs-'+id).textContent=t.shares>0?('IN at '+money(t.buyPrice)):'cash';
+}
+function updateHUD(){
+  if(!G)return;
+  var pEl=$('g-price');
+  var prev=G.prices.length>1?G.prices[G.prices.length-2]:G.price;
+  pEl.textContent=money(G.price);
+  pEl.className='price '+(G.price>prev?'up':(G.price<prev?'dn':''));
+  var left=Math.max(0,Math.ceil((G.totalTicks-G.tick)*G.lv.tickMs/1000));
+  $('g-clock').textContent=left+'s left';
+  $('g-timer').style.width=(100*(1-G.tick/G.totalTicks))+'%';
+  var btn=$('g-btn');
+  if(G.you.shares>0){btn.textContent='SELL OUT — '+money(G.you.shares*G.price); btn.className='tradebtn sell';}
+  else{btn.textContent='BUY IN — '+money(G.you.cash); btn.className='tradebtn buy';}
+  if(G.mode==='duel'){
+    setCell('p1',G.you); setCell('p2v',G.p2);
+    $('p2-val').textContent=money(traderValue(G.p2,G.price));
+    $('p2-st').textContent=G.p2.shares>0?('IN at '+money(G.p2.buyPrice)):'holding cash';
+    var b2=$('p2-btn');
+    if(G.p2.shares>0){b2.textContent='SELL OUT — '+money(G.p2.shares*G.price); b2.className='tradebtn sell small';}
+    else{b2.textContent='BUY IN — '+money(G.p2.cash); b2.className='tradebtn buy small';}
+  }else{setCell('you',G.you); setCell('eddie',G.eddie); setCell('tina',G.tina);}
+}
+function setupCanvas(){
+  var cv=$('chart'); var dpr=window.devicePixelRatio||1;
+  var w=cv.clientWidth||520, h=230;
+  if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);}
+  var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx:ctx,w:w,h:h};
+}
+function drawChart(){
+  if(!G)return;
+  var s=setupCanvas(), ctx=s.ctx, W=s.w, H=s.h;
+  ctx.clearRect(0,0,W,H);
+  var pad=6, top=10, bot=H-16;
+  var i, mn=Infinity, mx=-Infinity;
+  var flags=[];
+  function collectFlags(t,letter,color){
+    t.trades.forEach(function(tr){flags.push({tick:tr.tick,price:tr.price,type:tr.type,letter:letter,color:color});});
+  }
+  if(G.mode==='solo'){collectFlags(G.eddie,'E','#ff6b5e'); collectFlags(G.tina,'T','#3ecf6f');}
+  collectFlags(G.you,'\u2605','#d8b24a');
+  if(G.chart==='line'){
+    var data=G.prices.slice(-150);
+    if(data.length<2)return;
+    for(i=0;i<data.length;i++){if(data[i]<mn)mn=data[i]; if(data[i]>mx)mx=data[i];}
+    if(mx-mn<1){mx+=0.5; mn-=0.5;}
+    var rg=mx-mn; mn-=rg*0.08; mx+=rg*0.08;
+    var X=function(idx){return pad+idx*(W-2*pad)/(149);};
+    var startTick=G.prices.length-data.length;
+    var Y=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
+    ctx.beginPath();
+    data.forEach(function(v,idx){var x=X(idx),y=Y(v); if(idx===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);});
+    ctx.strokeStyle='#7fd4ff'; ctx.lineWidth=2; ctx.stroke();
+    ctx.lineTo(X(data.length-1),bot); ctx.lineTo(X(0),bot); ctx.closePath();
+    ctx.fillStyle='rgba(127,212,255,0.13)'; ctx.fill();
+    flags.forEach(function(f){
+      var idx=f.tick-startTick; if(idx<0||idx>=data.length)return;
+      var x=X(idx), y=Y(f.price);
+      ctx.fillStyle=f.color; ctx.beginPath();
+      if(f.type==='buy'){ctx.moveTo(x,y-14); ctx.lineTo(x-5,y-5); ctx.lineTo(x+5,y-5);}
+      else{ctx.moveTo(x,y+14); ctx.lineTo(x-5,y+5); ctx.lineTo(x+5,y+5);}
+      ctx.closePath(); ctx.fill();
+      ctx.font='900 9px sans-serif'; ctx.textAlign='center'; ctx.fillText(f.letter,x,f.type==='buy'?y-16:y+24);
+    });
+    ctx.fillStyle='#f2f5f8'; ctx.beginPath(); ctx.arc(X(data.length-1),Y(data[data.length-1]),3.5,0,7); ctx.fill();
+  }else{
+    var all=G.candles.slice(); if(G.curCandle)all.push(G.curCandle);
+    var show=all.slice(-42);
+    if(show.length===0)return;
+    show.forEach(function(c){if(c.l<mn)mn=c.l; if(c.h>mx)mx=c.h;});
+    if(mx-mn<1){mx+=0.5; mn-=0.5;}
+    var rg2=mx-mn; mn-=rg2*0.08; mx+=rg2*0.08;
+    var Y2=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
+    var cw=(W-2*pad)/42;
+    show.forEach(function(c,idx){
+      var cx=pad+idx*cw+cw/2, up=c.c>=c.o;
+      ctx.strokeStyle=up?'#3ecf6f':'#ff6b5e'; ctx.fillStyle=up?'#3ecf6f':'#ff6b5e'; ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.moveTo(cx,Y2(c.h)); ctx.lineTo(cx,Y2(c.l)); ctx.stroke();
+      var yO=Y2(c.o), yC=Y2(c.c);
+      var bh=Math.max(2,Math.abs(yC-yO));
+      ctx.fillRect(cx-cw*0.32,Math.min(yO,yC),cw*0.64,bh);
+    });
+    var baseTick=G.tick-show.length*6+ (G.curCandle?0:0);
+    flags.forEach(function(f){
+      var ci=Math.floor((f.tick-(G.tick-all.length*6))/6)+show.length- (all.length-show.length) ;
+      var candleIdx=Math.floor(f.tick/6)-(all.length-show.length);
+      if(candleIdx<0||candleIdx>=show.length)return;
+      var c=show[candleIdx]; var cx=pad+candleIdx*cw+cw/2;
+      var y=f.type==='buy'?Y2(c.h)-6:Y2(c.l)+14;
+      ctx.fillStyle=f.color; ctx.font='900 9px sans-serif'; ctx.textAlign='center'; ctx.fillText(f.letter,cx,y);
+    });
+  }
+}
+
+/* ---------- end ---------- */
+function endRun(){
+  if(!G)return;
+  var price=G.price;
+  var youV=traderValue(G.you,price);
+  var lines=[];
+  var title='';
+  if(G.mode==='duel'){
+    var p2V=traderValue(G.p2,price);
+    var winV=Math.max(youV,p2V);
+    title=youV===p2V?'It\u2019s a TIE!':(youV>p2V?'PLAYER 1 WINS!':'PLAYER 2 WINS!');
+    lines.push('<p class="storyline">Player 1 finished with <b>'+money(youV)+'</b>. Player 2 finished with <b>'+money(p2V)+'</b>.</p>');
+    var loser=G.you.shares>0?null:(youV<p2V?G.you:G.p2);
+    var loserName=youV<p2V?'Player 1':'Player 2';
+    if(loser&&loser.trades.length){
+      var sells=loser.trades.filter(function(t){return t.type==='sell';});
+      if(sells.length){var last=sells[sells.length-1]; if(price>last.price*1.05)lines.push('<p class="storyline">'+loserName+' sold at '+money(last.price)+' — then it ran to '+money(price)+' without them. Sold too early!</p>');}
+    }
+    lines.push('<p class="storyline">Same chart, same news. The only difference was when each of you pushed the button. That\u2019s the whole stock market.</p>');
+    finishEnd(title,lines,winV);
+    return;
+  }
+  var edV=traderValue(G.eddie,price), tiV=traderValue(G.tina,price);
+  var cleared=youV>1000;
+  if(G.challenge){
+    if(youV>G.challenge.money)title='YOU BEAT THE CHALLENGE!';
+    else if(youV===G.challenge.money)title='DEAD TIE WITH THE CHALLENGE!';
+    else title='THE CHALLENGE STANDS…';
+  }else title=cleared?'YOU CLEARED IT!':'SO CLOSE — RUN IT AGAIN';
+  lines.push('<p class="storyline">You finished with <b>'+money(youV)+'</b> ('+(youV>=1000?'+':'')+money(youV-1000)+' vs your $1,000). Eddie: <b>'+money(edV)+'</b> · Tina: <b>'+money(tiV)+'</b>.</p>');
+  if(G.you.perfects>0)lines.push('<p class="storyline">\u2B50 Perfect sells: <b>'+G.you.perfects+'</b> — you sold right at the top. That\u2019s the skill.</p>');
+  if(G.you.bestStreak>=2)lines.push('<p class="storyline">\uD83D\uDD25 Best winning streak: <b>'+G.you.bestStreak+' trades</b> in a row.</p>');
+  if(G.challenge)lines.push('<p class="storyline">Challenge target was <b>'+money(G.challenge.money)+'</b> — '+(youV>G.challenge.money?'you beat it by '+money(youV-G.challenge.money)+'.':(youV===G.challenge.money?'an exact tie. Unreal.':'they keep the crown by '+money(G.challenge.money-youV)+'.'))+'</p>');
+  /* stories */
+  var edSells=G.eddie.trades.filter(function(t){return t.type==='sell';});
+  edSells.forEach(function(s){
+    var laterMax=0; for(var i=s.tick;i<G.prices.length;i++)if(G.prices[i]>laterMax)laterMax=G.prices[i];
+    if(laterMax>s.price*1.05){
+      var yours=G.you.trades.some(function(t){return t.type==='buy'&&Math.abs(t.tick-s.tick)<=3;});
+      lines.push('<p class="storyline">Eddie sold at '+money(s.price)+' — then it ran to '+money(laterMax)+' without him.'+(yours?' You bought right then. Those may have been <b>his</b> shares.':'')+'</p>');
+    }
+  });
+  var tiBuys=G.tina.trades.filter(function(t){return t.type==='buy';});
+  tiBuys.forEach(function(b){
+    if(price>b.price*1.04)lines.push('<p class="storyline">Tina bought the dip at '+money(b.price)+' and it recovered to '+money(price)+'. Patience, paid.</p>');
+  });
+  if(cleared&&G.lvIdx===store.unlocked&&G.lvIdx<2){store.unlocked=G.lvIdx+1; lines.push('<p class="storyline">\uD83D\uDD13 <b>'+LEVELS[G.lvIdx+1].name+' level unlocked!</b></p>');}
+  if(youV>store.best)store.best=youV;
+  saveStore();
+  finishEnd(title,lines,youV);
+}
+function finishEnd(title,lines,scoreForCode){
+  $('e-title').textContent=title;
+  $('e-lines').innerHTML=lines.join('');
+  var cents=Math.round(scoreForCode*100);
+  var code=encodeCode(G.seed,G.coIdx,G.lvIdx,cents);
+  $('e-code').textContent=code;
+  var url=GAME_URL+'?c='+code;
+  var qrEl=$('e-qr'); qrEl.innerHTML='';
+  try{
+    var qr=qrcode(0,'M'); qr.addData(url); qr.make();
+    qrEl.innerHTML=qr.createSvgTag({cellSize:4,margin:10,scalable:true});
+  }catch(e){qrEl.innerHTML='<p style="color:var(--muted)">QR could not be drawn — the code below still works.</p>';}
+  $('e-copy').onclick=function(){
+    function done(){$('e-copy').textContent='LINK COPIED!'; setTimeout(function(){$('e-copy').textContent='COPY CHALLENGE LINK';},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,done);
+    else done();
+  };
+  show('scr-end');
+}
+
+/* ---------- wiring ---------- */
+function renderBrief(mode){
+  var co=COMPANIES[sel.co];
+  $('br-title').textContent=co.emoji+' '+co.name;
+  $('br-what').textContent=co.what+' '+co.acts;
+  $('br-rules').innerHTML=co.rules.map(function(r){return '<li>'+r+'</li>';}).join('');
+  $('br-watch').innerHTML=co.watch;
+  $('br-mode').textContent=(mode==='duel'?'2-player duel · Hard pace · ':'Level: '+LEVELS[sel.lv].name+' · ')+'Chart: '+(sel.chart==='line'?'Line':'Candlesticks')+(pendingChallenge?' · CHALLENGE RUN — beat '+money(pendingChallenge.money):'');
+  $('btn-start').textContent=mode==='duel'?'START THE DUEL':'START — $1,000 ON THE LINE';
+  $('btn-start').onclick=function(){startRun(mode);};
+  show('scr-brief');
+}
+$('btn-brief').onclick=function(){renderBrief('solo');};
+$('btn-duel').onclick=function(){renderBrief('duel');};
+$('btn-back').onclick=function(){show('scr-pick'); renderPick();};
+$('g-btn').onclick=playerTrade;
+$('p2-btn').onclick=p2Trade;
+$('g-switch').onclick=function(){if(!G)return; G.chart=G.chart==='line'?'candle':'line'; updateCaption(); drawChart();};
+$('g-quit').onclick=function(){stopTimer(); G=null; show('scr-pick'); renderPick();};
+$('e-again').onclick=function(){pendingChallenge=null; show('scr-pick'); renderPick();};
+$('e-change').onclick=function(){pendingChallenge=null; show('scr-pick'); renderPick();};
+$('chal-go').onclick=function(){
+  var d=decodeCode($('chal-input').value);
+  if(!d){$('chal-err').textContent='That code doesn\u2019t check out — make sure you typed it exactly.'; return;}
+  $('chal-err').textContent='';
+  pendingChallenge=d; sel.co=d.co; sel.lv=d.lv;
+  renderPick(); window.scrollTo(0,0);
+};
+/* challenge from URL (?c=CODE) */
+(function(){
+  try{
+    var q=new URLSearchParams(window.location.search);
+    var c=q.get('c');
+    if(c){var d=decodeCode(c); if(d){pendingChallenge=d; sel.co=d.co; sel.lv=d.lv;}}
+  }catch(e){}
+})();
+renderPick();
+show('scr-pick');
+window.addEventListener('resize',function(){if(G)drawChart();});
+
+</script>
+</body>
+</html>
