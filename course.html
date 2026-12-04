@@ -213,6 +213,26 @@
       .seg-yt-frame iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 10px; background: #000; }
       .clip-progress { width: 100%; max-width: 560px; height: 6px; margin-top: 6px; border-radius: 999px; background: rgba(0, 0, 0, 0.55); overflow: hidden; }
       .clip-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, 0.85), 0 0 2px rgba(255, 255, 255, 0.85); transition: width 0.35s linear; }
+      .resume-cue { margin: 4px 0 0; font-size: 12.5px; font-weight: 700; color: var(--gold-bright); }
+      .resume-cue[hidden] { display: none !important; }
+      .cw-flash { box-shadow: 0 0 0 2px var(--gold), 0 0 18px rgba(216, 178, 74, 0.45) !important; border-radius: 10px; }
+      #watch-btn { background: var(--gold); border-color: var(--gold); color: var(--bg-deep); }
+      #watch-btn:hover { background: var(--gold-bright); }
+      #watch-btn[hidden] { display: none !important; }
+      .move-text { margin: 0 0 4px; font-size: 14.5px; line-height: 1.55; color: var(--text); }
+      .move-panel h3 { margin: 16px 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+      .move-panel textarea {
+        width: 100%; box-sizing: border-box; font: inherit; font-size: 13px; line-height: 1.45;
+        padding: 10px 12px; border-radius: 10px; border: 1px solid var(--tile-border);
+        background: var(--icon-box); color: var(--text); resize: vertical; margin: 0 0 8px;
+      }
+      .move-panel button {
+        font: inherit; cursor: pointer; border-radius: 999px; font-weight: 700; font-size: 14px;
+        border: 1px solid var(--gold); background: transparent; color: var(--gold-bright); padding: 6px 14px;
+      }
+      .move-panel button:hover { background: var(--tile-hover); }
+      .move-msg { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); min-height: 1.2em; }
+      .move-msg.is-error { color: #f0a3a3; }
       .pip-btn {
         font: inherit; cursor: pointer; margin: 8px 0 0; padding: 5px 12px;
         border-radius: 999px; font-weight: 700; font-size: 13px;
@@ -518,7 +538,7 @@
       @media print {
         body { background: #fff; color: #000; }
         .wrap { max-width: none; padding: 0; }
-        .toolbar, .backlink, .seg-link, .seg-clip, .seg-yt, .clip-progress, .pip-btn, .done-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego, .egg, .sources-lock { display: none !important; }
+        .toolbar, .backlink, .seg-link, .seg-clip, .seg-yt, .clip-progress, .resume-cue, .pip-btn, .done-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego, .egg, .sources-lock, #move-dialog { display: none !important; }
         .daily, .clips-view, .continue-row { display: none !important; }
         #cheat-sheet { display: none !important; }
         body.print-cheat .wrap { display: none !important; }
@@ -600,6 +620,8 @@
           <button type="button" id="print-btn">Print the course</button>
           <button type="button" id="clips-toggle" aria-pressed="false">Clips only</button>
           <button type="button" id="cheat-btn">Cheat sheet</button>
+          <button type="button" id="watch-btn" hidden>Continue watching</button>
+          <button type="button" id="move-btn">Move progress</button>
         </div>
         <p class="device-note">Progress is remembered on this device only.</p>
       </div>
@@ -2344,6 +2366,25 @@
         <p class="cheat-foot">Gibbs Capital — the key ideas from all 16 modules, in plain words.</p>
       </div>
     </div>
+    <div class="cheat" id="move-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="move-title">
+      <div class="cheat-panel move-panel">
+        <div class="cheat-head">
+          <h2 id="move-title">Move your progress to another device</h2>
+          <button type="button" id="move-close">Close</button>
+        </div>
+        <p class="move-text">Progress lives on this device only. To carry it over: copy the code
+        below, open this same panel on the other device, paste the code in, and apply it.
+        Importing merges — for each video it keeps whichever copy got further, and module
+        checkmarks and keys are combined.</p>
+        <h3>Export — your code from this device</h3>
+        <textarea id="move-export" rows="4" readonly aria-label="Your progress code"></textarea>
+        <button type="button" id="move-copy">Copy code</button>
+        <h3>Import — paste a code from another device</h3>
+        <textarea id="move-import" rows="4" placeholder="Paste a progress code here" aria-label="Progress code to import"></textarea>
+        <button type="button" id="move-apply">Apply code</button>
+        <p class="move-msg" id="move-msg" aria-live="polite"></p>
+      </div>
+    </div>
     <script>
       (function () {
         var KEY = 'gibbsCourseProgress';
@@ -3847,23 +3888,38 @@
         }
         function round2(n) { return Math.round(n * 100) / 100; }
 
-        /* Stored entries: { intervals: [[start, end], ...], complete: bool }.
-           Older saves stored a plain fraction (furthest point reached, which
+        /* Stored entries: { intervals: [[start, end], ...], complete: bool,
+           resume: seconds (where playback last stopped, for the Resume cue;
+           dropped once the clip is complete), duration: seconds (only the
+           YouTube entries carry one, but it is preserved here so a save
+           from this block never strips it). Older saves stored a plain
+           fraction (furthest point reached, which
            seeking could inflate). Those migrate gracefully: a fraction of
            0.97 or more was already displayed as fully watched, so it becomes
            complete; a smaller fraction cannot be turned back into honestly
            watched intervals, so that clip starts fresh. Nothing here throws
            on an unexpected shape. */
+        function validResume(v) {
+          return (typeof v === 'number' && isFinite(v) && v > 0) ? v : 0;
+        }
+        function validDuration(v) {
+          return (typeof v === 'number' && isFinite(v) && v > 0) ? v : 0;
+        }
         function normalizeEntry(value) {
           if (typeof value === 'number' && isFinite(value)) {
             return value >= 0.97
-              ? { intervals: [], complete: true }
-              : { intervals: [], complete: false };
+              ? { intervals: [], complete: true, resume: 0, duration: 0 }
+              : { intervals: [], complete: false, resume: 0, duration: 0 };
           }
           if (value && typeof value === 'object' && Array.isArray(value.intervals)) {
-            return { intervals: mergeIntervals(value.intervals), complete: !!value.complete };
+            return {
+              intervals: mergeIntervals(value.intervals),
+              complete: !!value.complete,
+              resume: validResume(value.resume),
+              duration: validDuration(value.duration)
+            };
           }
-          return { intervals: [], complete: false };
+          return { intervals: [], complete: false, resume: 0, duration: 0 };
         }
 
         var store = {};
@@ -3883,12 +3939,15 @@
                 intervals: e.intervals.map(function (p) { return [round2(p[0]), round2(p[1])]; }),
                 complete: !!e.complete
               };
+              if (e.resume > 0 && !e.complete) { out[k].resume = round2(e.resume); }
+              if (e.duration > 0) { out[k].duration = round2(e.duration); }
             });
             localStorage.setItem(STORE_KEY, JSON.stringify(out));
+            try { window.dispatchEvent(new Event('gibbs-progress')); } catch (e) {}
           } catch (e) {}
         }
         function entryFor(key) {
-          if (!store[key]) { store[key] = { intervals: [], complete: false }; }
+          if (!store[key]) { store[key] = { intervals: [], complete: false, resume: 0, duration: 0 }; }
           return store[key];
         }
         function clipKey(video) {
@@ -3904,10 +3963,54 @@
           var track = wrap ? wrap.querySelector('.clip-progress') : null;
           var fill = track ? track.querySelector('.clip-progress-fill') : null;
           if (!fill) { return; }
-          var entry = { video: video, fill: fill, key: clipKey(video) };
+          var cue = null;
+          if (wrap) {
+            cue = document.createElement('p');
+            cue.className = 'resume-cue';
+            cue.hidden = true;
+            if (track && track.parentNode === wrap) { wrap.insertBefore(cue, track.nextSibling); }
+            else { wrap.appendChild(cue); }
+          }
+          var entry = { video: video, fill: fill, key: clipKey(video), cue: cue, resumeDone: false };
           players.push(entry);
           (byKey[entry.key] = byKey[entry.key] || []).push(entry);
         });
+
+        function fmtTime(s) {
+          s = Math.max(0, Math.floor(s));
+          var m = Math.floor(s / 60);
+          var r = s % 60;
+          return m + ':' + (r < 10 ? '0' : '') + r;
+        }
+        function updateCue(key) {
+          var e = store[key];
+          (byKey[key] || []).forEach(function (entry) {
+            if (!entry.cue) { return; }
+            if (e && !e.complete && e.resume > 5) {
+              entry.cue.textContent = 'Resume at ' + fmtTime(e.resume);
+              entry.cue.hidden = false;
+            } else {
+              entry.cue.hidden = true;
+            }
+          });
+        }
+        /* Start a partially watched clip where the viewer left off. Applied
+           once per page load, only when playback is still behind the saved
+           spot, so it never yanks the playhead back on someone who seeked
+           on purpose. Metadata is the hook: preload is "none", so it loads
+           when play is pressed, and loadedmetadata fires before the first
+           frame plays. */
+        function applyResume(entry) {
+          if (entry.resumeDone) { return; }
+          var e = store[entry.key];
+          if (!e || e.complete || !(e.resume > 5)) { entry.resumeDone = true; return; }
+          var video = entry.video;
+          if (video.readyState < 1) { return; }
+          if (video.currentTime < e.resume - 1) {
+            try { video.currentTime = e.resume; } catch (err) {}
+          }
+          entry.resumeDone = true;
+        }
 
         function fractionFor(key, duration) {
           var entry = store[key];
@@ -3929,11 +4032,16 @@
           });
           var width = pct(fractionFor(key, duration));
           group.forEach(function (entry) { entry.fill.style.width = width; });
+          updateCue(key);
         }
 
         /* Merge whatever this player has actually played this session into
-           the saved intervals for the clip, then refresh the fill. */
-        function syncFromPlayed(video, key) {
+           the saved intervals for the clip, refresh the fill, and keep the
+           resume point at the viewer's current spot (throttled during
+           playback, exact on pause/end). Reaching the end clears the
+           resume point: the clip starts over next time. */
+        var lastResumeAt = {};
+        function syncFromPlayed(video, key, force) {
           var entry = entryFor(key);
           if (!entry.complete) {
             var ranges = [];
@@ -3948,9 +4056,17 @@
             if (ranges.length) {
               entry.intervals = mergeIntervals(entry.intervals.concat(ranges));
             }
+            if (isFinite(video.currentTime) && video.currentTime > 0) {
+              var now = Date.now();
+              if (force || !lastResumeAt[key] || now - lastResumeAt[key] >= 1000) {
+                entry.resume = round2(video.currentTime);
+                lastResumeAt[key] = now;
+              }
+            }
             var d = video.duration;
             if (d && isFinite(d) && d > 0 && watchedSeconds(entry) / d >= 0.97) {
               entry.complete = true;
+              entry.resume = 0;
             }
             save();
           }
@@ -3961,19 +4077,21 @@
           var video = entry.video;
           var key = entry.key;
           applyFill(key);
-          video.addEventListener('loadedmetadata', function () { applyFill(key); });
+          video.addEventListener('loadedmetadata', function () { applyFill(key); applyResume(entry); });
           video.addEventListener('durationchange', function () { applyFill(key); });
-          video.addEventListener('timeupdate', function () { syncFromPlayed(video, key); });
-          video.addEventListener('pause', function () { syncFromPlayed(video, key); });
+          video.addEventListener('play', function () { applyResume(entry); });
+          video.addEventListener('timeupdate', function () { syncFromPlayed(video, key, false); });
+          video.addEventListener('pause', function () { syncFromPlayed(video, key, true); });
           video.addEventListener('ended', function () {
-            syncFromPlayed(video, key);
+            syncFromPlayed(video, key, true);
             var e = entryFor(key);
             var d = video.duration;
             if (!e.complete && d && isFinite(d) && d > 0 &&
                 watchedSeconds(e) / d >= 0.95) {
               e.complete = true;
-              save();
             }
+            if (e.resume) { e.resume = 0; }
+            save();
             applyFill(key);
           });
         });
@@ -4034,6 +4152,15 @@
         };
         function round2(n) { return Math.round(n * 100) / 100; }
         function pct(frac) { return (Math.round(frac * 1000) / 10) + '%'; }
+        function fmtTime(s) {
+          s = Math.max(0, Math.floor(s));
+          var m = Math.floor(s / 60);
+          var r = s % 60;
+          return m + ':' + (r < 10 ? '0' : '') + r;
+        }
+        function validResume(v) {
+          return (typeof v === 'number' && isFinite(v) && v > 0) ? v : 0;
+        }
 
         /* This block keeps its own copy of the yt:* entries because they
            carry a persisted duration, which the native-clip block does not
@@ -4041,19 +4168,19 @@
            keys, so native progress written by the other block is never
            clobbered; a re-save when the tab hides puts the durations back
            if the other block's save rewrote the store in between. */
-        var entries = {}; /* videoId -> { intervals, complete, duration } */
+        var entries = {}; /* videoId -> { intervals, complete, duration, resume } */
         function normalize(value) {
           if (typeof value === 'number' && isFinite(value)) {
             return value >= 0.97
-              ? { intervals: [], complete: true, duration: 0 }
-              : { intervals: [], complete: false, duration: 0 };
+              ? { intervals: [], complete: true, duration: 0, resume: 0 }
+              : { intervals: [], complete: false, duration: 0, resume: 0 };
           }
           if (value && typeof value === 'object' && Array.isArray(value.intervals)) {
             var d = (typeof value.duration === 'number' && isFinite(value.duration) && value.duration > 0)
               ? value.duration : 0;
-            return { intervals: mergeIntervals(value.intervals), complete: !!value.complete, duration: d };
+            return { intervals: mergeIntervals(value.intervals), complete: !!value.complete, duration: d, resume: validResume(value.resume) };
           }
-          return { intervals: [], complete: false, duration: 0 };
+          return { intervals: [], complete: false, duration: 0, resume: 0 };
         }
         function readRaw() {
           var raw = {};
@@ -4066,7 +4193,7 @@
           if (k.indexOf(PREFIX) === 0) { entries[k.slice(PREFIX.length)] = normalize(initialRaw[k]); }
         });
         function entryFor(id) {
-          if (!entries[id]) { entries[id] = { intervals: [], complete: false, duration: 0 }; }
+          if (!entries[id]) { entries[id] = { intervals: [], complete: false, duration: 0, resume: 0 }; }
           return entries[id];
         }
         function save() {
@@ -4079,9 +4206,11 @@
                 complete: !!e.complete
               };
               if (e.duration > 0) { out.duration = round2(e.duration); }
+              if (e.resume > 0 && !e.complete) { out.resume = round2(e.resume); }
               raw[PREFIX + id] = out;
             });
             localStorage.setItem(STORE_KEY, JSON.stringify(raw));
+            try { window.dispatchEvent(new Event('gibbs-progress')); } catch (e) {}
           } catch (e) {}
         }
         function fractionFor(id) {
@@ -4096,6 +4225,7 @@
           var e = entryFor(id);
           if (!e.complete && e.duration && watchedSeconds(e) / e.duration >= 0.97) {
             e.complete = true;
+            e.resume = 0;
           }
         }
         function addInterval(id, from, to) {
@@ -4114,16 +4244,23 @@
         }
 
         /* ---------- Row groups: every row for one video shares one fill ---------- */
-        var groups = {}; /* videoId -> { id, fills, players, timer, lastT, activePlayer } */
+        var groups = {}; /* videoId -> { id, fills, cues, players, timer, lastT, activePlayer } */
         document.querySelectorAll('.seg-yt').forEach(function (block) {
           var id = block.getAttribute('data-yt');
           if (!id) { return; }
           var g = groups[id];
           if (!g) {
-            g = groups[id] = { id: id, fills: [], players: [], timer: null, lastT: null, activePlayer: null };
+            g = groups[id] = { id: id, fills: [], cues: [], players: [], timer: null, lastT: null, activePlayer: null };
           }
           var fill = block.querySelector('.clip-progress-fill');
           if (fill) { g.fills.push(fill); }
+          var track = block.querySelector('.clip-progress');
+          var cue = document.createElement('p');
+          cue.className = 'resume-cue';
+          cue.hidden = true;
+          if (track && track.parentNode === block) { block.insertBefore(cue, track.nextSibling); }
+          else { block.appendChild(cue); }
+          g.cues.push(cue);
           var facade = block.querySelector('.seg-yt-facade');
           if (facade) {
             facade.addEventListener('click', function () { activate(block, g, facade); });
@@ -4134,6 +4271,15 @@
           if (!g) { return; }
           var w = pct(fractionFor(id));
           g.fills.forEach(function (f) { f.style.width = w; });
+          var e = entries[id];
+          g.cues.forEach(function (cue) {
+            if (e && !e.complete && e.resume > 5) {
+              cue.textContent = 'Resume at ' + fmtTime(e.resume);
+              cue.hidden = false;
+            } else {
+              cue.hidden = true;
+            }
+          });
         }
         Object.keys(groups).forEach(applyFill);
 
@@ -4168,7 +4314,9 @@
             if (delta > 0 && delta <= MAX_STEP) { addInterval(g.id, g.lastT, t); }
           }
           g.lastT = t;
-          try { noteDuration(g.id, rec.player.getDuration()); } catch (e) {}
+          var e = entryFor(g.id);
+          if (!e.complete && t > 0) { e.resume = round2(t); }
+          try { noteDuration(g.id, rec.player.getDuration()); } catch (e2) {}
           checkComplete(g.id);
           save();
           applyFill(g.id);
@@ -4206,6 +4354,7 @@
               e.complete = true;
               save();
             }
+            if (e.resume) { e.resume = 0; save(); }
             applyFill(g.id);
           }
         }
@@ -4246,6 +4395,12 @@
           (document.head || document.body || document.documentElement).appendChild(tag);
           setTimeout(function () { if (apiState === 'loading') { apiFailed(); } }, 8000);
         }
+        function playerVarsFor(g) {
+          var vars = { autoplay: 1, rel: 0, playsinline: 1 };
+          var e = entries[g.id];
+          if (e && !e.complete && e.resume > 5) { vars.start = Math.floor(e.resume); }
+          return vars;
+        }
         function activate(block, g, facade) {
           var li = facade.closest ? facade.closest('.seg') : null;
           var link = li ? li.querySelector('.seg-link') : null;
@@ -4263,7 +4418,7 @@
             try {
               rec.player = new window.YT.Player(mount, {
                 videoId: g.id,
-                playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
+                playerVars: playerVarsFor(g),
                 events: {
                   onReady: function (ev) {
                     try { noteDuration(g.id, ev.target.getDuration()); } catch (e) {}
@@ -4295,6 +4450,277 @@
           _tick: function (id) { var g = groups[id]; if (g) { tick(g); } },
           _save: save,
           _loadAPI: loadAPI
+        };
+      })();
+    </script>
+    <script>
+      /* ---------- Continue watching + Move progress ----------
+         Continue watching: a toolbar button that appears once any video
+         on the page has recorded progress, and jumps to the first video
+         that was started but not finished (or, if none is half-watched,
+         the first one not yet started). It reads the same
+         gibbsClipProgress store the two tracker blocks write, in the
+         order the videos appear on the page, and refreshes whenever a
+         tracker saves (they announce saves with a "gibbs-progress"
+         window event), when another tab changes the store, and when the
+         tab becomes visible again.
+         Move progress: progress lives in localStorage, so it normally
+         stays on one device. The dialog exports one copyable code
+         (base64 JSON holding gibbsClipProgress, gibbsCourseProgress and
+         gibbsKeys) and imports a code by MERGING it: per video, the
+         entry that got further wins and a completed video beats an
+         unfinished one; module checkmarks and keys are unioned. A code
+         that cannot be read changes nothing. */
+      (function () {
+        var CLIP_KEY = 'gibbsClipProgress';
+        var COURSE_KEY = 'gibbsCourseProgress';
+        var KEYS_KEY = 'gibbsKeys';
+
+        function readJSON(key) {
+          try {
+            var v = JSON.parse(localStorage.getItem(key) || '{}');
+            return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+          } catch (e) { return {}; }
+        }
+        function isObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+
+        /* One tolerant read of a stored progress entry, whichever shape
+           wrote it: { intervals, complete, resume?, duration? } or a
+           legacy plain fraction. */
+        function entryInfo(value) {
+          if (typeof value === 'number' && isFinite(value)) {
+            return value >= 0.97
+              ? { watched: 0, complete: true, resume: 0 }
+              : { watched: 0, complete: false, resume: 0 };
+          }
+          if (isObj(value) && Array.isArray(value.intervals)) {
+            var w = 0;
+            value.intervals.forEach(function (p) {
+              if (p && isFinite(p[0]) && isFinite(p[1]) && p[1] > p[0]) { w += p[1] - p[0]; }
+            });
+            return {
+              watched: w,
+              complete: !!value.complete,
+              resume: (typeof value.resume === 'number' && isFinite(value.resume) && value.resume > 0)
+                ? value.resume : 0
+            };
+          }
+          return { watched: 0, complete: false, resume: 0 };
+        }
+        function stateOf(key, store) {
+          if (!isObj(store) || !(key in store)) { return 'none'; }
+          var info = entryInfo(store[key]);
+          if (info.complete) { return 'complete'; }
+          if (info.watched >= 1 || info.resume > 5) { return 'partial'; }
+          return 'none';
+        }
+
+        /* Every video on the page, in page order. */
+        var items = [];
+        document.querySelectorAll('.seg-clip, .seg-yt').forEach(function (el) {
+          if (el.classList.contains('seg-yt')) {
+            var id = el.getAttribute('data-yt');
+            if (id) { items.push({ el: el, key: 'yt:' + id }); }
+          } else {
+            var v = el.querySelector('video');
+            if (!v) { return; }
+            var src = v.getAttribute('src') || v.src || '';
+            var name = src.split('/').pop();
+            if (name) { items.push({ el: el, key: name }); }
+          }
+        });
+
+        /* ---------- Continue watching ---------- */
+        var watchBtn = document.getElementById('watch-btn');
+        function refreshWatch() {
+          if (!watchBtn) { return; }
+          var store = readJSON(CLIP_KEY);
+          var any = false;
+          var allComplete = items.length > 0;
+          items.forEach(function (it) {
+            var s = stateOf(it.key, store);
+            if (s !== 'none') { any = true; }
+            if (s !== 'complete') { allComplete = false; }
+          });
+          watchBtn.hidden = !(any && !allComplete);
+        }
+        var cwLast = 0;
+        var cwTimer = null;
+        function scheduleRefresh() {
+          var now = Date.now();
+          if (now - cwLast >= 1000) { cwLast = now; refreshWatch(); return; }
+          if (!cwTimer) {
+            cwTimer = setTimeout(function () {
+              cwTimer = null;
+              cwLast = Date.now();
+              refreshWatch();
+            }, 1000);
+          }
+        }
+        if (watchBtn) {
+          watchBtn.addEventListener('click', function () {
+            var store = readJSON(CLIP_KEY);
+            var target = null;
+            var i;
+            for (i = 0; i < items.length; i++) {
+              if (stateOf(items[i].key, store) === 'partial') { target = items[i]; break; }
+            }
+            if (!target) {
+              for (i = 0; i < items.length; i++) {
+                if (stateOf(items[i].key, store) === 'none') { target = items[i]; break; }
+              }
+            }
+            if (!target) { refreshWatch(); return; }
+            target.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.el.classList.add('cw-flash');
+            setTimeout(function () { target.el.classList.remove('cw-flash'); }, 1800);
+          });
+        }
+        window.addEventListener('gibbs-progress', scheduleRefresh);
+        window.addEventListener('storage', function (ev) {
+          if (!ev.key || ev.key === CLIP_KEY) { scheduleRefresh(); }
+        });
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) { scheduleRefresh(); }
+        });
+        refreshWatch();
+
+        /* ---------- Move progress (export / import) ---------- */
+        var moveBtn = document.getElementById('move-btn');
+        var dialog = document.getElementById('move-dialog');
+        var exportBox = document.getElementById('move-export');
+        var importBox = document.getElementById('move-import');
+        var copyBtn = document.getElementById('move-copy');
+        var applyBtn = document.getElementById('move-apply');
+        var closeBtn = document.getElementById('move-close');
+        var msg = document.getElementById('move-msg');
+
+        function setMsg(text, isError) {
+          if (!msg) { return; }
+          msg.textContent = text;
+          msg.classList.toggle('is-error', !!isError);
+        }
+        function encode(obj) { return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))); }
+        function decode(text) { return JSON.parse(decodeURIComponent(escape(atob(text)))); }
+        function buildCode() {
+          return encode({
+            v: 1,
+            gibbsClipProgress: readJSON(CLIP_KEY),
+            gibbsCourseProgress: readJSON(COURSE_KEY),
+            gibbsKeys: readJSON(KEYS_KEY)
+          });
+        }
+        function openMove() {
+          if (!dialog) { return; }
+          if (exportBox) { exportBox.value = buildCode(); }
+          if (importBox) { importBox.value = ''; }
+          setMsg('');
+          dialog.hidden = false;
+          if (closeBtn) { closeBtn.focus(); }
+        }
+        function closeMove() {
+          if (!dialog) { return; }
+          dialog.hidden = true;
+          if (moveBtn) { moveBtn.focus(); }
+        }
+        if (moveBtn) { moveBtn.addEventListener('click', openMove); }
+        if (closeBtn) { closeBtn.addEventListener('click', closeMove); }
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape' && dialog && !dialog.hidden) { closeMove(); }
+        });
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            if (!exportBox) { return; }
+            exportBox.focus();
+            exportBox.select();
+            function done() { setMsg('Code copied — paste it into this panel on the other device.'); }
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              navigator.clipboard.writeText(exportBox.value).then(done, function () {
+                try { document.execCommand('copy'); } catch (e) {}
+                done();
+              });
+            } else {
+              try { document.execCommand('copy'); } catch (e) {}
+              done();
+            }
+          });
+        }
+
+        function mergeClipStores(current, incoming) {
+          var out = {};
+          var seen = {};
+          Object.keys(current).forEach(function (k) { seen[k] = true; });
+          Object.keys(incoming).forEach(function (k) { seen[k] = true; });
+          Object.keys(seen).forEach(function (k) {
+            var hasC = k in current;
+            var hasI = k in incoming;
+            if (hasC && !hasI) { out[k] = current[k]; return; }
+            if (hasI && !hasC) { out[k] = incoming[k]; return; }
+            var ci = entryInfo(current[k]);
+            var ii = entryInfo(incoming[k]);
+            if (ci.complete !== ii.complete) {
+              out[k] = ci.complete ? current[k] : incoming[k];
+            } else if (ii.watched > ci.watched) {
+              out[k] = incoming[k];
+            } else {
+              out[k] = current[k];
+            }
+          });
+          return out;
+        }
+        function unionTrue(a, b) {
+          var out = {};
+          [a, b].forEach(function (o) {
+            if (!isObj(o)) { return; }
+            Object.keys(o).forEach(function (k) {
+              if (o[k]) { out[k] = true; }
+              else if (!(k in out)) { out[k] = o[k]; }
+            });
+          });
+          return out;
+        }
+        function applyImport() {
+          var text = importBox ? (importBox.value || '').trim() : '';
+          if (!text) { setMsg('Paste a progress code first.', true); return; }
+          var data = null;
+          try { data = decode(text); } catch (e) { data = null; }
+          if (!isObj(data)) {
+            setMsg('That code could not be read — check that the whole code was copied, and try again.', true);
+            return;
+          }
+          var incClip = data.gibbsClipProgress;
+          var incCourse = data.gibbsCourseProgress;
+          var incKeys = data.gibbsKeys;
+          if (!isObj(incClip) && !isObj(incCourse) && !isObj(incKeys)) {
+            setMsg('That code does not contain any course progress.', true);
+            return;
+          }
+          try {
+            if (isObj(incClip)) {
+              localStorage.setItem(CLIP_KEY, JSON.stringify(mergeClipStores(readJSON(CLIP_KEY), incClip)));
+            }
+            if (isObj(incCourse)) {
+              localStorage.setItem(COURSE_KEY, JSON.stringify(unionTrue(readJSON(COURSE_KEY), incCourse)));
+            }
+            if (isObj(incKeys)) {
+              localStorage.setItem(KEYS_KEY, JSON.stringify(unionTrue(readJSON(KEYS_KEY), incKeys)));
+            }
+          } catch (e) {
+            setMsg('The code was fine, but this device would not save the merged progress.', true);
+            return;
+          }
+          setMsg('Progress applied — reloading the page…');
+          try { location.reload(); } catch (e) {}
+        }
+        if (applyBtn) { applyBtn.addEventListener('click', applyImport); }
+
+        window.GCMoveProgress = {
+          buildCode: buildCode,
+          mergeClipStores: mergeClipStores,
+          unionTrue: unionTrue,
+          stateOf: stateOf,
+          items: items,
+          refreshWatch: refreshWatch
         };
       })();
     </script>
