@@ -204,6 +204,13 @@
       .seg-clip { flex: 0 0 100%; margin-top: 10px; }
       .seg-clip video { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 10px; background: #000; }
       .seg-clip-note { margin: 6px 0 2px; font-size: 12.5px; color: var(--muted); }
+      .seg-yt { flex: 0 0 100%; margin-top: 10px; }
+      .seg-yt-facade { position: relative; display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; margin: 0; padding: 0; border: none; border-radius: 10px; overflow: hidden; background: #000; cursor: pointer; font: inherit; }
+      .seg-yt-facade img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .seg-yt-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; border-radius: 12px; background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 20px; line-height: 48px; text-align: center; padding-left: 3px; pointer-events: none; }
+      .seg-yt-facade:hover .seg-yt-play, .seg-yt-facade:focus-visible .seg-yt-play { background: #c00; }
+      .seg-yt-frame { width: 100%; max-width: 560px; aspect-ratio: 16 / 9; }
+      .seg-yt-frame iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 10px; background: #000; }
       .clip-progress { width: 100%; max-width: 560px; height: 6px; margin-top: 6px; border-radius: 999px; background: rgba(0, 0, 0, 0.55); overflow: hidden; }
       .clip-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, 0.85), 0 0 2px rgba(255, 255, 255, 0.85); transition: width 0.35s linear; }
       .pip-btn {
@@ -511,7 +518,7 @@
       @media print {
         body { background: #fff; color: #000; }
         .wrap { max-width: none; padding: 0; }
-        .toolbar, .backlink, .seg-link, .seg-clip, .clip-progress, .pip-btn, .done-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego, .egg, .sources-lock { display: none !important; }
+        .toolbar, .backlink, .seg-link, .seg-clip, .seg-yt, .clip-progress, .pip-btn, .done-toggle, .monogram, .bb-game, .bb-lock-row, .bb-win, .tc-game, .gf-game, .kg-game, .kr-panel, .kr-ego, .egg, .sources-lock { display: none !important; }
         .daily, .clips-view, .continue-row { display: none !important; }
         #cheat-sheet { display: none !important; }
         body.print-cheat .wrap { display: none !important; }
@@ -778,6 +785,14 @@
               <span class="seg-label">TV interview, 1993</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Start where your own life gives you an edge — your job, your town, what you buy — then do the homework before you buy.</p>
             </div>
+            <div class="seg-yt" data-yt="LluFn2uBQ0k">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/LluFn2uBQ0k/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=LluFn2uBQ0k" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
@@ -824,6 +839,14 @@
               <span class="seg-label">Annual meeting, 2010</span><span class="seg-watch">Full video</span>
               <p class="seg-point">The size of your circle matters less than knowing exactly where its edge is. Find the edge instead of trying to widen the circle.</p>
             </div>
+            <div class="seg-yt" data-yt="OLujL9i1wkY">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/OLujL9i1wkY/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=OLujL9i1wkY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
@@ -831,12 +854,28 @@
               <span class="seg-label">Annual meeting, 2022</span><span class="seg-watch">Full video</span>
               <p class="seg-point">The circle is a daily filter, not a slogan: if you cannot judge it, it does not matter how good it looks.</p>
             </div>
+            <div class="seg-yt" data-yt="eIUFGSbaxg8">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/eIUFGSbaxg8/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=eIUFGSbaxg8" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
             <div class="seg-main">
               <span class="seg-label">Podcast interview, 2025</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Same rule, 31 years later: fail the one-minute explanation test and the honest move is to buy a fund, not guess.</p>
+            </div>
+            <div class="seg-yt" data-yt="YIlurDigZcY">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/YIlurDigZcY/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=YIlurDigZcY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -920,12 +959,28 @@
               <span class="seg-label">Stock-picking consultation</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Valuation done company by company: price judged against earnings and the balance sheet, stock by stock. There is no shortcut around the actual numbers. (Long recording — mine the ratio parts.)</p>
             </div>
+            <div class="seg-yt" data-yt="cRMpgaBv-U4">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/cRMpgaBv-U4/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=cRMpgaBv-U4" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
             <div class="seg-main">
               <span class="seg-label">Research and valuation talk</span><span class="seg-watch">Full video</span>
               <p class="seg-point">A high P/E is not expensive by itself. It is expensive when the price assumes more growth than the company has left in it.</p>
+            </div>
+            <div class="seg-yt" data-yt="MkRzqcbaisc">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/MkRzqcbaisc/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=MkRzqcbaisc" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -978,6 +1033,14 @@
             <div class="seg-main">
               <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Headlines about money supply, oil, and presidents do not decide returns. Earnings do. Even the central bank chairman could not predict interest rates.</p>
+            </div>
+            <div class="seg-yt" data-yt="QgK30-QbynI">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -1083,6 +1146,14 @@
               <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
               <p class="seg-point">If you are good, you are right six times out of ten — never nine. The winners must be allowed to get big enough to pay for the losers.</p>
             </div>
+            <div class="seg-yt" data-yt="QgK30-QbynI">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
         </ul>
@@ -1158,6 +1229,14 @@
               <span class="seg-label">Annual meeting, 2010</span><span class="seg-watch">Full video</span>
               <p class="seg-point">The peer questions: Which would I buy into? Which do I understand? Which will still be here in 10 to 20 years? Which is toughest to compete with?</p>
             </div>
+            <div class="seg-yt" data-yt="OLujL9i1wkY">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/OLujL9i1wkY/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=OLujL9i1wkY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
@@ -1165,12 +1244,28 @@
               <span class="seg-label">Stock-picking consultation</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Classify first: fast grower, cyclical, turnaround, asset play. Each kind is judged on different numbers — the category is the comparison system.</p>
             </div>
+            <div class="seg-yt" data-yt="cRMpgaBv-U4">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/cRMpgaBv-U4/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=cRMpgaBv-U4" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
             <div class="seg-main">
               <span class="seg-label">Conference address</span><span class="seg-watch">Full video</span>
               <p class="seg-point">No single rule prices every stock. Compare company by company, against its real alternatives. (Long recording — pull the single-company parts.)</p>
+            </div>
+            <div class="seg-yt" data-yt="ol907h0G9LY">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/ol907h0G9LY/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=ol907h0G9LY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -1189,6 +1284,14 @@
             <div class="seg-main">
               <span class="seg-label">TV investment show, c. 1980s</span><span class="seg-watch">Full video</span>
               <p class="seg-point">The bottom-fishing warning, from the oldest footage found: a stock is not a buy just because its price has fallen. Find out what broke.</p>
+            </div>
+            <div class="seg-yt" data-yt="f74MweTRICM">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/f74MweTRICM/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=f74MweTRICM" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -1249,6 +1352,14 @@
               <span class="seg-label">Research interview, 2021</span><span class="seg-watch">Full video</span>
               <p class="seg-point">The trap test in one line: is the business getting better or worse? Only buy &#x27;better.&#x27;</p>
             </div>
+            <div class="seg-yt" data-yt="Xv1tKG_5EXY">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/Xv1tKG_5EXY/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=Xv1tKG_5EXY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
@@ -1287,6 +1398,14 @@
               <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
               <p class="seg-point">The hype tell is social, not numerical: when everybody at the party has a stock tip, the speculative phase is peaking.</p>
             </div>
+            <div class="seg-yt" data-yt="QgK30-QbynI">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
@@ -1319,6 +1438,14 @@
             <div class="seg-main">
               <span class="seg-label">TV business interview, 2023</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Stories are how you find stocks. Homework — the balance sheet plus a clear reason the price should rise — is how you know whether the story is true.</p>
+            </div>
+            <div class="seg-yt" data-yt="U-6fv09KCDw">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/U-6fv09KCDw/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=U-6fv09KCDw" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -1418,6 +1545,14 @@
               <span class="seg-label">Stock-picking consultation</span><span class="seg-watch">Full video</span>
               <p class="seg-point">What a real fast grower looks like in its numbers — and why the central question is when the growth stops.</p>
             </div>
+            <div class="seg-yt" data-yt="cRMpgaBv-U4">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/cRMpgaBv-U4/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=cRMpgaBv-U4" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
         </ul>
@@ -1453,6 +1588,14 @@
               <span class="seg-label">TV interview, 2012</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Why one great company pays no dividend: keeping the money only makes sense while each dollar kept creates more than a dollar of value. When it no longer can, the money should be paid out.</p>
             </div>
+            <div class="seg-yt" data-yt="up-t11f1bC0">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/up-t11f1bC0/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=up-t11f1bC0" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
@@ -1466,6 +1609,14 @@
             <div class="seg-main">
               <span class="seg-label">Stock-picking consultation</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Dividends belong to one category — slow growers bought for the payout. For every other kind of stock, the dividend is a side detail, not the reason to own it.</p>
+            </div>
+            <div class="seg-yt" data-yt="cRMpgaBv-U4">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/cRMpgaBv-U4/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=cRMpgaBv-U4" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -1531,6 +1682,14 @@
               <span class="seg-label">TV business interview, 2023</span><span class="seg-watch">Full video</span>
               <p class="seg-point">The two-company test restated 40 years on: lots of cash and no debt versus lots of debt and no cash. The choice is obvious.</p>
             </div>
+            <div class="seg-yt" data-yt="U-6fv09KCDw">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/U-6fv09KCDw/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=U-6fv09KCDw" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
         </ul>
@@ -1553,6 +1712,14 @@
               <span class="seg-label">TV investment show, 1980</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Diversification means owning several researched companies, not owning everything. Every position has to earn its place. (Panel program — find the portfolio parts.)</p>
             </div>
+            <div class="seg-yt" data-yt="mpzcD5PGjzc">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/mpzcD5PGjzc/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=mpzcD5PGjzc" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
@@ -1573,12 +1740,28 @@
               <span class="seg-label">Annual meeting footage, 1996</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Diversification is protection against ignorance. If you know how to analyze and value businesses, owning 30 to 50 stocks is crazy — there are not that many wonderful, understandable businesses.</p>
             </div>
+            <div class="seg-yt" data-yt="tYuc77cGjXk">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/tYuc77cGjXk/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=tYuc77cGjXk" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
             <div class="seg-main">
               <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Look at 10 companies, find 1 interesting; look at 100, find 10. The person who turns over the most rocks wins — and owns only what they can follow.</p>
+            </div>
+            <div class="seg-yt" data-yt="QgK30-QbynI">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -1632,6 +1815,14 @@
               <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
               <p class="seg-point">The classic error: sell the winners up 20 to 30 percent and hold onto the dogs. That is watering the weeds and cutting the flowers. Let the winners run.</p>
             </div>
+            <div class="seg-yt" data-yt="QgK30-QbynI">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
@@ -1646,12 +1837,28 @@
               <span class="seg-label">TV interview, 2013</span><span class="seg-watch">Full video</span>
               <p class="seg-point">The exit doctrine restated two decades on: story intact, hold; story broken, sell.</p>
             </div>
+            <div class="seg-yt" data-yt="djnlONlzMxQ">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/djnlONlzMxQ/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=djnlONlzMxQ" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
             <div class="seg-main">
               <span class="seg-label">Conference address</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Selling when the business case changes, taught as its own topic in a full address.</p>
+            </div>
+            <div class="seg-yt" data-yt="ol907h0G9LY">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/ol907h0G9LY/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=ol907h0G9LY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -1725,6 +1932,14 @@
               <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Far more money has been lost by investors preparing for corrections, or trying to anticipate them, than has been lost in corrections themselves. Keep the list ready and the cash ready instead.</p>
             </div>
+            <div class="seg-yt" data-yt="QgK30-QbynI">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
@@ -1744,6 +1959,14 @@
             <div class="seg-main">
               <span class="seg-label">University talk</span><span class="seg-watch">Full video</span>
               <p class="seg-point">The fat pitch: a .400 hitter swings only at pitches in his best zone. In investing there is no called strike — you only strike when you swing at a bad pitch. Wait for yours.</p>
+            </div>
+            <div class="seg-yt" data-yt="VM4CONLVINI">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/VM4CONLVINI/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=VM4CONLVINI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -1782,6 +2005,14 @@
             <div class="seg-main">
               <span class="seg-label">TV interview, c. 2007</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Set your stock exposure by your time horizon and your stomach — before the decline, not during it.</p>
+            </div>
+            <div class="seg-yt" data-yt="f4-VA_PpWvA">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/f4-VA_PpWvA/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=f4-VA_PpWvA" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -1822,6 +2053,14 @@
             <div class="seg-main">
               <span class="seg-label">TV investment show panel</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Maximum pessimism is not the danger zone — it is the bargain zone, if your research was done beforehand.</p>
+            </div>
+            <div class="seg-yt" data-yt="1r9kXM5-qUY">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/1r9kXM5-qUY/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=1r9kXM5-qUY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -1928,6 +2167,14 @@
               <span class="seg-label">Podcast interview, 2025</span><span class="seg-watch">Full video</span>
               <p class="seg-point">The 1994 rule with one word added: know what you own, write down why you own it, and hold while the business case stays intact.</p>
             </div>
+            <div class="seg-yt" data-yt="YIlurDigZcY">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/YIlurDigZcY/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
+            </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=YIlurDigZcY" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
           <li class="seg">
@@ -1941,6 +2188,14 @@
             <div class="seg-main">
               <span class="seg-label">Stock-picking consultation</span><span class="seg-watch">Full video</span>
               <p class="seg-point">A simple story for each investment, checked against earnings, the balance sheet, and margins — then monitored. The thesis is a working document, not a one-time pitch.</p>
+            </div>
+            <div class="seg-yt" data-yt="cRMpgaBv-U4">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/cRMpgaBv-U4/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=cRMpgaBv-U4" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -1972,6 +2227,14 @@
             <div class="seg-main">
               <span class="seg-label">TV documentary interview, 1996</span><span class="seg-watch">Full video</span>
               <p class="seg-point">Declines are a known cost of admission on an unknown schedule: a 10 percent correction every couple of years. When they start, no one knows.</p>
+            </div>
+            <div class="seg-yt" data-yt="QgK30-QbynI">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/QgK30-QbynI/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=QgK30-QbynI" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -2031,6 +2294,14 @@
             <div class="seg-main">
               <span class="seg-label">TV interview, c. 2007</span><span class="seg-watch">Full video</span>
               <p class="seg-point">If a 25 percent drop would make you sell, your allocation was already wrong. Set it by your stomach, honestly measured.</p>
+            </div>
+            <div class="seg-yt" data-yt="f4-VA_PpWvA">
+              <button type="button" class="seg-yt-facade" aria-label="Play the full video right here">
+                <img src="https://i.ytimg.com/vi/f4-VA_PpWvA/hqdefault.jpg" alt="" loading="lazy">
+                <span class="seg-yt-play" aria-hidden="true">&#9654;</span>
+              </button>
+              <div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div>
+              <p class="seg-clip-note">Plays right here &mdash; the Watch link opens it on YouTube.</p>
             </div>
             <a class="seg-link" href="https://www.youtube.com/watch?v=f4-VA_PpWvA" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
@@ -3712,6 +3983,318 @@
           fractionFor: fractionFor,
           mergeIntervals: mergeIntervals,
           watchedSeconds: watchedSeconds
+        };
+      })();
+    </script>
+    <script>
+      /* ---------- Watched-progress for the "Full video" YouTube rows ----------
+         The 33 "Full video" rows used to link straight out to YouTube, so
+         they could not carry a progress bar. Each now has a click-to-load
+         facade (thumbnail + play button): clicking swaps in a real YouTube
+         IFrame player right in the row, and the same white-glow bar fills
+         with the share of the video ACTUALLY watched. While a player is
+         PLAYING it is polled about twice a second; only continuous playback
+         counts — a jump of more than 2 seconds between polls is a seek and
+         adds nothing, and rewatching a stretch never counts twice (the same
+         interval-union math as the native clips). Progress lives in the
+         same gibbsClipProgress store under "yt:<video id>", with the
+         video's duration saved alongside, so every row that shares one
+         video shows the same fill — including on a fresh page load, before
+         any player has been created. At >=97% unique coverage — or at the
+         end with >=95% covered — the video counts as fully watched.
+         A YouTube player starting pauses every native clip and every other
+         YouTube player, and a native clip starting pauses the YouTube
+         players: one video at a time, across the whole page. If the
+         YouTube API cannot load, clicking a facade falls back to opening
+         the row's Watch link in a new tab. */
+      (function () {
+        var STORE_KEY = 'gibbsClipProgress';
+        var PREFIX = 'yt:';
+        var POLL_MS = 500;
+        var MAX_STEP = 2; /* seconds: a bigger jump between polls is a seek */
+
+        var shared = window.GibbsClipProgress || {};
+        var mergeIntervals = shared.mergeIntervals || function (list) {
+          var sorted = (list || []).filter(function (p) {
+            return p && isFinite(p[0]) && isFinite(p[1]) && p[1] > p[0];
+          }).slice().sort(function (a, b) { return a[0] - b[0]; });
+          var merged = [];
+          sorted.forEach(function (p) {
+            var last = merged[merged.length - 1];
+            if (last && p[0] <= last[1] + 0.05) {
+              if (p[1] > last[1]) { last[1] = p[1]; }
+            } else { merged.push([p[0], p[1]]); }
+          });
+          return merged;
+        };
+        var watchedSeconds = shared.watchedSeconds || function (entry) {
+          var total = 0;
+          (entry.intervals || []).forEach(function (p) { total += p[1] - p[0]; });
+          return total;
+        };
+        function round2(n) { return Math.round(n * 100) / 100; }
+        function pct(frac) { return (Math.round(frac * 1000) / 10) + '%'; }
+
+        /* This block keeps its own copy of the yt:* entries because they
+           carry a persisted duration, which the native-clip block does not
+           know about. Saves re-read localStorage and rewrite only the yt:*
+           keys, so native progress written by the other block is never
+           clobbered; a re-save when the tab hides puts the durations back
+           if the other block's save rewrote the store in between. */
+        var entries = {}; /* videoId -> { intervals, complete, duration } */
+        function normalize(value) {
+          if (typeof value === 'number' && isFinite(value)) {
+            return value >= 0.97
+              ? { intervals: [], complete: true, duration: 0 }
+              : { intervals: [], complete: false, duration: 0 };
+          }
+          if (value && typeof value === 'object' && Array.isArray(value.intervals)) {
+            var d = (typeof value.duration === 'number' && isFinite(value.duration) && value.duration > 0)
+              ? value.duration : 0;
+            return { intervals: mergeIntervals(value.intervals), complete: !!value.complete, duration: d };
+          }
+          return { intervals: [], complete: false, duration: 0 };
+        }
+        function readRaw() {
+          var raw = {};
+          try { raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { raw = {}; }
+          if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { raw = {}; }
+          return raw;
+        }
+        var initialRaw = readRaw();
+        Object.keys(initialRaw).forEach(function (k) {
+          if (k.indexOf(PREFIX) === 0) { entries[k.slice(PREFIX.length)] = normalize(initialRaw[k]); }
+        });
+        function entryFor(id) {
+          if (!entries[id]) { entries[id] = { intervals: [], complete: false, duration: 0 }; }
+          return entries[id];
+        }
+        function save() {
+          try {
+            var raw = readRaw();
+            Object.keys(entries).forEach(function (id) {
+              var e = entries[id];
+              var out = {
+                intervals: e.intervals.map(function (p) { return [round2(p[0]), round2(p[1])]; }),
+                complete: !!e.complete
+              };
+              if (e.duration > 0) { out.duration = round2(e.duration); }
+              raw[PREFIX + id] = out;
+            });
+            localStorage.setItem(STORE_KEY, JSON.stringify(raw));
+          } catch (e) {}
+        }
+        function fractionFor(id) {
+          var e = entries[id];
+          if (!e) { return 0; }
+          if (e.complete) { return 1; }
+          if (!e.duration) { return 0; }
+          var frac = watchedSeconds(e) / e.duration;
+          return frac >= 0.97 ? 1 : Math.max(0, Math.min(1, frac));
+        }
+        function checkComplete(id) {
+          var e = entryFor(id);
+          if (!e.complete && e.duration && watchedSeconds(e) / e.duration >= 0.97) {
+            e.complete = true;
+          }
+        }
+        function addInterval(id, from, to) {
+          if (!(to > from)) { return; }
+          var e = entryFor(id);
+          if (e.complete) { return; }
+          e.intervals = mergeIntervals(e.intervals.concat([[from, to]]));
+          checkComplete(id);
+        }
+        function noteDuration(id, d) {
+          if (d && isFinite(d) && d > 0) {
+            var e = entryFor(id);
+            if (Math.abs(e.duration - d) > 0.5) { e.duration = d; }
+            checkComplete(id);
+          }
+        }
+
+        /* ---------- Row groups: every row for one video shares one fill ---------- */
+        var groups = {}; /* videoId -> { id, fills, players, timer, lastT, activePlayer } */
+        document.querySelectorAll('.seg-yt').forEach(function (block) {
+          var id = block.getAttribute('data-yt');
+          if (!id) { return; }
+          var g = groups[id];
+          if (!g) {
+            g = groups[id] = { id: id, fills: [], players: [], timer: null, lastT: null, activePlayer: null };
+          }
+          var fill = block.querySelector('.clip-progress-fill');
+          if (fill) { g.fills.push(fill); }
+          var facade = block.querySelector('.seg-yt-facade');
+          if (facade) {
+            facade.addEventListener('click', function () { activate(block, g, facade); });
+          }
+        });
+        function applyFill(id) {
+          var g = groups[id];
+          if (!g) { return; }
+          var w = pct(fractionFor(id));
+          g.fills.forEach(function (f) { f.style.width = w; });
+        }
+        Object.keys(groups).forEach(applyFill);
+
+        /* ---------- Pause-on-switch, extended across native + YouTube ---------- */
+        function pauseNativeVideos() {
+          document.querySelectorAll('.seg-clip video').forEach(function (v) {
+            if (!v.paused && !v.ended) { try { v.pause(); } catch (e) {} }
+          });
+        }
+        function pauseYTPlayers(except) {
+          Object.keys(groups).forEach(function (id) {
+            groups[id].players.forEach(function (rec) {
+              if (rec !== except && rec.player && typeof rec.player.pauseVideo === 'function') {
+                try { rec.player.pauseVideo(); } catch (e) {}
+              }
+            });
+          });
+        }
+        document.addEventListener('play', function (ev) {
+          if (ev.target && ev.target.tagName === 'VIDEO') { pauseYTPlayers(null); }
+        }, true);
+
+        /* ---------- Polling tracker: only continuous playback counts ---------- */
+        function tick(g) {
+          var rec = g.activePlayer;
+          if (!rec || !rec.player || typeof rec.player.getCurrentTime !== 'function') { return; }
+          var t;
+          try { t = rec.player.getCurrentTime(); } catch (e) { return; }
+          if (typeof t !== 'number' || !isFinite(t)) { return; }
+          if (g.lastT !== null) {
+            var delta = t - g.lastT;
+            if (delta > 0 && delta <= MAX_STEP) { addInterval(g.id, g.lastT, t); }
+          }
+          g.lastT = t;
+          try { noteDuration(g.id, rec.player.getDuration()); } catch (e) {}
+          checkComplete(g.id);
+          save();
+          applyFill(g.id);
+        }
+        function startTracking(g, rec) {
+          if (g.timer) { clearInterval(g.timer); g.timer = null; }
+          g.activePlayer = rec;
+          g.lastT = null;
+          try { g.lastT = rec.player.getCurrentTime(); } catch (e) { g.lastT = null; }
+          g.timer = setInterval(function () { tick(g); }, POLL_MS);
+        }
+        function stopTracking(g, flush) {
+          if (flush) { tick(g); }
+          if (g.timer) { clearInterval(g.timer); g.timer = null; }
+          g.activePlayer = null;
+          g.lastT = null;
+          save();
+          applyFill(g.id);
+        }
+        function onStateChange(rec, ev) {
+          var g = rec.group;
+          var PS = (window.YT && window.YT.PlayerState) || { ENDED: 0, PLAYING: 1, PAUSED: 2 };
+          var state = ev ? ev.data : undefined;
+          if (state === PS.PLAYING) {
+            pauseNativeVideos();
+            pauseYTPlayers(rec);
+            try { noteDuration(g.id, rec.player.getDuration()); } catch (e) {}
+            startTracking(g, rec);
+          } else if (state === PS.PAUSED) {
+            if (g.activePlayer === rec) { stopTracking(g, true); }
+          } else if (state === PS.ENDED) {
+            if (g.activePlayer === rec) { stopTracking(g, true); }
+            var e = entryFor(g.id);
+            if (!e.complete && e.duration && watchedSeconds(e) / e.duration >= 0.95) {
+              e.complete = true;
+              save();
+            }
+            applyFill(g.id);
+          }
+        }
+
+        /* ---------- YouTube IFrame API: lazy load, with a link fallback ---------- */
+        var apiState = 'idle'; /* idle | loading | ready | failed */
+        var pending = [];
+        function flushPending(ok) {
+          var cbs = pending;
+          pending = [];
+          cbs.forEach(function (cb) { cb(ok); });
+        }
+        function apiReady() {
+          if (apiState === 'ready') { return; }
+          apiState = 'ready';
+          flushPending(true);
+        }
+        function apiFailed() {
+          if (apiState === 'failed' || apiState === 'ready') { return; }
+          apiState = 'failed';
+          flushPending(false);
+        }
+        function loadAPI(cb) {
+          if (apiState === 'ready') { cb(true); return; }
+          if (apiState === 'failed') { cb(false); return; }
+          if (window.YT && typeof window.YT.Player === 'function') { apiReady(); cb(true); return; }
+          pending.push(cb);
+          if (apiState === 'loading') { return; }
+          apiState = 'loading';
+          var prev = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = function () {
+            if (typeof prev === 'function') { try { prev(); } catch (e) {} }
+            apiReady();
+          };
+          var tag = document.createElement('script');
+          tag.src = 'https://www.youtube.com/iframe_api';
+          tag.onerror = function () { apiFailed(); };
+          (document.head || document.body || document.documentElement).appendChild(tag);
+          setTimeout(function () { if (apiState === 'loading') { apiFailed(); } }, 8000);
+        }
+        function activate(block, g, facade) {
+          var li = facade.closest ? facade.closest('.seg') : null;
+          var link = li ? li.querySelector('.seg-link') : null;
+          var href = link ? link.getAttribute('href') : ('https://www.youtube.com/watch?v=' + g.id);
+          loadAPI(function (ok) {
+            if (!ok) { window.open(href, '_blank'); return; }
+            if (!facade.parentNode) { return; }
+            var holder = document.createElement('div');
+            holder.className = 'seg-yt-frame';
+            var mount = document.createElement('div');
+            holder.appendChild(mount);
+            facade.parentNode.replaceChild(holder, facade);
+            var rec = { group: g, player: null };
+            g.players.push(rec);
+            try {
+              rec.player = new window.YT.Player(mount, {
+                videoId: g.id,
+                playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
+                events: {
+                  onReady: function (ev) {
+                    try { noteDuration(g.id, ev.target.getDuration()); } catch (e) {}
+                    save();
+                    applyFill(g.id);
+                  },
+                  onStateChange: function (ev2) { onStateChange(rec, ev2); }
+                }
+              });
+            } catch (e) {
+              window.open(href, '_blank');
+            }
+          });
+        }
+
+        /* Keep the persisted durations safe if the native block rewrites
+           the store during the session. */
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) { save(); }
+        });
+        window.addEventListener('beforeunload', function () { save(); });
+
+        window.GibbsYTProgress = {
+          entries: entries,
+          groups: groups,
+          fractionFor: fractionFor,
+          addInterval: function (id, from, to) { addInterval(id, from, to); save(); applyFill(id); },
+          noteDuration: function (id, d) { noteDuration(id, d); save(); applyFill(id); },
+          _tick: function (id) { var g = groups[id]; if (g) { tick(g); } },
+          _save: save,
+          _loadAPI: loadAPI
         };
       })();
     </script>
