@@ -83,6 +83,21 @@
   .qrwrap{text-align:center;}
   .qrwrap svg{width:200px;height:200px;background:#fff;border-radius:12px;padding:6px;}
   .code{font-size:20px;font-weight:900;letter-spacing:2px;color:var(--gold);text-align:center;margin:8px 0;}
+  .cast{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 12px;}
+  .cast .bubble{flex:1;font-size:14px;line-height:1.45;padding-top:4px;}
+  .cast.carrey{border-color:rgba(180,140,232,.55);}
+  .avatar{flex:0 0 52px;width:52px;height:52px;border-radius:50%;overflow:hidden;background:#0d2236;border:1px solid var(--line);}
+  .avatar svg{width:100%;height:100%;display:block;}
+  .avatar.big{flex:0 0 64px;width:64px;height:64px;}
+  .spkbtn{background:var(--gold);color:#0a1a29;border:none;border-radius:10px;padding:9px 11px;font-weight:900;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap;letter-spacing:.3px;}
+  .spkbtn:active{transform:scale(.96);}
+  .lesson{display:flex;gap:10px;background:#0d2236;border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin-top:12px;}
+  .lesson-mod{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--gold);}
+  .lesson-title{font-weight:900;font-size:16px;}
+  .lesson p{margin:4px 0 8px;font-size:14px;line-height:1.45;}
+  .judge{display:flex;gap:12px;align-items:flex-start;}
+  .judge .who{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--gold);}
+  .judge p{margin:4px 0 0;font-size:15px;line-height:1.5;}
   .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px;line-height:1.5;}
 </style>
 </head>
@@ -91,6 +106,12 @@
   <a class="backlink" href="index.html">&#8249; Gibbs Capital home</a>
   <h1>STOCK <span class="gold">SURFER</span></h1>
   <p class="tagline">Ride the chart. Buy low, sell high, beat your friends.</p>
+
+  <div class="cast">
+    <div class="avatar" id="av-ue-pick"></div>
+    <div class="bubble"><b>Ue, your coach:</b> Pick a company and I&rsquo;ll ride the chart with you — teaching you how the money is made, one game at a time.</div>
+    <button class="spkbtn" id="spk-welcome">&#9654; LISTEN</button>
+  </div>
 
   <section id="scr-pick">
     <p class="bestline" id="best-line"></p>
@@ -121,6 +142,15 @@
     <div class="card">
       <h2 id="br-title"></h2>
       <p id="br-what" style="margin:0;font-size:14.5px;line-height:1.5"></p>
+      <div class="lesson">
+        <div class="avatar" id="av-ue-brief"></div>
+        <div style="flex:1">
+          <div class="lesson-mod" id="br-lesson-mod"></div>
+          <div class="lesson-title" id="br-lesson-title"></div>
+          <p id="br-lesson-teach"></p>
+          <button class="spkbtn" id="spk-lesson">&#9654; HEAR UE SAY IT</button>
+        </div>
+      </div>
       <div class="rowlabel">How to play &mdash; the whole game</div>
       <ul class="rules">
         <li>You start with <b>$1,000</b>. One button: <b>BUY IN</b> spends it all, <b>SELL OUT</b> cashes it all.</li>
@@ -153,6 +183,14 @@
     <div class="board" id="g-board"></div>
     <button class="tradebtn buy" id="g-btn">BUY IN</button>
     <p class="feed" id="g-feed"></p>
+    <div class="cast" style="margin-top:10px">
+      <div class="avatar" id="av-ue-game"></div>
+      <div class="bubble"><b>Ue:</b> <span id="coach-bubble">I&rsquo;m riding with you. Watch the wicks — and watch Tina.</span></div>
+    </div>
+    <div class="cast carrey">
+      <div class="avatar" id="av-carrey"></div>
+      <div class="bubble"><b>Carrey (pure FOMO):</b> <span id="carrey-bubble">Any minute now. ANY minute.</span></div>
+    </div>
     <div style="display:flex;gap:8px;margin-top:8px">
       <button class="minibtn" id="g-switch">Switch chart</button>
       <button class="minibtn" id="g-quit">Quit run</button>
@@ -161,6 +199,18 @@
 
   <section id="scr-end" class="hidden">
     <p class="endbig" id="e-title"></p>
+    <div class="card judge">
+      <div class="avatar big" id="av-buffett"></div>
+      <div style="flex:1">
+        <div class="who">WARREN BUFFETT &mdash; THE JUDGE</div>
+        <p id="judge-bubble"></p>
+      </div>
+    </div>
+    <div class="cast">
+      <div class="avatar" id="av-ue-end"></div>
+      <div class="bubble"><b>Ue:</b> <span id="e-coach-line"></span></div>
+      <button class="spkbtn" id="spk-end">&#9654; LISTEN</button>
+    </div>
     <div class="card">
       <div id="e-lines"></div>
     </div>
@@ -177,6 +227,7 @@
 
   <p class="foot">A Gibbs Capital game. Fake money, real lessons:<br/>buy low, sell high, and don&rsquo;t be Early Eddie.</p>
 </div>
+<audio id="ue-audio" preload="auto"></audio>
 <script>
 /**
  * Minified by jsDelivr using Terser v5.37.0.
@@ -224,6 +275,79 @@ var LEVELS=[
  {id:'extreme',name:'Extreme',sub:'fast + fake headlines',tickMs:85,secs:60,volMult:1.45,warn:false,fake:0.25}
 ];
 var STORE_KEY='gibbsStockSurfer';
+
+/* ---------- characters: Coach Ue, Buffett the judge, Carrey the FOMO voice ---------- */
+var LESSONS={
+ lemonade:{mod:'FROM THE COURSE · MODULE 0',title:'Circle of Competence',audio:'ue-lemonade.mp3',
+  teach:'Only play games you understand. Lemonade is a business you get — that\u2019s your edge. Boring and understood beats exciting and confusing.'},
+ dogwash:{mod:'FROM THE COURSE · MODULE 13',title:'Mr. Market',audio:'ue-dogwash.mp3',
+  teach:'Headlines will yank this price around, but the dog wash business didn\u2019t change — only the mood did. Watch the business, not the noise.'},
+ icecream:{mod:'FROM THE COURSE · MODULE 6',title:'FOMO',audio:'ue-icecream.mp3',
+  teach:'When everybody\u2019s screaming \u201Cbuy!\u201D the top is close. Carrey will lose his mind on the way up — your job is to sell into his excitement.'}};
+var UE_SVG='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#17334f"/><circle cx="32" cy="30" r="14" fill="#f2c79b"/><path d="M14 30a18 18 0 0 1 36 0" fill="none" stroke="#d8b24a" stroke-width="4"/><rect x="11" y="28" width="6" height="10" rx="3" fill="#d8b24a"/><rect x="47" y="28" width="6" height="10" rx="3" fill="#d8b24a"/><path d="M50 38q2 8-8 9" fill="none" stroke="#d8b24a" stroke-width="3"/><circle cx="44" cy="47" r="2.4" fill="#d8b24a"/><circle cx="27" cy="29" r="1.8" fill="#222"/><circle cx="37" cy="29" r="1.8" fill="#222"/><path d="M27 36q5 4 10 0" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/><path d="M18 64q2-12 14-12t14 12z" fill="#d8b24a"/></svg>';
+var BUFFETT_SVG='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#33413a"/><circle cx="32" cy="29" r="13" fill="#f0c8a0"/><path d="M19 27q-2-11 6-14 3 3 7 2 4 1 7-2 8 3 6 14l-5-7q-8-3-16 0z" fill="#e8e8e8"/><rect x="20" y="26" width="10" height="7" rx="2" fill="none" stroke="#1c1c1c" stroke-width="2"/><rect x="34" y="26" width="10" height="7" rx="2" fill="none" stroke="#1c1c1c" stroke-width="2"/><path d="M30 29h4" stroke="#1c1c1c" stroke-width="2"/><circle cx="25" cy="30" r="1.4" fill="#222"/><circle cx="39" cy="30" r="1.4" fill="#222"/><path d="M27 38q5 3 10 0" fill="none" stroke="#8a5a3b" stroke-width="2" stroke-linecap="round"/><path d="M16 64q3-13 16-13t16 13z" fill="#23272e"/><path d="M28 52h8l-4 10z" fill="#f5f5f5"/><path d="M31 54h2l1 4-2 4-2-4z" fill="#b03a2e"/></svg>';
+var CARREY_SVG='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#4a2440"/><path d="M20 21l-3-8 7 4 2-9 5 7 4-9 4 8 7-5 1 9 7-3-3 8q-15-7-31-2z" fill="#c96a2c"/><circle cx="32" cy="34" r="13" fill="#f2c79b"/><circle cx="26" cy="31" r="2.6" fill="#fff"/><circle cx="38" cy="31" r="2.6" fill="#fff"/><circle cx="26" cy="31" r="1.3" fill="#222"/><circle cx="38" cy="31" r="1.3" fill="#222"/><path d="M22 26q4-3 7-1M35 25q4-2 7 1" stroke="#7a4416" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="23" y="39" width="18" height="7" rx="3.5" fill="#fff" stroke="#b98a5e"/><path d="M29 39v7M35 39v7" stroke="#d9d9d9"/><path d="M18 64q3-10 14-10t14 10z" fill="#7a1f3d"/></svg>';
+function injectAvatars(){
+  var map={'av-ue-pick':UE_SVG,'av-ue-brief':UE_SVG,'av-ue-game':UE_SVG,'av-ue-end':UE_SVG,'av-buffett':BUFFETT_SVG,'av-carrey':CARREY_SVG};
+  for(var id in map){var el=$(id); if(el)el.innerHTML=map[id];}
+}
+function playClip(src){
+  try{var a=$('ue-audio'); a.src=src; var p=a.play(); if(p&&p.catch)p.catch(function(){});}catch(e){}
+}
+function coachSay(txt){var el=$('coach-bubble'); if(el)el.textContent=txt;}
+function carreySay(txt){var el=$('carrey-bubble'); if(el)el.textContent=txt;}
+var CARREY_MANIA=['IT\u2019S GOING UP! IT\u2019S REALLY GOING UP!!','TO THE MOON! SOMEBODY BUY BEFORE IT LEAVES WITHOUT US!','I CAN FEEL IT IN MY TEETH! BUY! BUY! BUY!','THIS IS IT! THIS IS THE ONE! I\u2019M NEVER SELLING!'];
+var CARREY_EXCITED=['Ooh ooh ooh — it\u2019s MOVING! Did you see that?!','It\u2019s climbing! My heart is doing jumping jacks!'];
+var CARREY_DOWN=['\u2026I don\u2019t feel so good. My wallet feels\u2026 light.','Somebody hold me. It\u2019s going down and it won\u2019t stop.'];
+var CARREY_NERVOUS=['Uh oh. Uh oh uh oh. Is it supposed to do that?','That\u2019s fine. Everything\u2019s fine. NOTHING IS FINE.'];
+var CARREY_IDLE=['Any minute now. ANY minute.','I have a good feeling about this one. I always do.'];
+function carreyThink(){
+  if(!G)return;
+  if(G.carreyCool>0){G.carreyCool--; return;}
+  var r5=recentPct(5);
+  var pool=null;
+  if(G.spikeLeft>0||r5>0.05)pool=CARREY_MANIA;
+  else if(G.bleedLeft>0||r5<-0.035)pool=CARREY_DOWN;
+  else if(r5>0.025)pool=CARREY_EXCITED;
+  else if(r5<-0.015)pool=CARREY_NERVOUS;
+  else if(G.rand()<0.006)pool=CARREY_IDLE;
+  if(pool){carreySay(pool[Math.floor(G.rand()*pool.length)]); G.carreyCool=pool===CARREY_IDLE?160:55;}
+}
+function coachThink(){
+  if(!G)return;
+  if(G.coachCool>0){G.coachCool--; return;}
+  var ticksLeft=G.totalTicks-G.tick;
+  var warnAt=Math.round(10000/G.lv.tickMs);
+  if(!G.warnCalled&&ticksLeft<=warnAt&&G.you.shares>0){
+    G.warnCalled=true; coachSay('Clock check — about ten seconds left and you\u2019re still in. If you\u2019re up, think hard about cashing out.'); G.coachCool=9999; return;
+  }
+  if(G.spikeLeft>0||recentPct(8)>0.06){
+    if(G.you.shares>0)coachSay('It\u2019s rocketing. Hear Carrey losing his mind? That\u2019s FOMO — and spikes are for SELLING.');
+    else coachSay('It\u2019s rocketing and you\u2019re in cash. Watching is free. Chasing is expensive.');
+    G.coachCool=170; return;
+  }
+  if(G.mode==='solo'&&G.you.shares<=0){
+    var hi=recentHigh(20);
+    if(hi){var drop=(hi-G.price)/hi; var lo=G.prices.slice(-3); var range=(Math.max.apply(null,lo)-Math.min.apply(null,lo))/G.price;
+      if(drop>0.04&&range<0.009){coachSay('See that? The dip stopped falling and settled. That\u2019s exactly where Tina buys.'); G.coachCool=170; return;}}
+  }
+  if(G.bleedLeft>0&&G.you.shares>0){coachSay('The spike is over and it\u2019s bleeding down. Holding here needs a reason — what\u2019s yours?'); G.coachCool=170;}
+}
+function buffettVerdict(youV,edV,tiV){
+  var you=G.you;
+  if(G.mode==='duel'){
+    var p2V=traderValue(G.p2,G.price);
+    if(youV===p2V)return '\u201CA tie. The market charged you both the same tuition and neither of you learned more than the other. Run it back.\u201D';
+    return youV>p2V?'\u201CPlayer 1 kept their head while prices shouted. Price is what you pay — timing is what you earn. Well played.\u201D':'\u201CPlayer 2 was patient while Player 1 reacted. The market transfers money from the impatient to the patient. It just did.\u201D';
+  }
+  var buys=you.trades.filter(function(t){return t.type==='buy';}).length;
+  if(buys===0)return '\u201CYou never bought a single share. Cash under the mattress is safe — and it never grows. Next run, take one swing.\u201D';
+  if(you.perfects>=1&&youV>1000)return '\u201CYou waited for your pitch and sold at the top. That is not luck. That is temperament — and temperament beats brains in this game. A-plus.\u201D';
+  if(youV>1000&&youV>=edV&&youV>=tiV)return '\u201CYou beat the panicker AND the patient one. You bought fear and sold greed. That is the whole business, young investor.\u201D';
+  if(youV>1000)return '\u201CYou made money and kept your head while others lost theirs. Most people can only do one of those. Well played.\u201D';
+  if(G.chaseBuys>=2||youV<edV)return '\u201CYou bought excitement and sold fear — Mr. Market thanks you for the donation. The money in this game flows to the patient. Slow down.\u201D';
+  return '\u201CYou paid a little tuition this run. Every investor does. The lesson only counts if you remember it next time.\u201D';
+}
 var store={best:0,unlocked:0};
 try{var raw=localStorage.getItem(STORE_KEY); if(raw){var p=JSON.parse(raw); if(typeof p.best==='number')store.best=p.best; if(typeof p.unlocked==='number')store.unlocked=p.unlocked;}}catch(e){}
 function saveStore(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store));}catch(e){}}
@@ -234,18 +358,22 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 
 /* ---------- challenge code ---------- */
 function encodeCode(seed,co,lv,cents){
-  var body=seed.toString(36)+'x'+co+'x'+lv+'x'+cents.toString(36);
-  var sum=0; for(var i=0;i<body.length;i++)sum=(sum+body.charCodeAt(i)*(i+3))%46656;
-  return (body+'x'+sum.toString(36)).toUpperCase();
+  var s36=seed.toString(36); while(s36.length<7)s36='0'+s36;
+  var c36=cents.toString(36); while(c36.length<6)c36='0'+c36;
+  var body=s36+co+lv+c36;
+  var sum=0; for(var i=0;i<body.length;i++)sum=(sum+body.charCodeAt(i)*(i+3))%1296;
+  var chk=sum.toString(36); while(chk.length<2)chk='0'+chk;
+  return (body+chk).toUpperCase();
 }
 function decodeCode(str){
   try{
-    var s=(''+str).trim().toLowerCase().replace(/[^0-9a-zx]/g,'');
-    var parts=s.split('x'); if(parts.length!==5)return null;
-    var body=parts.slice(0,4).join('x');
-    var sum=0; for(var i=0;i<body.length;i++)sum=(sum+body.charCodeAt(i)*(i+3))%46656;
-    if(sum.toString(36)!==parts[4])return null;
-    var seed=parseInt(parts[0],36), co=parseInt(parts[1],36), lv=parseInt(parts[2],36), cents=parseInt(parts[3],36);
+    var s=(''+str).trim().toLowerCase().replace(/[^0-9a-z]/g,'');
+    if(s.length!==17)return null;
+    var body=s.slice(0,15), chk=s.slice(15);
+    var sum=0; for(var i=0;i<body.length;i++)sum=(sum+body.charCodeAt(i)*(i+3))%1296;
+    var exp=sum.toString(36); while(exp.length<2)exp='0'+exp;
+    if(exp!==chk)return null;
+    var seed=parseInt(s.slice(0,7),36), co=+s[7], lv=+s[8], cents=parseInt(s.slice(9,15),36);
     if(!(seed>0)||co<0||co>2||lv<0||lv>2||!(cents>0))return null;
     return {seed:seed,co:co,lv:lv,money:cents/100};
   }catch(e){return null;}
@@ -335,6 +463,7 @@ function startRun(mode){
      price:startPrice, prices:[], candles:[], curCandle:null,
      impulse:0, impulseTicks:0, spike:0, spikeLeft:0, bleedLeft:0,
      events:[], nextEvent:0, warned:false,
+     coachCool:40, carreyCool:20, warnCalled:false, chaseBuys:0,
      you:newTrader('You'), p2:newTrader('Player 2'),
      eddie:newTrader('Early Eddie'), tina:newTrader('Patient Tina'),
      chart:sel.chart, timer:null, challenge:pendingChallenge, feed:''};
@@ -355,6 +484,8 @@ function startRun(mode){
   $('p2panel').classList.toggle('hidden',mode!=='duel');
   $('g-news').textContent=co.emoji+' '+co.name+' — the market is open!';
   $('g-feed').textContent='';
+  coachSay('I\u2019m riding with you. Today\u2019s lesson: '+LESSONS[co.id].title+'. Watch the wicks — and watch Tina.');
+  carreySay(CARREY_IDLE[0]);
   buildBoard();
   updateHUD();
   drawChart();
@@ -398,6 +529,7 @@ function tick(){
     }
   }
   if(G.mode==='solo'){eddieThink(); tinaThink();}
+  coachThink(); carreyThink();
   updateHUD();
   drawChart();
   if(G.tick>=G.totalTicks){stopTimer(); endRun();}
@@ -459,14 +591,25 @@ function playerTrade(){
   if(!G)return;
   var you=G.you;
   if(you.shares<=0){
-    if(doBuy(you,G.price,''))flagFeed(pickLine(BUY_LINES[contextKey()]));
+    var r10=recentPct(10);
+    if(doBuy(you,G.price,'')){
+      flagFeed(pickLine(BUY_LINES[contextKey()]));
+      if(r10>0.05){G.chaseBuys++; coachSay('Careful — you bought AFTER a big run-up. That\u2019s chasing. Feel how this one turns out.');}
+      else if(r10<-0.03)coachSay('Bought the dip. Bold. Now we find out if it settled — or keeps falling.');
+      else coachSay('You\u2019re in. Now the hard part: deciding when to get out.');
+    }
   }else{
     var wasPerfect=false;
     var hi=recentHigh(40);
     if(G.price>=hi*0.985&&G.prices.indexOf(hi)>=G.prices.length-26)wasPerfect=true;
     var rec=doSell(you,G.price,'');
-    if(rec&&wasPerfect&&rec.profit>0){you.cash+=25; you.perfects++; flagFeed('PERFECT SELL! +$25 bonus — you sold right at the top. '+pickLine(SELL_LINES[contextKey()]));}
-    else if(rec)flagFeed(pickLine(SELL_LINES[contextKey()]));
+    if(rec&&wasPerfect&&rec.profit>0){you.cash+=25; you.perfects++; flagFeed('PERFECT SELL! +$25 bonus — you sold right at the top. '+pickLine(SELL_LINES[contextKey()])); coachSay('PERFECT SELL! You sold right at the top. That\u2019s the whole skill — and you just did it.');}
+    else if(rec){flagFeed(pickLine(SELL_LINES[contextKey()]));
+      if(rec.profit>0&&recentPct(5)>=0)coachSay('Sold into strength. THAT is the move — you let a buyer pay you a happy price.');
+      else if(rec.profit<0&&recentPct(5)<-0.02)coachSay('You sold into a dip — that\u2019s Eddie\u2019s signature move. Remember this feeling; it\u2019s the tuition.');
+      else if(rec.profit>0)coachSay('Out with a profit. Green is green.');
+      else coachSay('Out. Sometimes the win is just stopping the fall.');
+    }
   }
   updateHUD(); drawChart();
 }
@@ -606,6 +749,7 @@ function endRun(){
       if(sells.length){var last=sells[sells.length-1]; if(price>last.price*1.05)lines.push('<p class="storyline">'+loserName+' sold at '+money(last.price)+' — then it ran to '+money(price)+' without them. Sold too early!</p>');}
     }
     lines.push('<p class="storyline">Same chart, same news. The only difference was when each of you pushed the button. That\u2019s the whole stock market.</p>');
+    $('judge-bubble').textContent=buffettVerdict(youV,0,0);
     finishEnd(title,lines,winV);
     return;
   }
@@ -636,10 +780,22 @@ function endRun(){
   if(cleared&&G.lvIdx===store.unlocked&&G.lvIdx<2){store.unlocked=G.lvIdx+1; lines.push('<p class="storyline">\uD83D\uDD13 <b>'+LEVELS[G.lvIdx+1].name+' level unlocked!</b></p>');}
   if(youV>store.best)store.best=youV;
   saveStore();
+  $('judge-bubble').textContent=buffettVerdict(youV,edV,tiV);
   finishEnd(title,lines,youV);
 }
 function finishEnd(title,lines,scoreForCode){
   $('e-title').textContent=title;
+  /* Coach Ue debrief */
+  var youV=traderValue(G.you,G.price);
+  var clip=null, debrief='';
+  if(G.mode==='duel'){debrief='Two players, one chart. Whoever waited better, won. That\u2019s not just this game — that\u2019s THE game.';}
+  else if(G.you.perfects>0){debrief='You sold at the top today. That\u2019s not beginner\u2019s luck — that\u2019s the skill. Same time tomorrow?'; clip='ue-perfect.mp3';}
+  else if(youV>1000){debrief='You kept your head while Carrey lost his. That\u2019s the whole game. Proud of you.'; clip='ue-clear.mp3';}
+  else{debrief='Tuition paid. Every pro has a drawer full of these receipts. Shake it off — next run, buy the settle, not the spike.';}
+  $('e-coach-line').textContent=debrief;
+  var spk=$('spk-end');
+  if(clip){spk.style.display=''; spk.onclick=function(){playClip(clip);};}
+  else spk.style.display='none';
   $('e-lines').innerHTML=lines.join('');
   var cents=Math.round(scoreForCode*100);
   var code=encodeCode(G.seed,G.coIdx,G.lvIdx,cents);
@@ -661,6 +817,11 @@ function finishEnd(title,lines,scoreForCode){
 /* ---------- wiring ---------- */
 function renderBrief(mode){
   var co=COMPANIES[sel.co];
+  var lesson=LESSONS[co.id];
+  $('br-lesson-mod').textContent=lesson.mod;
+  $('br-lesson-title').textContent=lesson.title;
+  $('br-lesson-teach').textContent=lesson.teach;
+  $('spk-lesson').onclick=function(){playClip(lesson.audio);};
   $('br-title').textContent=co.emoji+' '+co.name;
   $('br-what').textContent=co.what+' '+co.acts;
   $('br-rules').innerHTML=co.rules.map(function(r){return '<li>'+r+'</li>';}).join('');
@@ -671,6 +832,7 @@ function renderBrief(mode){
   show('scr-brief');
 }
 $('btn-brief').onclick=function(){renderBrief('solo');};
+$('spk-welcome').onclick=function(){playClip('ue-welcome.mp3');};
 $('btn-duel').onclick=function(){renderBrief('duel');};
 $('btn-back').onclick=function(){show('scr-pick'); renderPick();};
 $('g-btn').onclick=playerTrade;
@@ -695,6 +857,7 @@ $('chal-go').onclick=function(){
   }catch(e){}
 })();
 renderPick();
+injectAvatars();
 show('scr-pick');
 window.addEventListener('resize',function(){if(G)drawChart();});
 
