@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaos Mode — Stock Surfer Mock-Up v2</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#081426;color:#eaf2fb;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       display:flex;flex-direction:column;align-items:center;padding:14px 10px 22px;min-height:100vh}
+  h1{font-size:15px;letter-spacing:.14em;color:#d8b24a;font-weight:700;margin-bottom:8px;text-transform:uppercase}
+  #stage{position:relative;width:100%;max-width:920px;aspect-ratio:900/560;background:#0a1c33;
+         border:2px solid #d8b24a;border-radius:14px;overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  /* price HUD */
+  #hud{position:absolute;top:10px;left:12px;background:rgba(8,20,38,.72);border:1px solid rgba(216,178,74,.55);
+       border-radius:9px;padding:5px 11px;font-variant-numeric:tabular-nums;pointer-events:none}
+  #hud .lbl{font-size:10px;letter-spacing:.16em;color:#9db8d6}
+  #hud .val{font-size:21px;font-weight:800;color:#fff;line-height:1.05}
+  #hud .val.up{color:#3ecf6f}#hud .val.dn{color:#ff6b5e}
+  #actchip{position:absolute;top:10px;right:12px;background:rgba(8,20,38,.72);border:1px solid rgba(157,184,214,.4);
+       border-radius:9px;padding:6px 11px;font-size:11px;letter-spacing:.14em;color:#cfe2f5;pointer-events:none;text-transform:uppercase}
+  /* title card */
+  #title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+         background:radial-gradient(ellipse at center,rgba(8,20,38,.25),rgba(8,20,38,.78));pointer-events:none;
+         transition:opacity .7s ease;text-align:center;padding:0 16px}
+  #title .big{font-size:clamp(38px,9vw,74px);font-weight:900;letter-spacing:.06em;color:#f5c542;
+         text-shadow:0 3px 0 #8a6414,0 8px 26px rgba(0,0,0,.65)}
+  #title .sub{margin-top:8px;font-size:clamp(13px,2.6vw,18px);color:#eaf2fb;letter-spacing:.05em}
+  #title .sub2{margin-top:4px;font-size:12px;color:#9db8d6;letter-spacing:.12em;text-transform:uppercase}
+  /* event captions */
+  #caption{position:absolute;left:0;right:0;top:16%;text-align:center;font-weight:900;pointer-events:none;
+         font-size:clamp(30px,7.5vw,58px);letter-spacing:.04em;opacity:0;
+         text-shadow:0 3px 0 rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.6)}
+  #caption.pop{animation:capPop 2.1s ease-out forwards}
+  @keyframes capPop{0%{opacity:0;transform:scale(.55) rotate(-3deg)}12%{opacity:1;transform:scale(1.12) rotate(1deg)}
+         22%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:scale(1.04) translateY(-8px)}}
+  /* rider */
+  #rider{position:absolute;width:84px;margin-left:-42px;margin-top:-52px;pointer-events:none;will-change:left,top,transform,opacity;z-index:5}
+  #rider .veh{display:block;width:84px}
+  #rider .face{position:absolute;left:50%;top:-16px;width:42px;height:42px;margin-left:-21px;
+         filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+  #rider .face svg{width:100%;height:100%;display:block}
+  /* controls */
+  #bar{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap;justify-content:center}
+  #replay{background:#d8b24a;color:#14273d;border:none;font-weight:800;letter-spacing:.08em;font-size:14px;
+         padding:10px 22px;border-radius:10px;cursor:pointer;box-shadow:0 3px 0 #8a6414}
+  #replay:active{transform:translateY(2px);box-shadow:0 1px 0 #8a6414}
+  #note{font-size:12px;color:#9db8d6;max-width:620px;text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<h1>Stock Surfer — Chaos Mode Mock-Up v2</h1>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="hud"><div class="lbl">CHAOS CO.</div><div class="val" id="price">$100.00</div></div>
+  <div id="actchip">❄ Snow Peak</div>
+  <div id="caption"></div>
+  <div id="rider" style="opacity:0"></div>
+  <div id="title">
+    <div class="big">CHAOS MODE</div>
+    <div class="sub">When the market slides… ride it.</div>
+    <div class="sub2">A Stock Surfer mock-up · v2</div>
+  </div>
+</div>
+<div id="bar">
+  <button id="replay">↻ REPLAY</button>
+  <div id="note">Look-and-feel prototype only — the price path is scripted, no real game logic.
+  The Gibblet only rides once he BUYS in: the gold flag is his buy point. The hill (the live line) always
+  leads — he trails a few seconds behind on slope that's already formed, cresting after the top and
+  riding down behind the slide. Sled on snow, tractor on mud, boat on the water slide.</div>
+</div>
+<script>
+"use strict";
+/* ============ reused Bull Gibblet face (from the game) ============ */
+var FACE_SVG='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#17334f"/><polygon points="20,33 5,25 18,42" fill="#f2c79b"/><polygon points="19,34 10,29 17.5,39" fill="#e8a0a0"/><polygon points="44,33 59,25 46,42" fill="#f2c79b"/><polygon points="45,34 54,29 46.5,39" fill="#e8a0a0"/><path d="M15 64q3-11 17-11t17 11z" fill="#d8b24a"/><path d="M22 54l3 4 3-4 4 4 4-4 3 4 3-4 2 6H20z" fill="#14406b"/><polygon points="27,56 37,56 32,49" fill="#3ecf6f"/><circle cx="32" cy="35" r="12.5" fill="#f2c79b"/><path d="M20.5 29Q23 9 45 6Q36 15 40.5 25Q31 20 20.5 29Z" fill="#14406b"/><circle cx="45.5" cy="6.5" r="2.8" fill="#d8b24a"/><rect x="18.5" y="26.5" width="27" height="4.5" rx="2.2" fill="#d8b24a"/><path d="M24 33q2.5-2.2 5-.8M35 32.2q2.5-1.4 5 .8" stroke="#7a4416" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="27" cy="36" r="1.6" fill="#222"/><circle cx="37" cy="36" r="1.6" fill="#222"/><circle cx="23" cy="41" r="1.9" fill="#e88a7a" opacity="0.65"/><circle cx="41" cy="41" r="1.9" fill="#e88a7a" opacity="0.65"/><path d="M25 42.5q6 5 13.5-.5l-1.6 4.2q-5.2 2.2-10.3 0z" fill="#fff" stroke="#8a5a3b" stroke-width="1.2"/><path d="M31 43.6v3.2M35 43.4v3" stroke="#d9d9d9" stroke-width="1"/></svg>';
+
+/* ============ vehicles (simple SVG shapes) ============ */
+var VEH={
+ sled:'<svg viewBox="0 0 84 44"><path d="M8 40 H64 Q78 40 76 30" fill="none" stroke="#8a5a3b" stroke-width="3.5" stroke-linecap="round"/><path d="M14 33 V26 M34 33 V26 M54 33 V26" stroke="#8a5a3b" stroke-width="3"/><rect x="8" y="20" width="56" height="6" rx="3" fill="#b03a2e"/><rect x="14" y="14" width="44" height="5" rx="2.5" fill="#c94f42"/><path d="M64 20 L76 8" stroke="#b03a2e" stroke-width="3" stroke-linecap="round"/></svg>',
+ tractor:'<svg viewBox="0 0 84 48"><rect x="30" y="4" width="4" height="12" rx="2" fill="#5b6670"/><path d="M12 30 L20 14 H44 L50 24 L58 24 V32 H52" fill="#3e9e4f"/><rect x="20" y="6" width="16" height="12" rx="2" fill="#2f7d3e"/><rect x="23" y="8.5" width="10" height="7" rx="1" fill="#bfe3ef"/><rect x="46" y="16" width="14" height="8" rx="2" fill="#357f43"/><circle cx="58" cy="34" r="12" fill="#22262b"/><circle cx="58" cy="34" r="5.5" fill="#d8b24a"/><circle cx="18" cy="38" r="8" fill="#22262b"/><circle cx="18" cy="38" r="3.5" fill="#d8b24a"/></svg>',
+ boat:'<svg viewBox="0 0 84 46"><path d="M40 4 V24" stroke="#8a5a3b" stroke-width="3"/><polygon points="43,5 43,23 62,23" fill="#f5f0e1"/><polygon points="37,9 37,23 24,23" fill="#d8b24a"/><path d="M6 26 H78 L68 42 H18 Z" fill="#b03a2e"/><rect x="6" y="24" width="72" height="4" rx="2" fill="#8a2a20"/><path d="M14 45 q6-3 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#7ec3ee" stroke-width="2.5" stroke-linecap="round"/></svg>'
+};
+
+/* ============ stage / canvas ============ */
+var W=900,H=560,X0=54,X1=856,YTOP=104,YBOT=476,PMIN=84,PMAX=147;
+var stage=document.getElementById('stage'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var rider=document.getElementById('rider'),priceEl=document.getElementById('price'),
+    capEl=document.getElementById('caption'),titleEl=document.getElementById('title'),
+    chipEl=document.getElementById('actchip');
+function fitCanvas(){
+  var r=stage.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr);
+  ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+}
+window.addEventListener('resize',fitCanvas);
+
+/* ============ scripted price path ============
+   Each act: flat lead-in (buy plants here) -> climb -> peak -> slide -> flat tail.
+   The rider's ride finishes LAG seconds after the head's, so each act leaves a
+   flat tail long enough for the trailing rider to finish before the next buy. */
+var KEYS=[[0,100],[0.052,100.5],[0.10,109],[0.15,121],[0.20,132],[0.24,138],[0.27,136],[0.315,123],[0.355,109],[0.385,103],
+[0.42,103.5],[0.46,104],[0.503,104.5],[0.545,112],[0.59,122],[0.63,129],[0.655,127],[0.685,114],[0.715,100],[0.74,96],
+[0.77,97],[0.815,99],[0.858,100],[0.885,110],[0.91,119],[0.932,124],[0.948,119],[0.968,108],[0.985,102],[1,107]];
+function catmull(p0,p1,p2,p3,u){var u2=u*u,u3=u2*u;
+  return 0.5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u2+(-p0+3*p1-3*p2+p3)*u3);}
+var N=1200,PATH=[];
+(function(){
+  for(var i=0;i<N;i++){
+    var t=i/(N-1),k=0;
+    while(k<KEYS.length-2 && t>KEYS[k+1][0])k++;
+    var a=KEYS[Math.max(0,k-1)],b=KEYS[k],c=KEYS[k+1],d=KEYS[Math.min(KEYS.length-1,k+2)];
+    var u=(t-b[0])/((c[0]-b[0])||1);
+    var p=catmull(a[1],b[1],c[1],d[1],u);
+    p+=0.85*Math.sin(i*0.11)+0.5*Math.sin(i*0.031+2.1); /* market wiggle */
+    PATH.push(p);
+  }
+})();
+function px(t){return X0+(X1-X0)*t;}
+function py(p){return YBOT-(p-PMIN)/(PMAX-PMIN)*(YBOT-YTOP);}
+function priceAt(t){ /* path price at path-parameter t */
+  t=Math.max(0,Math.min(1,t));
+  var i=t*(N-1),i0=Math.floor(i),f=i-i0;
+  return PATH[i0]*(1-f)+PATH[Math.min(N-1,i0+1)]*f;
+}
+function pathYatX(x){ /* ridge y at canvas x, from full path */
+  var t=(x-X0)/(X1-X0); t=Math.max(0,Math.min(1,t));
+  return py(priceAt(t));
+}
+/* acts (by head position, for the chip) */
+function actAt(t){return t<0.375?'snow':(t<0.685?'mud':'water');}
+var ACTMETA={snow:{veh:'sled',chip:'❄ Snow Peak',label:'SNOW PEAK'},
+             mud:{veh:'tractor',chip:'⛰ Mud Mountain',label:'MUD MOUNTAIN'},
+             water:{veh:'boat',chip:'🌊 Water Slide',label:'WATER SLIDE'}};
+/* drop windows [start,end] in t — these fire at the HEAD; the rider slides down behind them */
+var DROPS=[{t0:0.280,t1:0.375,kind:'snow',cap:'AVALANCHE!',col:'#eaf6ff'},
+           {t0:0.660,t1:0.735,kind:'mud',cap:'LANDSLIDE!',col:'#f0c08a'},
+           {t0:0.950,t1:0.995,kind:'water',cap:'WATER SLIDE!',col:'#9fd8ff'}];
+/* ============ the v2 mechanic: BUY in, then trail the hill ============
+   LAG_S: seconds of path the rider trails behind the head.
+   SPANS: one ride per act — buy = when the flag plants and the rider appears,
+   end = when he fades out (after finishing his ride on the flat tail). */
+var LOOP=32,LAG_S=2.8,LAG_T=LAG_S/LOOP;
+var SPANS=[{buy:0.055,end:0.500,act:'snow'},
+           {buy:0.505,end:0.855,act:'mud'},
+           {buy:0.860,end:1.000,act:'water'}];
+function spanAt(t){
+  for(var i=0;i<SPANS.length;i++){if(t>=SPANS[i].buy&&t<=SPANS[i].end)return SPANS[i];}
+  return null;
+}
+function riderTfor(span,headT){ /* rider's path parameter: starts AT the buy point, then trails */
+  return Math.max(span.buy,headT-LAG_T);
+}
+function spanFade(span,headT){ /* 0..1 visibility: quick in at the buy, out at the end of the ride */
+  var fin=Math.min(1,(headT-span.buy)/0.012);
+  var outLen=(span.act==='water')?0.015:0.025;
+  var fout=Math.min(1,(span.end-headT)/outLen);
+  return Math.max(0,Math.min(fin,fout));
+}
+</script>
+<script>
+"use strict";
+/* ============ static scenery ============ */
+function rng(seed){return function(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
+var STARS=[],R=rng(42);
+for(var s=0;s<110;s++)STARS.push([R()*W,R()*H*0.5,0.5+R()*1.4,R()*0.5+0.3]);
+function ridge(pts,fill){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+  for(var i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+  ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle=fill;ctx.fill();}
+var FAR=[[0,300],[90,225],[180,285],[270,195],[360,268],[450,215],[540,282],[630,205],[720,272],[810,222],[900,286]];
+var NEAR=[[0,372],[110,300],[220,356],[330,288],[440,350],[560,296],[680,358],[790,306],[900,362]];
+
+function drawScene(headT,elapsed){
+  /* sky */
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0a1c33');g.addColorStop(0.6,'#0d2440');g.addColorStop(1,'#0a1a2e');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  /* stars + moon */
+  for(var i=0;i<STARS.length;i++){ctx.globalAlpha=STARS[i][3]*(0.7+0.3*Math.sin(elapsed*2+i));
+    ctx.fillStyle='#dfeaf8';ctx.fillRect(STARS[i][0],STARS[i][1],STARS[i][2],STARS[i][2]);}
+  ctx.globalAlpha=1;
+  ctx.beginPath();ctx.arc(806,58,24,0,7);ctx.fillStyle='#f3e5bb';ctx.fill();
+  ctx.beginPath();ctx.arc(796,50,20,0,7);ctx.fillStyle='#0a1c33';ctx.fill();
+  /* mountain silhouettes */
+  ridge(FAR,'#10283f');ridge(NEAR,'#14304e');
+  /* faint chart grid */
+  ctx.strokeStyle='rgba(190,215,240,0.07)';ctx.lineWidth=1;ctx.beginPath();
+  for(var gx=X0;gx<=X1;gx+=66.8){ctx.moveTo(gx,YTOP-14);ctx.lineTo(gx,YBOT+16);}
+  [90,110,130].forEach(function(p){var y=py(p);ctx.moveTo(X0-6,y);ctx.lineTo(X1+6,y);});
+  ctx.stroke();
+  ctx.fillStyle='rgba(157,184,214,0.55)';ctx.font='10px sans-serif';ctx.textAlign='right';
+  [90,110,130].forEach(function(p){ctx.fillText('$'+p,X0-10,py(p)+3);});
+  /* terrain fill under the ridge */
+  var headI=Math.max(1,Math.floor(headT*(N-1)));
+  var grad=ctx.createLinearGradient(X0,0,X1,0);
+  grad.addColorStop(0,'rgba(223,234,245,0.95)');grad.addColorStop(0.30,'rgba(205,220,236,0.95)');
+  grad.addColorStop(0.40,'rgba(150,116,76,0.95)');grad.addColorStop(0.60,'rgba(122,90,56,0.95)');
+  grad.addColorStop(0.70,'rgba(74,130,180,0.92)');grad.addColorStop(1,'rgba(46,104,158,0.92)');
+  ctx.beginPath();ctx.moveTo(px(0),pathYatX(px(0)));
+  for(var j=1;j<=headI;j++){var t=j/(N-1);ctx.lineTo(px(t),py(PATH[j]));}
+  ctx.lineTo(px(headT),YBOT+16);ctx.lineTo(px(0),YBOT+16);ctx.closePath();
+  ctx.fillStyle=grad;ctx.fill();
+  /* snow sparkle + mud shading in their zones */
+  ctx.fillStyle='rgba(255,255,255,0.5)';
+  for(var q=0;q<26;q++){var sx=X0+((q*97)%290),sy=pathYatX(sx)+8+((q*53)%60);
+    if(sy<YBOT)ctx.fillRect(sx,sy,2,2);}
+  ctx.fillStyle='rgba(60,40,20,0.25)';
+  for(var m=0;m<14;m++){var mx=X0+300+((m*71)%240),my=pathYatX(mx)+12+((m*37)%70);
+    if(my<YBOT)ctx.fillRect(mx,my,10,3);}
+  /* animated water below the ridge in the water zone */
+  ctx.save();ctx.beginPath();ctx.rect(px(0.685),0,W-px(0.685),H);ctx.clip();
+  ctx.strokeStyle='rgba(190,230,255,0.35)';ctx.lineWidth=2;
+  for(var wv=0;wv<5;wv++){
+    ctx.beginPath();
+    for(var wx=px(0.685);wx<=X1;wx+=14){
+      var wy=pathYatX(wx)+26+wv*22+Math.sin(wx*0.05+elapsed*3+wv*1.7)*3;
+      if(wy>YBOT+8)continue;
+      if(wx===px(0.685))ctx.moveTo(wx,wy);else ctx.lineTo(wx,wy);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+  /* zone labels */
+  ctx.font='700 11px sans-serif';ctx.textAlign='center';
+  ctx.fillStyle='rgba(20,35,55,0.65)';ctx.fillText('SNOW PEAK',px(0.185),YBOT+34);
+  ctx.fillStyle='rgba(255,235,200,0.6)';ctx.fillText('MUD MOUNTAIN',px(0.53),YBOT+34);
+  ctx.fillStyle='rgba(210,240,255,0.65)';ctx.fillText('WATER SLIDE',px(0.84),YBOT+34);
+  /* the gold ridge line (drawn portion) */
+  ctx.beginPath();
+  for(var j2=0;j2<=headI;j2++){var t2=j2/(N-1);var X=px(t2),Y=py(PATH[j2]);
+    if(j2===0)ctx.moveTo(X,Y);else ctx.lineTo(X,Y);}
+  ctx.strokeStyle='#f5c542';ctx.lineWidth=3.5;ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.shadowColor='rgba(245,197,66,0.55)';ctx.shadowBlur=8;ctx.stroke();ctx.shadowBlur=0;
+  /* head glow dot — the leading edge of the hill, always ahead of the rider */
+  var hx=px(headT),hy=py(PATH[headI]);
+  ctx.beginPath();ctx.arc(hx,hy,5,0,7);ctx.fillStyle='#fff3cf';ctx.fill();
+  ctx.beginPath();ctx.arc(hx,hy,9+2*Math.sin(elapsed*5),0,7);
+  ctx.strokeStyle='rgba(245,197,66,0.5)';ctx.lineWidth=2;ctx.stroke();
+  drawFlags(headT);
+}
+
+/* ============ BUY flags: planted at each act's buy point once the head passes it ============ */
+function drawFlags(headT){
+  for(var i=0;i<SPANS.length;i++){var S=SPANS[i];
+    if(headT<S.buy||headT>S.end)continue;
+    var a=spanFade(S,headT);
+    if(a<=0)continue;
+    var fx=px(S.buy),fy=py(priceAt(S.buy));
+    ctx.save();ctx.globalAlpha=a;
+    /* plant pulse ring, first moments after the buy */
+    var age=headT-S.buy;
+    if(age<0.04){var fr=age/0.04;
+      ctx.beginPath();ctx.arc(fx,fy,6+fr*20,0,7);
+      ctx.strokeStyle='rgba(245,197,66,'+(0.55*(1-fr)).toFixed(3)+')';ctx.lineWidth=2;ctx.stroke();}
+    /* pole + flag */
+    ctx.strokeStyle='#e8edf2';ctx.lineWidth=2.5;ctx.beginPath();
+    ctx.moveTo(fx,fy);ctx.lineTo(fx,fy-30);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(fx,fy-30);ctx.lineTo(fx+17,fy-24.5);ctx.lineTo(fx,fy-19);ctx.closePath();
+    ctx.fillStyle='#f5c542';ctx.fill();
+    /* BUY! tag */
+    ctx.fillStyle='rgba(8,20,38,0.85)';
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(fx-4,fy-52,42,17,4);else ctx.rect(fx-4,fy-52,42,17);
+    ctx.fill();
+    ctx.fillStyle='#f5c542';ctx.font='800 11px sans-serif';ctx.textAlign='left';
+    ctx.fillText('BUY!',fx+2,fy-39.5);
+    ctx.restore();
+  }
+}
+
+/* ============ particles ============ */
+var P=[];
+function spawn(kind,x,y){
+  if(P.length>420)return;
+  var a=Math.random();
+  if(kind==='snow')P.push({k:kind,x:x,y:y,vx:30+Math.random()*90,vy:20+Math.random()*60,
+    r:1.5+Math.random()*3.2,life:1,decay:0.25+Math.random()*0.3,rot:0,vr:0});
+  else if(kind==='rock')P.push({k:kind,x:x,y:y,vx:20+Math.random()*70,vy:-10+Math.random()*40,
+    r:2.5+Math.random()*5,life:1,decay:0.3+Math.random()*0.3,rot:Math.random()*6,vr:(Math.random()-0.5)*9,
+    col:['#8a6742','#6e4f30','#a37c4e','#5d422a'][Math.floor(Math.random()*4)]});
+  else if(kind==='dust')P.push({k:kind,x:x,y:y,vx:(Math.random()-0.5)*24,vy:-8-Math.random()*16,
+    r:5+Math.random()*8,life:0.75,decay:0.5+Math.random()*0.4,rot:0,vr:0});
+  else if(kind==='spray')P.push({k:kind,x:x,y:y,vx:-40-Math.random()*90,vy:-60-Math.random()*110,
+    r:1.4+Math.random()*2.6,life:1,decay:0.9+Math.random()*0.7,rot:0,vr:0});
+  else if(kind==='foam')P.push({k:kind,x:x,y:y,vx:-30-Math.random()*40,vy:6+Math.random()*14,
+    r:2+Math.random()*3.4,life:0.9,decay:0.8+Math.random()*0.5,rot:0,vr:0});
+}
+function stepParticles(dt){
+  for(var i=P.length-1;i>=0;i--){var p=P[i];
+    p.life-=p.decay*dt; if(p.life<=0){P.splice(i,1);continue;}
+    if(p.k==='snow'){p.vy+=150*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}
+    else if(p.k==='rock'){p.vy+=430*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+      var gy=pathYatX(p.x)+4; if(p.y>gy){p.y=gy;p.vy*=-0.35;p.vx*=0.7;}}
+    else if(p.k==='dust'){p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=9*dt;}
+    else if(p.k==='spray'){p.vy+=520*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}
+    else if(p.k==='foam'){p.x+=p.vx*dt;p.y+=p.vy*dt;}
+    if(p.y>YBOT+20||p.x>W+20)P.splice(i,1);
+  }
+}
+function drawParticles(){
+  for(var i=0;i<P.length;i++){var p=P[i],a=Math.max(0,Math.min(1,p.life));
+    if(p.k==='snow'){ctx.globalAlpha=a*0.95;ctx.fillStyle='#ffffff';
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}
+    else if(p.k==='rock'){ctx.globalAlpha=a;ctx.fillStyle=p.col;ctx.save();
+      ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillRect(-p.r,-p.r*0.7,p.r*2,p.r*1.4);ctx.restore();}
+    else if(p.k==='dust'){/* soft pass below */}
+    else if(p.k==='spray'){ctx.globalAlpha=a*0.9;ctx.fillStyle='#cfeaff';
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}
+    else if(p.k==='foam'){ctx.globalAlpha=a*0.75;ctx.fillStyle='#eaf7ff';
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}
+  }
+  ctx.globalAlpha=1;
+  /* dust drawn soft, second pass style */
+  for(var j=0;j<P.length;j++){var d=P[j];if(d.k!=='dust')continue;
+    ctx.globalAlpha=Math.max(0,d.life)*0.30;ctx.fillStyle='#c9a06a';
+    ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,7);ctx.fill();}
+  ctx.globalAlpha=1;
+}
+
+/* ============ main loop ============ */
+var LOOP=32,t0=performance.now(),curVeh='',curChip='',fired={},lastPuff=0;
+function setVeh(act){
+  if(act===curVeh)return; curVeh=act;
+  rider.innerHTML='<div class="face">'+FACE_SVG+'</div><div class="veh">'+VEH[ACTMETA[act].veh]+'</div>';
+}
+function caption(text,col){
+  capEl.textContent=text;capEl.style.color=col;
+  capEl.classList.remove('pop');void capEl.offsetWidth;capEl.classList.add('pop');
+}
+document.getElementById('replay').addEventListener('click',function(){
+  t0=performance.now();fired={};P=[];
+});
+function frame(now){
+  var el=((now-t0)/1000)%LOOP, t=el/LOOP, dt=1/60;
+  var headI=Math.max(1,Math.floor(t*(N-1)));
+  var price=PATH[headI], prev=PATH[Math.max(0,headI-14)];
+  var act=actAt(t);
+  if(act!==curChip){curChip=act;chipEl.textContent=ACTMETA[act].chip;}
+  /* title card: show first 1.6s of each loop (gone before the first BUY plants) */
+  titleEl.style.opacity=(el<1.6)?'1':'0';
+  /* captions + drop triggers — at the HEAD */
+  for(var d=0;d<DROPS.length;d++){var D=DROPS[d];
+    if(t>=D.t0&&!fired[d]){fired[d]=1;caption(D.cap,D.col);}
+    if(t<D.t0-0.02)fired[d]=0;
+  }
+  /* particle spawns at the falling HEAD — the slide leads, the rider follows it down */
+  var hx=px(t),hy=py(price);
+  for(var d2=0;d2<DROPS.length;d2++){var D2=DROPS[d2];
+    if(t>=D2.t0&&t<=D2.t1){
+      if(D2.kind==='snow'){for(var s1=0;s1<5;s1++)
+        spawn('snow',hx-30-Math.random()*190,pathYatX(hx-30-Math.random()*190)-6-Math.random()*26);}
+      else if(D2.kind==='mud'){for(var s2=0;s2<3;s2++)
+        spawn('rock',hx-14-Math.random()*70,pathYatX(hx-14-Math.random()*70)-4);
+        if(Math.random()<0.7)spawn('dust',hx-8,hy+8);}
+      else if(D2.kind==='water'){for(var s3=0;s3<5;s3++)spawn('spray',hx-16,hy+2);
+        for(var s4=0;s4<2;s4++)spawn('foam',hx-20,hy+8);}
+    }
+  }
+  /* ---- the rider: exists only inside a ride span, always trailing the head ---- */
+  var span=spanAt(t);
+  if(span){
+    var rt=riderTfor(span,t);
+    var rIdx=rt*(N-1);
+    var rp=priceAt(rt);
+    var rAhead=priceAt(Math.min(1,rt+0.008)),rBehind=priceAt(Math.max(0,rt-0.008));
+    var rx=px(rt),ry=py(rp);
+    var fade=spanFade(span,t);
+    /* rider-local effects: his own slide spray as HE descends, puffs as the tractor climbs */
+    var rDrop=rp-rAhead; /* >0 while his slope falls ahead of him */
+    if(rDrop>0.09){
+      if(span.act==='snow'){for(var q1=0;q1<2;q1++)spawn('snow',rx-8-Math.random()*16,ry+2);}
+      else if(span.act==='mud'){if(Math.random()<0.8)spawn('rock',rx-10,ry-2);
+        if(Math.random()<0.6)spawn('dust',rx-6,ry+6);}
+      else if(span.act==='water'){for(var q2=0;q2<3;q2++)spawn('spray',rx-14,ry+2);
+        spawn('foam',rx-20,ry+8);}
+    }
+    if(span.act==='mud'&&rAhead>rp+0.02&&el-lastPuff>0.13){lastPuff=el;spawn('dust',rx-22,ry-24);}
+    if(span.act==='water'&&Math.random()<0.5)spawn('foam',rx-26,ry+9);
+    stepParticles(dt);
+    drawScene(t,el);
+    drawParticles();
+    /* placement: on the slope at HIS trailing point, tilted by the slope THERE */
+    setVeh(span.act);
+    var slope=Math.atan2(py(rAhead)-py(rBehind),px(rt+0.008)-px(rt-0.008));
+    var deg=Math.max(-46,Math.min(46,slope*180/Math.PI));
+    var sliding=rDrop>0.09;
+    var bounce=Math.sin(el*9)*1.7+(sliding?Math.sin(el*38)*1.5:0);
+    var pop=0.7+0.3*Math.min(1,(t-span.buy)/0.012); /* little roll-in pop at the buy */
+    rider.style.opacity=fade.toFixed(3);
+    rider.style.left=(rx/W*100)+'%';
+    rider.style.top=((ry+4+bounce)/H*100)+'%';
+    rider.style.transform='rotate('+deg+'deg) scale('+pop.toFixed(3)+')';
+  }else{
+    stepParticles(dt);
+    drawScene(t,el);
+    drawParticles();
+    rider.style.opacity='0';
+  }
+  /* HUD — the live price is the head's price */
+  priceEl.textContent='$'+price.toFixed(2);
+  priceEl.className='val '+(price>=prev?'up':'dn');
+  requestAnimationFrame(frame);
+}
+fitCanvas();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
