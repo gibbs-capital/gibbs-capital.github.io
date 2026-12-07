@@ -920,6 +920,14 @@
 #scr-game.lava-erupt #chart{animation:lavaShake .2s linear infinite}#scr-game.lava-erupt #lava-face{animation:lavaSoot .3s ease-in-out infinite alternate}
 @keyframes lavaShake{0%,100%{filter:brightness(1.05)}50%{filter:brightness(1.3)}}@keyframes lavaSoot{from{transform:rotate(-5deg) scale(.96)}to{transform:rotate(5deg) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){#scr-game.lava-erupt #chart,#scr-game.lava-erupt #lava-face,#lava-crash-face{animation:none}}
+
+/* Use chart-relative sprite sizing instead of a fixed phone-sized sprite on desktop. */
+#rider,#rider2{width:calc(64px * var(--ride-scale,1));transition:left .12s linear,top .12s linear,transform .12s linear;will-change:transform;}
+.rider-face{width:calc(34px * var(--ride-scale,1));height:calc(34px * var(--ride-scale,1));margin-bottom:calc(-7px * var(--ride-scale,1));}
+.rider-veh svg{width:100%;}
+#lava-face{width:calc(38px * var(--ride-scale,1));}
+#lava-crash-face{width:calc(100px * var(--ride-scale,1));}
+@media(prefers-reduced-motion:reduce){#rider,#rider2{transition:none;}.rider-bob{animation:none;}}
 </style>
 </head>
 <body>
@@ -2623,6 +2631,7 @@ function placeRiderOn(el,vehId,vehKey,t,x,y,deg){
   if(!el||!G||!t)return;
   var cv=$('chart');
   var ox=(cv&&cv.offsetLeft)||0, oy=(cv&&cv.offsetTop)||0;
+  if(visualFrameOnly)return; /* animation redraws must not restart rider position transitions */
   var veh=G.lava?G.lavaVehicle:zoneTable()[G.zone].veh;
   if(veh!==G[vehKey]){G[vehKey]=veh; var ve=$(vehId); if(ve)ve.innerHTML=VEH[veh];}
   /* rattle while HIS slope is falling away under him (for the Bear: his inverse slope) */
@@ -2876,8 +2885,8 @@ function drawAvaSnow(ctx,W,H){
   var count=Math.round(26+Math.min(60,Math.abs(vel)*1100));
   ctx.save(); ctx.strokeStyle='rgba(255,255,255,0.65)'; ctx.lineCap='round';
   for(var i=0;i<count&&i<AVA_FLAKES.length;i++){var f=AVA_FLAKES[i];
-    var y=((f.y+G.tick*0.0016*f.sp)%1)*H;
-    var x=((f.x+G.tick*vel*0.004*f.sp)%1+1)%1*W;
+    var y=((f.y+smoothTick()*0.0016*f.sp)%1)*H;
+    var x=((f.x+smoothTick()*vel*0.004*f.sp)%1+1)%1*W;
     ctx.lineWidth=f.s;
     ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+vel*320*f.sp,y+3+Math.abs(vel)*36); ctx.stroke();
   }
@@ -2955,7 +2964,7 @@ function lavaThink(){
  if(hot>=100){G.lavaBurned=true;G.you.cash=0;G.you.shares=0;G.you.holdStart=-1;$('lava-crash-face').innerHTML=lavaFace('burn');$('lava-crash').classList.remove('hidden');}
 }
 function drawLavaBackdrop(ctx,W,H){
- var t=G.tick, g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#230d20');g.addColorStop(.5,'#541c1a');g.addColorStop(1,'#ff4b0d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ var t=smoothTick(), g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#230d20');g.addColorStop(.5,'#541c1a');g.addColorStop(1,'#ff4b0d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  ctx.fillStyle='#291821';ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(W*.19,H*.43);ctx.lineTo(W*.33,H*.58);ctx.lineTo(W*.64,H*.12);ctx.lineTo(W*.73,H*.12);ctx.lineTo(W,H*.72);ctx.lineTo(W,H);ctx.fill();
  ctx.strokeStyle='#ff7a19';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(W*.69,H*.13);ctx.lineTo(W*.65,H*.35);ctx.lineTo(W*.74,H*.51);ctx.lineTo(W*.6,H);ctx.stroke();
  for(var i=0;i<35;i++){var x=((i*97+t*(1+i%3))%Math.max(1,W)),y=H-((i*53+t*(1+i%4))%Math.max(1,H));ctx.fillStyle=i%2?'#ffd36b':'#ff6328';ctx.globalAlpha=.35+.3*Math.sin(i+t*.1);ctx.beginPath();ctx.arc(x,y,1+i%3,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
@@ -2967,7 +2976,7 @@ function drawBackdrop(ctx,W,H){
   var g=ctx.createLinearGradient(0,0,0,H);
   g.addColorStop(0,'#0a1c33'); g.addColorStop(0.6,'#0d2440'); g.addColorStop(1,'#0a1a2e');
   ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-  var tk=G?G.tick:0, i, sx, sy;
+  var tk=smoothTick(), i, sx, sy;
   for(i=0;i<SKY_STARS.length;i++){var st=SKY_STARS[i];
     ctx.globalAlpha=0.25+0.45*(0.5+0.5*Math.sin(tk*0.08+st.ph));
     ctx.fillStyle='#dfeaf8'; ctx.fillRect(st.x*W,st.y*H,st.s,st.s);}
@@ -3078,8 +3087,11 @@ function updateHUD(){
   updPips();
 }
 function setupCanvas(){
-  var cv=$('chart'); var dpr=window.devicePixelRatio||1;
+  var cv=$('chart'); var dpr=Math.min(2,window.devicePixelRatio||1);
   var w=cv.clientWidth||520, h=cv.clientHeight||230;
+  dpr=Math.min(dpr,Math.sqrt(3200000/Math.max(1,w*h)));
+  var uiScale=Math.max(.9,Math.min(1.7,Math.min(w/720,h/330)));
+  if(cv._uiScale!==uiScale){cv._uiScale=uiScale;$('scr-game').style.setProperty('--ride-scale',uiScale.toFixed(3));}
   if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);}
   var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
   return {ctx:ctx,w:w,h:h};
@@ -3101,8 +3113,11 @@ function drawZoneBands(ctx,W,top,bot){
   ctx.fillStyle='rgba(255,150,140,0.8)'; ctx.fillText('GREED ZONE',W-8,top+bh-4);
   ctx.fillStyle='rgba(130,230,160,0.8)'; ctx.fillText('FEAR ZONE',W-8,bot-bh+11);
 }
+var visualFrameOnly=false,visualTick=0,visualLastGame=null,visualLastTick=-1,visualTickAt=0;
+function smoothTick(){return visualFrameOnly?visualTick:(G?G.tick:0);}
 function drawChart(){
   if(!G)return;
+  if(!visualFrameOnly&&(visualLastGame!==G||visualLastTick!==G.tick)){visualLastGame=G;visualLastTick=G.tick;visualTickAt=performance.now();}
   var s=setupCanvas(), ctx=s.ctx, W=s.w, H=s.h;
   ctx.clearRect(0,0,W,H);
   drawBackdrop(ctx,W,H); /* night mountainside behind EVERY run chart (Chaos adds its terrain on top) */
@@ -4246,6 +4261,19 @@ function redrawVisibleChart(){if(G&&!$('scr-game').classList.contains('hidden'))
 window.addEventListener('resize',function(){applyRotView(); redrawVisibleChart();});
 if(typeof ResizeObserver!=='undefined'){var chartResizeObserver=new ResizeObserver(redrawVisibleChart); chartResizeObserver.observe($('chart'));}
 window.addEventListener('orientationchange',function(){applyRotView(); if(G)drawChart();});
+/* Independent display clock: no RNG, trading state or timer changes. */
+var lastVisualFrame=0;
+function animationFrame(now){
+  requestAnimationFrame(animationFrame);
+  if(!G||!G.timer||G.tapPaused||G.endDone||document.hidden||$('scr-game').classList.contains('hidden'))return;
+  if(now-lastVisualFrame<1000/30-1)return;
+  lastVisualFrame=now;
+  if(visualLastGame!==G||visualLastTick!==G.tick){visualLastGame=G;visualLastTick=G.tick;visualTickAt=now;}
+  visualTick=G.tick+Math.max(0,Math.min(.99,(now-visualTickAt)/G.lv.tickMs));
+  visualFrameOnly=true;
+  try{drawChart();}finally{visualFrameOnly=false;}
+}
+if(typeof requestAnimationFrame==='function')requestAnimationFrame(animationFrame);
 
 </script>
 </body>
