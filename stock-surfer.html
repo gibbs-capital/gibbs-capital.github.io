@@ -733,6 +733,72 @@
     #scr-game:not(.rot90) canvas#chart{height:clamp(260px,48dvh,560px);}
     #scr-game.spectate:not(.rot90) canvas#chart{height:clamp(320px,60dvh,720px);}
   }
+
+  /* Full-height game chart: reserve one narrow column for controls, not chart rows. */
+  @media (orientation:landscape){
+    
+    #scr-game.rail{grid-template-columns:minmax(0,1fr) minmax(144px,27%);grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart rsi" "chart controls" "chart news" "chart feed" "prompt prompt";gap:3px 6px;}
+    #scr-game.rail canvas#chart{height:100%;width:100%;min-height:0;}
+    #scr-game.rail #g-board{grid-area:chart;}
+    #scr-game.rail #g-thread,#scr-game.rail #g-caption{display:none;}
+    #scr-game.rail .cast{display:none;}
+    #scr-game.rail #g-news{align-self:start;max-height:100%;overflow:auto;min-height:0;}
+    #scr-game.rail #g-feed{max-height:34px;overflow:auto;}
+    #scr-game.rail #g-prompt{max-height:35%;max-height:min(110px,100%);overflow:auto;padding:4px;}
+    #scr-game.rail #g-prompt .pq{font-size:11px;margin:0 0 3px;}
+    #scr-game.rail #g-prompt .predbtn{padding:6px;font-size:12px;min-width:0;min-height:36px;}
+    #scr-game.samephone{grid-template-columns:minmax(0,1fr) minmax(152px,29%);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart p2" "chart news" "chart controls";gap:3px 6px;}
+    #scr-game.samephone canvas#chart{height:100%;width:100%;min-height:0;}
+    #scr-game.samephone #g-thread,#scr-game.samephone #g-caption,#scr-game.samephone #g-feed,#scr-game.samephone .cast{display:none;}
+    #scr-game.samephone #p2panel{align-self:start;padding:4px 6px;min-width:0;}
+    #scr-game.samephone #p2panel .hud{display:flex;flex-wrap:wrap;gap:2px;}
+    #scr-game.samephone #p2panel .who{font-size:10px;letter-spacing:0;}
+    #scr-game.samephone #p2panel .avatar{display:none;}
+    #scr-game.samephone #g-news{max-height:48px;overflow:auto;}
+    #scr-game.spectate{grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"head" "time" "news" "chart" "controls";gap:3px;}
+    #scr-game.spectate #g-thread,#scr-game.spectate #g-caption,#scr-game.spectate #g-feed,#scr-game.spectate .cast{display:none;}
+    #scr-game.spectate canvas#chart{height:100%;width:100%;min-height:0;}
+    #scr-game #g-btn,#scr-game #p2-btn{padding:5px 6px;min-height:44px;font-size:13px;line-height:1.1;border-radius:8px;}
+    #scr-game #g-controls .minibtn{padding:4px 6px;font-size:11px;min-height:32px;}
+    #scr-game .hud .price{font-size:21px;}
+    #scr-game .rsiwrap{margin:2px 0;}
+    #scr-game .rsihint{display:none;}
+    #scr-game .rsibar{height:8px;}
+    #scr-game .timerwrap{margin:2px 0;}
+
+  }
+  @media (orientation:portrait){
+    
+    #scr-game.rot90.rail{grid-template-columns:minmax(0,1fr) minmax(144px,27%);grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart rsi" "chart controls" "chart news" "chart feed" "prompt prompt";gap:3px 6px;}
+    #scr-game.rot90.rail canvas#chart{height:100%;width:100%;min-height:0;}
+    #scr-game.rot90.rail #g-board{grid-area:chart;}
+    #scr-game.rot90.rail #g-thread,#scr-game.rot90.rail #g-caption{display:none;}
+    #scr-game.rot90.rail .cast{display:none;}
+    #scr-game.rot90.rail #g-news{align-self:start;max-height:100%;overflow:auto;min-height:0;}
+    #scr-game.rot90.rail #g-feed{max-height:34px;overflow:auto;}
+    #scr-game.rot90.rail #g-prompt{max-height:35%;max-height:min(110px,100%);overflow:auto;padding:4px;}
+    #scr-game.rot90.rail #g-prompt .pq{font-size:11px;margin:0 0 3px;}
+    #scr-game.rot90.rail #g-prompt .predbtn{padding:6px;font-size:12px;min-width:0;min-height:36px;}
+    #scr-game.rot90.samephone{grid-template-columns:minmax(0,1fr) minmax(152px,29%);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart p2" "chart news" "chart controls";gap:3px 6px;}
+    #scr-game.rot90.samephone canvas#chart{height:100%;width:100%;min-height:0;}
+    #scr-game.rot90.samephone #g-thread,#scr-game.rot90.samephone #g-caption,#scr-game.rot90.samephone #g-feed,#scr-game.rot90.samephone .cast{display:none;}
+    #scr-game.rot90.samephone #p2panel{align-self:start;padding:4px 6px;min-width:0;}
+    #scr-game.rot90.samephone #p2panel .hud{display:flex;flex-wrap:wrap;gap:2px;}
+    #scr-game.rot90.samephone #p2panel .who{font-size:10px;letter-spacing:0;}
+    #scr-game.rot90.samephone #p2panel .avatar{display:none;}
+    #scr-game.rot90.samephone #g-news{max-height:48px;overflow:auto;}
+    #scr-game.rot90.spectate{grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"head" "time" "news" "chart" "controls";gap:3px;}
+    #scr-game.rot90.spectate #g-thread,#scr-game.rot90.spectate #g-caption,#scr-game.rot90.spectate #g-feed,#scr-game.rot90.spectate .cast{display:none;}
+    #scr-game.rot90.spectate canvas#chart{height:100%;width:100%;min-height:0;}
+    #scr-game.rot90 #g-btn,#scr-game.rot90 #p2-btn{padding:5px 6px;min-height:44px;font-size:13px;line-height:1.1;border-radius:8px;}
+    #scr-game.rot90 #g-controls .minibtn{padding:4px 6px;font-size:11px;min-height:32px;}
+    #scr-game.rot90 .hud .price{font-size:21px;}
+    #scr-game.rot90 .rsiwrap{margin:2px 0;}
+    #scr-game.rot90 .rsihint{display:none;}
+    #scr-game.rot90 .rsibar{height:8px;}
+    #scr-game.rot90 .timerwrap{margin:2px 0;}
+
+  }
 </style>
 </head>
 <body>
@@ -2885,7 +2951,7 @@ function drawChart(){
     for(i=0;i<data.length;i++){if(data[i]<mn)mn=data[i]; if(data[i]>mx)mx=data[i];}
     if(mx-mn<1){mx+=0.5; mn-=0.5;}
     var rg=mx-mn; mn-=rg*0.08; mx+=rg*0.08;
-    var X=function(idx){return pad+idx*(W-2*pad)/Math.max(1,data.length-1);};
+    var X=function(idx){return pad+idx*(W-2*pad)/(G.ava?149:Math.max(1,data.length-1));};
     var startTick=G.prices.length-data.length;
     var Y=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
     drawZoneBands(ctx,W,top,bot);
@@ -2964,7 +3030,7 @@ function drawChart(){
     var rg2=mx-mn; mn-=rg2*0.08; mx+=rg2*0.08;
     var Y2=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
     drawZoneBands(ctx,W,top,bot);
-    var cw=(W-2*pad)/Math.max(1,show.length);
+    var cw=(W-2*pad)/(G.ava?42:Math.max(1,show.length));
     show.forEach(function(c,idx){
       var cx=pad+idx*cw+cw/2, up=c.c>=c.o;
       ctx.strokeStyle=up?'#3ecf6f':'#ff6b5e'; ctx.fillStyle=up?'#3ecf6f':'#ff6b5e'; ctx.lineWidth=1.4;
