@@ -801,12 +801,12 @@
   }
 
   /* Compact trade controls and inset RSI footer. Keep the plot clear above it. */
-  #scr-game #g-btn,#scr-game #p2-btn{width:50%;min-width:88px;max-width:100%;justify-self:center;margin-left:auto;margin-right:auto;display:block;min-height:44px;white-space:normal;overflow-wrap:anywhere;}
+  #scr-game #g-btn,#scr-game #p2-btn{width:25%;min-width:64px;max-width:100%;justify-self:center;margin-left:auto;margin-right:auto;display:block;min-height:44px;white-space:normal;overflow-wrap:normal;font-size:11px;padding:3px 4px;line-height:1.1;}
   #scr-game.spectate #g-btn{display:none;}
   #scr-game #g-rsiwrap .rsilab span:first-child{font-size:0;}
   #scr-game #g-rsiwrap .rsilab span:first-child::after{content:"RSI";font-size:10px;}
   @media (orientation:landscape){
-    #scr-game.rail #g-rsiwrap{grid-area:chart;align-self:end;justify-self:end;width:min(220px,65%);margin:0 5px 4px;padding:3px 7px 4px;background:rgba(8,20,38,.90);border:1px solid rgba(216,178,74,.35);border-radius:7px;z-index:7;pointer-events:none;}
+    #scr-game.rail #g-rsiwrap{grid-area:chart;align-self:end;justify-self:start;width:min(220px,65%);margin:0 5px 4px;padding:3px 7px 4px;background:rgba(8,20,38,.90);border:1px solid rgba(216,178,74,.35);border-radius:7px;z-index:7;pointer-events:none;}
     #scr-game.rail{grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart controls" "chart news" "chart feed" "prompt prompt";}
     #scr-game.rail #g-rsiwrap .rsilab{font-size:9px;line-height:1.1;letter-spacing:0;gap:3px;flex-wrap:nowrap;}
     #scr-game.rail #g-rsiwrap .rsibar{height:5px;margin-top:3px;}
@@ -814,13 +814,19 @@
     #scr-game.rail #g-rsiwrap .rsihint{display:none;}
 }
   @media (orientation:portrait){
-    #scr-game.rot90.rail #g-rsiwrap{grid-area:chart;align-self:end;justify-self:end;width:min(220px,65%);margin:0 5px 4px;padding:3px 7px 4px;background:rgba(8,20,38,.90);border:1px solid rgba(216,178,74,.35);border-radius:7px;z-index:7;pointer-events:none;}
+    #scr-game.rot90.rail #g-rsiwrap{grid-area:chart;align-self:end;justify-self:start;width:min(220px,65%);margin:0 5px 4px;padding:3px 7px 4px;background:rgba(8,20,38,.90);border:1px solid rgba(216,178,74,.35);border-radius:7px;z-index:7;pointer-events:none;}
     #scr-game.rot90.rail{grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart controls" "chart news" "chart feed" "prompt prompt";}
     #scr-game.rot90.rail #g-rsiwrap .rsilab{font-size:9px;line-height:1.1;letter-spacing:0;gap:3px;flex-wrap:nowrap;}
     #scr-game.rot90.rail #g-rsiwrap .rsibar{height:5px;margin-top:3px;}
     #scr-game.rot90.rail #g-rsiwrap .rsimark{height:9px;top:-2px;width:3px;}
     #scr-game.rot90.rail #g-rsiwrap .rsihint{display:none;}
 }
+
+  /* Same compact trade control in every player mode, including forced rotation. */
+  #scr-game #g-btn,#scr-game #p2-btn{width:25%;min-width:64px;min-height:44px;font-size:11px;padding:3px 4px;line-height:1.1;overflow-wrap:normal;word-break:normal;}
+  #scr-game.rot90 #g-btn,#scr-game.rot90 #p2-btn{width:25%;min-width:64px;min-height:44px;font-size:11px;padding:3px 4px;line-height:1.1;}
+  #scr-game.samephone #g-btn,#scr-game.samephone #p2-btn{width:25%;min-width:64px;font-size:11px;padding:3px 4px;line-height:1.1;}
+  #scr-game.spectate #g-btn{display:none;}
 </style>
 </head>
 <body>
