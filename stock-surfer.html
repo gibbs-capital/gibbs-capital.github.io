@@ -618,6 +618,42 @@
     #g-cardflip .cemoji{font-size:30px;margin:2px 0;}
     #g-cardflip .cquote{margin-top:4px;}
   }
+
+  /* Chart-first: compact controls, full chart grid area, readable phone labels. */
+  #scr-game canvas#chart{display:block;width:100%;max-width:100%;box-sizing:border-box;align-self:stretch;justify-self:stretch;}
+  #scr-game #g-btn,#scr-game #p2-btn{padding:8px 12px;min-height:44px;font-size:15px;line-height:1.2;border-radius:10px;letter-spacing:0;}
+  #scr-game #p2-btn{margin-top:4px;}
+  #scr-game:not(.spectate) .price{font-size:24px;}
+  #scr-game:not(.spectate) .news{min-height:30px;padding:5px 8px;font-size:12px;margin:4px 0;}
+  #scr-game:not(.spectate) .timerwrap{height:5px;margin:4px 0;}
+  #scr-game:not(.spectate) .caption{font-size:11px;min-height:0;margin:3px 0;}
+  #scr-game:not(.spectate) .board{gap:4px;margin:4px 0;}
+  #scr-game:not(.spectate) .board .cell{padding:5px 3px;min-width:0;}
+  #scr-game:not(.spectate) .board .who,#scr-game:not(.spectate) .board .st{font-size:10px;overflow-wrap:anywhere;}
+  #scr-game:not(.spectate) .board .val{font-size:15px;}
+  #scr-game:not(.spectate) .cast .bubble{font-size:12px;line-height:1.35;}
+  #scr-game:not(.spectate) .cast{padding:6px 8px;gap:6px;margin-bottom:4px;}
+  #scr-game:not(.spectate) .cast .avatar{width:36px;height:36px;flex:0 0 36px;}
+  #scr-game:not(.spectate) .feed{font-size:12px;min-height:0;margin:3px 0;}
+  #scr-game:not(.spectate) .rsilab{font-size:10px;gap:4px;flex-wrap:wrap;}
+  #scr-game #g-controls .minibtn{padding:6px 10px;font-size:12px;min-height:36px;}
+  @media (orientation:portrait){
+    #scr-game:not(.spectate) canvas#chart{height:clamp(280px,48vh,560px);height:clamp(280px,48dvh,560px);}
+    #scr-game.duel canvas#chart{height:clamp(240px,39vh,480px);height:clamp(240px,39dvh,480px);}
+    #scr-game.spectate canvas#chart{height:clamp(350px,65vh,800px);height:clamp(350px,65dvh,800px);}
+  }
+  @media (orientation:landscape){
+    #scr-game.rail canvas#chart,#scr-game.samephone canvas#chart{height:100%;width:100%;min-height:180px;}
+    #scr-game.spectate canvas#chart{flex:1 1 0;width:100%;}
+    #scr-game.rail{row-gap:3px;column-gap:8px;}
+    #scr-game.samephone{row-gap:3px;column-gap:8px;}
+  }
+  @media (orientation:landscape) and (max-height:519px){
+    #scr-game.rail #g-board{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+    #scr-game.rail .board .val{font-size:12px;}
+    #scr-game.rail .board .who{font-size:9px;}
+    #scr-game.rail .cast .bubble{font-size:11px;}
+  }
 </style>
 </head>
 <body>
