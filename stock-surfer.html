@@ -574,6 +574,50 @@
     #scr-game.spectate #g-thread,#scr-game.spectate .cast.carrey{display:none;}
     #scr-game.spectate .news{min-height:34px;font-size:15px;}
   }
+
+  /* Responsive chart-first layout and viewport-safe reward cards. */
+  .card,.cast,.co-grid,.seg,.board,.chalbox{min-width:0;max-width:100%;}
+  .card,.cast .bubble,.co .ds,.hq-label{overflow-wrap:anywhere;}
+  .cast .bubble,.co>div,.lesson>div{min-width:0;}
+  .qrwrap svg{max-width:100%;height:auto;aspect-ratio:1;}
+  #scr-game canvas#chart{min-width:0;max-width:100%;}
+  #g-controls{flex-wrap:wrap;}
+  #scr-game #g-cardflip{
+    position:fixed;left:50%;bottom:12px;bottom:max(12px,env(safe-area-inset-bottom));
+    width:auto;max-width:calc(100vw - 24px);transform:translateX(-50%);z-index:30;
+  }
+  #g-cardflip .card3d{width:min(150px,calc(100vw - 24px));}
+  @media (orientation:portrait){
+    body:has(.wrap>#scr-game:not(.hidden)){padding-left:6px;padding-right:6px;}
+    .wrap:has(>#scr-game:not(.hidden)){max-width:760px;}
+    #scr-game canvas#chart{height:clamp(260px,40vh,420px);height:clamp(260px,40dvh,420px);}
+    #scr-game.duel canvas#chart{height:clamp(240px,34vh,380px);height:clamp(240px,34dvh,380px);}
+    #scr-game.spectate canvas#chart{height:clamp(350px,55vh,620px);height:clamp(350px,55dvh,620px);}
+    .wrap:has(>#scr-game:not(.hidden))>.backlink,
+    .wrap:has(>#scr-game:not(.hidden))>h1,
+    .wrap:has(>#scr-game:not(.hidden))>.tagline,
+    .wrap:has(>#scr-game:not(.hidden))>.cast,
+    .wrap:has(>#scr-game:not(.hidden))>.foot{display:none;}
+  }
+  @media (orientation:landscape){
+    #scr-game{overflow:auto;overscroll-behavior:contain;}
+    #scr-game.rail{grid-template-columns:minmax(0,1fr) minmax(180px,26%);}
+    #scr-game.samephone{grid-template-columns:repeat(2,minmax(0,1fr));}
+    #scr-game.rail canvas#chart,#scr-game.samephone canvas#chart{min-height:180px;}
+    #scr-game.spectate canvas#chart{min-height:220px;}
+    #scr-game #g-cardflip{left:max(12px,env(safe-area-inset-left));transform:none;}
+    #scr-game.rail .hud,#scr-game.samephone .hud{min-width:0;flex-wrap:wrap;}
+  }
+  @media (orientation:landscape) and (max-height:519px){
+    #scr-game.rail{grid-template-rows:auto auto minmax(120px,1fr) auto auto auto auto auto auto;}
+    #scr-game.rail .cast{margin:0;padding:4px 6px;}
+    #scr-game.rail .cast .bubble{max-height:40px;}
+    #scr-game.samephone{grid-template-rows:auto auto minmax(160px,1fr) auto auto auto auto auto auto auto auto;}
+    #g-cardflip .card3d{height:min(208px,calc(100vh - 24px));}
+    #g-cardflip .cface{padding:6px;}
+    #g-cardflip .cemoji{font-size:30px;margin:2px 0;}
+    #g-cardflip .cquote{margin-top:4px;}
+  }
 </style>
 </head>
 <body>
