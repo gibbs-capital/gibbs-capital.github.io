@@ -3172,6 +3172,7 @@ function liveTeardown(notifyHostLeft){
     liveToWatchers({t:'hostleft'});
   }
   var c=LIVE.conn, pr=LIVE.peer;
+  if(LIVE.endTimer)clearTimeout(LIVE.endTimer);
   LIVE=null; guestLock(false);
   try{ if(c&&c.close)c.close(); }catch(e){}
   try{ if(pr&&pr.destroy)pr.destroy(); }catch(e){}
@@ -3190,6 +3191,7 @@ function guestLock(on){
 function hostLive(){
   if(!liveAvailable()){liveStatus('Live link is not available right now \u2014 check your connection and try again.'); return;}
   if(LIVE&&LIVE.isHost&&LIVE.conn&&LIVE.conn.open){ hostRematch(); liveStatus('\uD83D\uDD01 Rematch sent on the same connection \u2014 your guest is carried in with your picks.'); return; } /* the host owns rematch: same players, host's choices */
+  liveTeardown(true);
   var code=liveCode();
   var peer=new Peer(LIVE_PREFIX+code);
   LIVE={peer:peer,conn:null,isHost:true,code:code,oppFinal:null,endWait:false,endTimer:null,role:'bull',watchers:[],started:false};
@@ -3200,10 +3202,11 @@ function hostLive(){
     /* a SPECTATE screen carries role:'watch' metadata; a second connection arriving
        while the player slot is taken can only be a watcher too -- neither may ever
        overwrite the player's connection */
-    if((conn.metadata&&conn.metadata.role==='watch')||(LIVE.conn&&LIVE.conn.open)){liveAddWatcher(conn); return;}
+    if(!LIVE||LIVE.peer!==peer){conn.close(); return;}
+    if((conn.metadata&&conn.metadata.role==='watch')||LIVE.conn){liveAddWatcher(conn); return;}
     liveAttach(conn);
   });
-  peer.on('error',function(err){hideHostQR(); liveStatus('Live link hiccup ('+(err&&err.type||'error')+'). Try hosting again.');});
+  peer.on('error',function(err){if(!LIVE||LIVE.peer!==peer)return; liveTeardown(false); $('btn-host').textContent='HOST'; liveStatus('Live link hiccup ('+(err&&err.type||'error')+'). Try hosting again.');});
 }
 /* ---------- spectate plumbing (host side): extra read-only connections that the
    host feeds with everything the players see -- start, both players' trades, both
@@ -3238,27 +3241,31 @@ function joinLiveCode(raw,fromLink){
   if(!liveAvailable()){liveStatus('Live link is not available right now \u2014 check your connection and try again.'); return;}
   var code=(''+(raw||'')).toUpperCase().replace(/[^A-Z]/g,'');
   if(code.length!==4){liveStatus(fromLink?'That join link doesn\u2019t look right \u2014 type the 4-letter code from Player 1\u2019s phone below and tap JOIN.':'Type the 4-letter code from Player 1\u2019s phone.'); return;}
+  liveTeardown(true);
   guestLock(true); /* the guest's setup controls are gone from this moment on */
   var peer=new Peer();
   LIVE={peer:peer,conn:null,isHost:false,code:code,oppFinal:null,endWait:false,endTimer:null,role:'short'};
   liveStatus('Connecting to '+code+'\u2026');
   peer.on('open',function(){
+    if(!LIVE||LIVE.peer!==peer)return;
     var conn=peer.connect(LIVE_PREFIX+code,{reliable:true});
     liveAttach(conn);
   });
-  peer.on('error',function(err){guestLock(false); liveStatus('Could not reach that game ('+(err&&err.type||'error')+'). Check the code and try again.');});
+  peer.on('error',function(err){if(!LIVE||LIVE.peer!==peer)return; liveTeardown(false); liveStatus('Could not reach that game ('+(err&&err.type||'error')+'). Check the code and try again.');});
 }
 function joinLive(){joinLiveCode($('live-input').value,false);}
 function liveAttach(conn){
   if(!LIVE)return;
   LIVE.conn=conn;
+  var session=LIVE;
+  function current(){return LIVE===session&&LIVE.conn===conn;}
   conn.on('open',function(){
-    if(!LIVE)return;
+    if(!current())return;
     if(LIVE.isHost)liveStatus('Player 2 connected! Starting the game\u2026');
     else{guestLock(true); liveStatus('Connected! Waiting for Player 1 to start the game\u2026'); conn.send({t:'hello'});}
   });
-  conn.on('data',function(m){liveOnData(m,conn);});
-  conn.on('close',function(){ if(LIVE&&!LIVE.isHost){ hostLeft(); return; } if(G&&G.mode==='live')flagFeed('\uD83D\uDCE1 Player 2 disconnected.'); liveStatus('Player 2 disconnected.');});
+  conn.on('data',function(m){if(current())liveOnData(m,conn);});
+  conn.on('close',function(){ if(!current())return; if(!LIVE.isHost){ hostLeft(); return; } LIVE.conn=null; if(G&&G.mode==='live')flagFeed('\uD83D\uDCE1 Player 2 disconnected.'); liveStatus('Player 2 disconnected.');});
 }
 /* apply a trade made on another screen to a local mirror trader, at the sender's
    price and tick. Shared by the player phones (opponent's trades) and by spectator
