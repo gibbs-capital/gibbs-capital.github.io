@@ -699,6 +699,40 @@
     #scr-game.rot90.spectate #g-thread,#scr-game.rot90.spectate .cast.carrey{display:none;}
     #scr-game.rot90.spectate .news{min-height:34px;font-size:15px;}
   }
+
+  /* Chart-first sizing on the current Avalanche build. Keep the existing landscape lock and standings overlays. */
+  .card,.cast,.co-grid,.seg,.board,.chalbox{min-width:0;max-width:100%;}
+  .card,.cast .bubble,.co .ds,.hq-label{overflow-wrap:anywhere;}
+  .cast .bubble,.lesson>div{min-width:0;}
+  .qrwrap svg{max-width:100%;height:auto;aspect-ratio:1;}
+  #scr-game canvas#chart{display:block;width:100%;min-width:0;max-width:100%;align-self:stretch;justify-self:stretch;}
+  #scr-game #g-btn,#scr-game #p2-btn{padding:8px 10px;min-height:44px;font-size:15px;line-height:1.2;border-radius:10px;}
+  #scr-game #g-controls{flex-wrap:wrap;gap:4px!important;margin-top:3px!important;}
+  #scr-game #g-controls .minibtn{padding:6px 9px;font-size:12px;min-height:36px;}
+  #scr-game #g-cardflip{width:auto;max-width:calc(100% - 24px);}
+  #scr-game .card3d{max-width:100%;}
+  #scr-game:not(.spectate) .news{min-height:28px;padding:4px 7px;font-size:12px;margin:3px 0;}
+  #scr-game:not(.spectate) .timerwrap{height:5px;margin:3px 0;}
+  #scr-game:not(.spectate) .caption,#scr-game:not(.spectate) .feed{font-size:11px;min-height:0;margin:2px 0;}
+  #scr-game:not(.spectate) .cast{padding:4px 6px;gap:5px;}
+  #scr-game:not(.spectate) .cast .bubble{font-size:11.5px;line-height:1.3;}
+  #scr-game:not(.spectate) .rsilab{font-size:10px;flex-wrap:wrap;gap:3px;}
+  #scr-game .hud{min-width:0;}
+  #scr-game .hud .price{font-size:24px;}
+  #scr-game.rot90.rail{grid-template-columns:minmax(0,1fr) minmax(164px,24%);gap:3px 8px;grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto auto;grid-template-areas:"news hud" "thread timer" "chart btn" "chart rsi" "chart controls" "caption feed" "prompt prompt" "coachW coachC";}
+  #scr-game.rot90.samephone{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto auto auto auto;}
+  #scr-game.rot90 #g-cardflip{left:12px;bottom:12px;transform:none;}
+  #scr-game.rot90 canvas#chart{height:100%;min-height:0;}
+  @media (orientation:landscape){
+    #scr-game.rail{grid-template-columns:minmax(0,1fr) minmax(164px,24%);gap:3px 8px;grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto auto;grid-template-areas:"news hud" "thread timer" "chart btn" "chart rsi" "chart controls" "caption feed" "prompt prompt" "coachW coachC";}
+    #scr-game.samephone{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto auto auto auto;}
+    #scr-game #g-cardflip{left:12px;bottom:12px;transform:none;}
+    #scr-game canvas#chart{height:100%;min-height:0;}
+  }
+  @media (orientation:portrait){
+    #scr-game:not(.rot90) canvas#chart{height:clamp(260px,48dvh,560px);}
+    #scr-game.spectate:not(.rot90) canvas#chart{height:clamp(320px,60dvh,720px);}
+  }
 </style>
 </head>
 <body>
@@ -2851,7 +2885,7 @@ function drawChart(){
     for(i=0;i<data.length;i++){if(data[i]<mn)mn=data[i]; if(data[i]>mx)mx=data[i];}
     if(mx-mn<1){mx+=0.5; mn-=0.5;}
     var rg=mx-mn; mn-=rg*0.08; mx+=rg*0.08;
-    var X=function(idx){return pad+idx*(W-2*pad)/(149);};
+    var X=function(idx){return pad+idx*(W-2*pad)/Math.max(1,data.length-1);};
     var startTick=G.prices.length-data.length;
     var Y=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
     drawZoneBands(ctx,W,top,bot);
@@ -2930,7 +2964,7 @@ function drawChart(){
     var rg2=mx-mn; mn-=rg2*0.08; mx+=rg2*0.08;
     var Y2=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
     drawZoneBands(ctx,W,top,bot);
-    var cw=(W-2*pad)/42;
+    var cw=(W-2*pad)/Math.max(1,show.length);
     show.forEach(function(c,idx){
       var cx=pad+idx*cw+cw/2, up=c.c>=c.o;
       ctx.strokeStyle=up?'#3ecf6f':'#ff6b5e'; ctx.fillStyle=up?'#3ecf6f':'#ff6b5e'; ctx.lineWidth=1.4;
@@ -3509,6 +3543,7 @@ function liveTeardown(notifyHostLeft){
     liveToWatchers({t:'hostleft'});
   }
   var c=LIVE.conn, pr=LIVE.peer;
+  if(LIVE.endTimer)clearTimeout(LIVE.endTimer);
   LIVE=null; guestLock(false);
   try{ if(c&&c.close)c.close(); }catch(e){}
   try{ if(pr&&pr.destroy)pr.destroy(); }catch(e){}
@@ -3527,6 +3562,7 @@ function guestLock(on){
 function hostLive(){
   if(!liveAvailable()){liveStatus('Live link is not available right now \u2014 check your connection and try again.'); return;}
   if(LIVE&&LIVE.isHost&&LIVE.conn&&LIVE.conn.open){ hostRematch(); liveStatus('\uD83D\uDD01 Rematch sent on the same connection \u2014 your guest is carried in with your picks.'); return; } /* the host owns rematch: same players, host's choices */
+  liveTeardown(true);
   var code=liveCode();
   var peer=new Peer(LIVE_PREFIX+code);
   LIVE={peer:peer,conn:null,isHost:true,code:code,oppFinal:null,endWait:false,endTimer:null,role:'bull',watchers:[],started:false};
@@ -3537,10 +3573,11 @@ function hostLive(){
     /* a SPECTATE screen carries role:'watch' metadata; a second connection arriving
        while the player slot is taken can only be a watcher too -- neither may ever
        overwrite the player's connection */
-    if((conn.metadata&&conn.metadata.role==='watch')||(LIVE.conn&&LIVE.conn.open)){liveAddWatcher(conn); return;}
+    if(!LIVE||LIVE.peer!==peer){conn.close(); return;}
+    if((conn.metadata&&conn.metadata.role==='watch')||LIVE.conn){liveAddWatcher(conn); return;}
     liveAttach(conn);
   });
-  peer.on('error',function(err){hideHostQR(); liveStatus('Live link hiccup ('+(err&&err.type||'error')+'). Try hosting again.');});
+  peer.on('error',function(err){if(!LIVE||LIVE.peer!==peer)return; liveTeardown(false); $('btn-host').textContent='HOST A LIVE GAME'; liveStatus('Live link hiccup ('+(err&&err.type||'error')+'). Try hosting again.');});
 }
 /* ---------- spectate plumbing (host side): extra read-only connections that the
    host feeds with everything the players see -- start, both players' trades, both
@@ -3575,27 +3612,31 @@ function joinLiveCode(raw,fromLink){
   if(!liveAvailable()){liveStatus('Live link is not available right now \u2014 check your connection and try again.'); return;}
   var code=(''+(raw||'')).toUpperCase().replace(/[^A-Z]/g,'');
   if(code.length!==4){liveStatus(fromLink?'That join link doesn\u2019t look right \u2014 type the 4-letter code from Player 1\u2019s phone below and tap JOIN.':'Type the 4-letter code from Player 1\u2019s phone.'); return;}
+  liveTeardown(true);
   guestLock(true); /* the guest's setup controls are gone from this moment on */
   var peer=new Peer();
   LIVE={peer:peer,conn:null,isHost:false,code:code,oppFinal:null,endWait:false,endTimer:null,role:'short'};
   liveStatus('Connecting to '+code+'\u2026');
   peer.on('open',function(){
+    if(!LIVE||LIVE.peer!==peer)return;
     var conn=peer.connect(LIVE_PREFIX+code,{reliable:true});
     liveAttach(conn);
   });
-  peer.on('error',function(err){guestLock(false); liveStatus('Could not reach that game ('+(err&&err.type||'error')+'). Check the code and try again.');});
+  peer.on('error',function(err){if(!LIVE||LIVE.peer!==peer)return; liveTeardown(false); liveStatus('Could not reach that game ('+(err&&err.type||'error')+'). Check the code and try again.');});
 }
 function joinLive(){joinLiveCode($('live-input').value,false);}
 function liveAttach(conn){
   if(!LIVE)return;
   LIVE.conn=conn;
+  var session=LIVE;
+  function current(){return LIVE===session&&LIVE.conn===conn;}
   conn.on('open',function(){
-    if(!LIVE)return;
+    if(!current())return;
     if(LIVE.isHost)liveStatus('Player 2 connected! Starting the game\u2026');
     else{guestLock(true); liveStatus('Connected! Waiting for Player 1 to start the game\u2026'); conn.send({t:'hello'});}
   });
-  conn.on('data',function(m){liveOnData(m,conn);});
-  conn.on('close',function(){ if(LIVE&&!LIVE.isHost){ hostLeft(); return; } if(G&&G.mode==='live')flagFeed('\uD83D\uDCE1 Player 2 disconnected.'); liveStatus('Player 2 disconnected.');});
+  conn.on('data',function(m){if(current())liveOnData(m,conn);});
+  conn.on('close',function(){ if(!current())return; if(!LIVE.isHost){ hostLeft(); return; } LIVE.conn=null; if(G&&G.mode==='live')flagFeed('\uD83D\uDCE1 Player 2 disconnected.'); liveStatus('Player 2 disconnected.');});
 }
 /* apply a trade made on another screen to a local mirror trader, at the sender's
    price and tick. Shared by the player phones (opponent's trades) and by spectator
@@ -3957,7 +3998,9 @@ renderPick();
 injectAvatars();
 show('scr-pick');
 refreshInstallHint();
-window.addEventListener('resize',function(){applyRotView(); if(G)drawChart();});
+function redrawVisibleChart(){if(G&&!$('scr-game').classList.contains('hidden'))drawChart();}
+window.addEventListener('resize',function(){applyRotView(); redrawVisibleChart();});
+if(typeof ResizeObserver!=='undefined'){var chartResizeObserver=new ResizeObserver(redrawVisibleChart); chartResizeObserver.observe($('chart'));}
 window.addEventListener('orientationchange',function(){applyRotView(); if(G)drawChart();});
 
 </script>
