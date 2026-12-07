@@ -654,6 +654,30 @@
     #scr-game.rail .board .who{font-size:9px;}
     #scr-game.rail .cast .bubble{font-size:11px;}
   }
+
+  /* Independent phone orientations: chart owns spare space; controls remain reachable. */
+  @media (orientation:portrait){
+    body:has(.wrap>#scr-game:not(.hidden)){padding:0 6px;}
+    #scr-game:not(.hidden){display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain;padding:6px 0 max(6px,env(safe-area-inset-bottom));}
+    #scr-game:not(.hidden)>*{flex-shrink:0;min-width:0;}
+    #scr-game:not(.hidden) canvas#chart{flex:1 0 240px;flex-basis:clamp(240px,38dvh,480px);height:0;min-height:240px;width:100%;}
+    #scr-game.samephone:not(.hidden) canvas#chart{flex-basis:clamp(220px,32dvh,400px);min-height:220px;}
+    #scr-game.spectate:not(.hidden) canvas#chart{flex-basis:clamp(320px,58dvh,720px);min-height:320px;}
+    #scr-game.rail>#g-btn{position:sticky;bottom:0;z-index:8;}
+    #scr-game:not(.spectate) #g-thread{height:38px;}
+  }
+  @media (orientation:landscape){
+    #scr-game.rail:not(.hidden){
+      grid-template-columns:minmax(0,1fr) minmax(164px,24%);
+      grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto auto auto;
+      grid-template-areas:"news hud" "thread timer" "chart board" "chart btn" "chart rsi" "chart controls" "caption feed" "prompt prompt" "coachW coachC";
+    }
+    #scr-game.rail:not(.hidden) canvas#chart{width:100%;height:100%;min-height:180px;}
+    #scr-game.rail #g-btn{align-self:start;}
+    #scr-game.samephone:not(.hidden){grid-template-rows:auto auto minmax(180px,1fr) auto auto auto auto auto auto auto;}
+    #scr-game.samephone:not(.hidden) canvas#chart{width:100%;height:100%;}
+    #scr-game.spectate:not(.hidden) canvas#chart{width:100%;min-height:220px;}
+  }
 </style>
 </head>
 <body>
@@ -2631,7 +2655,7 @@ function drawChart(){
     for(i=0;i<data.length;i++){if(data[i]<mn)mn=data[i]; if(data[i]>mx)mx=data[i];}
     if(mx-mn<1){mx+=0.5; mn-=0.5;}
     var rg=mx-mn; mn-=rg*0.08; mx+=rg*0.08;
-    var X=function(idx){return pad+idx*(W-2*pad)/(149);};
+    var X=function(idx){return pad+idx*(W-2*pad)/Math.max(1,data.length-1);};
     var startTick=G.prices.length-data.length;
     var Y=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
     drawZoneBands(ctx,W,top,bot);
@@ -2707,7 +2731,7 @@ function drawChart(){
     var rg2=mx-mn; mn-=rg2*0.08; mx+=rg2*0.08;
     var Y2=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
     drawZoneBands(ctx,W,top,bot);
-    var cw=(W-2*pad)/42;
+    var cw=(W-2*pad)/Math.max(1,show.length);
     show.forEach(function(c,idx){
       var cx=pad+idx*cw+cw/2, up=c.c>=c.o;
       ctx.strokeStyle=up?'#3ecf6f':'#ff6b5e'; ctx.fillStyle=up?'#3ecf6f':'#ff6b5e'; ctx.lineWidth=1.4;
@@ -3698,7 +3722,12 @@ renderPick();
 injectAvatars();
 show('scr-pick');
 refreshInstallHint();
-window.addEventListener('resize',function(){if(G)drawChart();});
+function redrawVisibleChart(){if(G&&!$('scr-game').classList.contains('hidden'))drawChart();}
+window.addEventListener('resize',redrawVisibleChart);
+if(typeof ResizeObserver!=='undefined'){
+  var chartResizeObserver=new ResizeObserver(redrawVisibleChart);
+  chartResizeObserver.observe($('chart'));
+}
 
 </script>
 </body>
