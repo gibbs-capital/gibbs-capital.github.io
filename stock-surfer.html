@@ -863,6 +863,19 @@
     #scr-game.rot90 #g-feed{font-size:10px;}
     #scr-game.rot90.rail #g-rsiwrap{justify-self:start;width:min(180px,55%);}
 }
+
+  /* Same-phone duel: one shared full-width chart with controls inside its corners. */
+  #scr-game.samephone:not(.hidden),#scr-game.rot90.samephone:not(.hidden){
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;
+    grid-template-areas:"hud" "timer" "chart" "news" "controls";gap:3px;
+  }
+  #scr-game.samephone canvas#chart,#scr-game.rot90.samephone canvas#chart{grid-area:chart;width:100%;height:100%;min-height:0;}
+  #scr-game.samephone>#g-btn,#scr-game.rot90.samephone>#g-btn{grid-area:chart;align-self:end;justify-self:start;margin:0 0 6px 6px;z-index:12;width:76px;min-width:0;min-height:44px;padding:3px 4px;font-size:11px;line-height:1.15;}
+  #scr-game.samephone>#p2panel,#scr-game.rot90.samephone>#p2panel{grid-area:chart;align-self:end;justify-self:end;z-index:12;width:auto;max-width:42%;margin:0 6px 6px 0;padding:0;transform:none;background:transparent;border:0;pointer-events:none;}
+  #scr-game.samephone #p2panel .hud,#scr-game.samephone #p2-st{display:none;}
+  #scr-game.samephone #p2-btn,#scr-game.rot90.samephone #p2-btn{width:76px;min-width:0;min-height:44px;padding:3px 4px;font-size:11px;line-height:1.15;margin:0;pointer-events:auto;}
+  #scr-game.samephone #g-controls{justify-content:center;}
+  #scr-game.samephone #g-caption,#scr-game.samephone #g-thread,#scr-game.samephone #g-feed,#scr-game.samephone .cast{display:none;}
 </style>
 </head>
 <body>
@@ -2996,7 +3009,7 @@ function drawChart(){
   var s=setupCanvas(), ctx=s.ctx, W=s.w, H=s.h;
   ctx.clearRect(0,0,W,H);
   drawBackdrop(ctx,W,H); /* night mountainside behind EVERY run chart (Chaos adds its terrain on top) */
-  var pad=6, top=chartStripOn()?42:10, bot=Math.max(top+1,H-(G.mode==='solo'&&chartStripOn()?35:16)); /* landscape: the plot starts below the standings chip strip that overlays the chart's top edge */
+  var pad=6, top=chartStripOn()?42:10, bot=Math.max(top+1,H-(G.mode==='duel'?58:G.mode==='solo'&&chartStripOn()?35:16)); /* landscape: the plot starts below the standings chip strip that overlays the chart's top edge */
   var i, mn=Infinity, mx=-Infinity;
   var flags=[];
   function collectFlags(t,letter,color,who){
@@ -3063,7 +3076,7 @@ function drawChart(){
       ctx.closePath(); ctx.fill();
       ctx.font='900 9px sans-serif'; ctx.textAlign='center'; ctx.fillText(f.letter,x,f.type==='buy'?y-16:y+24);
     });
-    if(G.ava)drawAvaSnow(ctx,W,H);
+    if(G.ava||(G.mode==='duel'&&G.ride))drawAvaSnow(ctx,W,H);
     if(G.ride){
       G.headXY={x:X(data.length-1),y:Y(data[data.length-1])};
       drawZoneChip(ctx);
@@ -3132,7 +3145,7 @@ function drawChart(){
       if(G.mode!=='solo')drawOneRide(ctx,otherTrader(),true,ptCandle);
       if(G.ava){var ptAvaC=function(tk){var ciA=Math.floor(tk/6)-(all.length-show.length); if(ciA<0||ciA>=show.length)return null; var vC=G.prices[tk]; if(vC===undefined)return null; return {x:pad+ciA*cw+cw/2,y:Y2(vC)};}; drawAvaLayer(ctx,top,bot,ptAvaC);}
     }
-    if(G.ava)drawAvaSnow(ctx,W,H);
+    if(G.ava||(G.mode==='duel'&&G.ride))drawAvaSnow(ctx,W,H);
     var baseTick=G.tick-show.length*6+ (G.curCandle?0:0);
     flags.forEach(function(f){
       var ci=Math.floor((f.tick-(G.tick-all.length*6))/6)+show.length- (all.length-show.length) ;
