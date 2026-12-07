@@ -910,6 +910,16 @@
     width:100%;height:44px;min-width:0;min-height:44px;box-sizing:border-box;touch-action:manipulation;
   }
   #scr-game.samephone #g-paused.show{z-index:50;}
+
+.lava-choice{display:block;width:100%;text-align:left;padding:10px;margin:6px 0;background:#301d24;color:#fff0d2;border:1px solid #98542e;border-radius:9px;font:inherit;}
+.lava-choice b,.lava-choice span{display:block}.lava-choice span{font-size:12px;margin-top:3px}.lava-choice.sel{border:2px solid #ffd16b;background:#573021}
+#lava-meter{grid-area:chart;align-self:start;justify-self:end;display:flex;gap:5px;align-items:center;background:#25151bea;border:1px solid #f38643;border-radius:10px;padding:4px 7px;margin:47px 7px 0 0;z-index:10;pointer-events:none;max-width:48%}
+#lava-face{width:38px;flex:none}#lava-face svg,#lava-crash-face svg{width:100%;display:block}.lava-readout{font-size:10px;color:#ffe2b0;min-width:0}.lava-track{height:6px;background:#4d2a24;border-radius:8px;overflow:hidden;margin:3px 0}#lava-heat{height:100%;background:linear-gradient(90deg,#f4b746,#ff3b17);transition:width .12s linear}
+#lava-crash{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#240d11d9;color:#ffbc65;text-align:center;gap:8px;pointer-events:none}#lava-crash-face{width:100px;animation:lavaSoot .4s ease-in-out infinite alternate}#lava-crash strong{font-size:30px}#lava-crash span{font-size:13px}
+#lava-meter.hidden,#lava-crash.hidden,#lava-select.hidden{display:none!important}
+#scr-game.lava-erupt #chart{animation:lavaShake .2s linear infinite}#scr-game.lava-erupt #lava-face{animation:lavaSoot .3s ease-in-out infinite alternate}
+@keyframes lavaShake{0%,100%{filter:brightness(1.05)}50%{filter:brightness(1.3)}}@keyframes lavaSoot{from{transform:rotate(-5deg) scale(.96)}to{transform:rotate(5deg) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){#scr-game.lava-erupt #chart,#scr-game.lava-erupt #lava-face,#lava-crash-face{animation:none}}
 </style>
 </head>
 <body>
@@ -1012,6 +1022,7 @@
       <p id="br-mode" style="color:var(--muted);font-size:13px;margin:10px 0 0"></p>
       <div class="rolebox" id="br-roles" style="display:none"></div>
     </div>
+    <div class="card hidden" id="lava-select"><h2>🌋 Choose your investment vehicle</h2><p>These fictional business profiles turn investing rules into heat protection. Which business would you rather own?</p><div id="lava-choices"></div><p id="lava-choice-note" aria-live="polite"></p></div>
     <button class="bigbtn" id="btn-start">START &mdash; $1,000 ON THE LINE</button>
     <button class="bigbtn ghost" id="btn-back">&#8249; BACK</button>
   </section>
@@ -1062,6 +1073,7 @@
     <div id="rider" class="hidden"><div class="rider-bob"><div class="rider-face" id="rider-face"></div><div class="rider-veh" id="rider-veh"></div></div></div>
     <div id="rider2" class="hidden"><div class="rider-bob"><div class="rider-face" id="rider2-face"></div><div class="rider-veh" id="rider2-veh"></div></div></div>
     <div id="g-slidecap"></div>
+    <div id="lava-meter" class="hidden"><div id="lava-face"></div><div class="lava-readout"><div id="lava-status">COOL</div><div class="lava-track"><div id="lava-heat"></div></div><div id="lava-seconds"></div></div></div><div id="lava-crash" class="hidden"><div id="lava-crash-face"></div><strong>BURNED OUT!</strong><span>$0 — your ride overheated.</span></div>
     <div id="g-rotate-hint"><span>&#128260; Chaos Mode loves it sideways &mdash; turn your phone for the full mountain.</span><button id="g-rotate-x" aria-label="Dismiss">&times;</button></div>
   </section>
 
@@ -1197,7 +1209,8 @@ var LEVELS=[
     engine numbers (same tick, length, volatility, fake-headline rate) wearing the
     mountainside skin with the trailing rider and slide events. Solo only; always
     open (it is not part of the easy->hard unlock chain). */
- {id:'chaos',name:'\uD83C\uDF0B Chaos',sub:'wild ride + the mountain',tickMs:110,secs:95,volMult:1.45,warn:false,fake:0.25,alwaysOpen:true}
+ {id:'chaos',name:'\uD83C\uDF0B Chaos',sub:'wild ride + the mountain',tickMs:110,secs:95,volMult:1.45,warn:false,fake:0.25,alwaysOpen:true},
+ {id:'lava',name:'🌋 Lava',sub:'choose your ride • escape the heat',tickMs:120,secs:85,volMult:1.25,warn:false,fake:0.12,alwaysOpen:true}
 ];
 /* v8 duel fairness (DUEL MODES ONLY; solo keeps each company's real character):
    drift is neutralized at the source (fair-coin news, Lemonade's wave centered,
@@ -1588,7 +1601,7 @@ var GAME_URL='https://gibbs-capital.github.io/stock-surfer.html';
 var SEED_OVERRIDE=null;
 
 /* ---------- selection state ---------- */
-var sel={co:0,lv:0,chart:'line'};
+var sel={co:0,lv:0,chart:'line',lavaVehicle:null};
 var pickEnter=true; /* arms the company cards' staggered entrance for the next renderPick (once per pick-screen show) */
 
 function show(id){
@@ -1758,11 +1771,13 @@ function startRun(mode){
   else if(SEED_OVERRIDE!==null){seed=SEED_OVERRIDE; SEED_OVERRIDE=null;}
   else seed=(Date.now()%2000000000)+Math.floor(Math.random()*99991)+7;
   if(LEVELS[lvIdx]&&LEVELS[lvIdx].retired)lvIdx=1; /* Extreme is retired: any path still carrying it (an old live/spectate start message, a forced selection) lands on Hard -- no Extreme run can ever start */
-  if(mode!=='solo'&&LEVELS[lvIdx]&&LEVELS[lvIdx].id==='chaos')lvIdx=1; /* Chaos is solo-only: duel/live/spectate entry points fall back to Hard */
+  if(mode!=='solo'&&LEVELS[lvIdx]&&['chaos','lava'].indexOf(LEVELS[lvIdx].id)>=0)lvIdx=1; /* Chaos is solo-only: duel/live/spectate entry points fall back to Hard */
   var lv=LEVELS[lvIdx], co=COMPANIES[coIdx];
   var isChaos=(mode==='solo'&&lv.id==='chaos');
   var isAva=(mode==='solo'&&lv.id==='hard');
-  var rideOn=(mode==='solo'&&(lv.id==='chaos'||lv.id==='easy'||lv.id==='hard'))||(mode!=='solo'&&lv.id==='easy'); /* AVALANCHE (Phase 4): the ride now belongs to Easy, Chaos AND Avalanche (solo lv 1 -- it was rider-free as Hard); duel/live riders stay Easy-only, exactly the gating duels already had. */
+  var isLava=(mode==='solo'&&lv.id==='lava');
+  if(isLava&&!LAVA_VEHICLES[sel.lavaVehicle]){renderBrief('solo');return;}
+  var rideOn=(mode==='solo'&&(lv.id==='chaos'||lv.id==='easy'||lv.id==='hard'||lv.id==='lava'))||(mode!=='solo'&&lv.id==='easy'); /* AVALANCHE (Phase 4): the ride now belongs to Easy, Chaos AND Avalanche (solo lv 1 -- it was rider-free as Hard); duel/live riders stay Easy-only, exactly the gating duels already had. */
   var totalTicks=Math.round(lv.secs*1000/lv.tickMs);
   var randFn=mulberry32(seed);
   var startPrice=60+randFn()*50;
@@ -1786,6 +1801,7 @@ function startRun(mode){
      predAsked:0, predGreed:false, predFear:false, predShowing:false, predKind:null, predPending:null, predReact:null, predLastTick:-1000000, predPrevRsi:null, predRot:0,
      slideKind:null, slideUntil:0, slideCoolUntil:0, slideCount:0, headXY:null,
      newCards:[], skepticUntil:0, tinaBeat:false, tinaBoss:(mode==='solo'&&(lvIdx===1||lv.id==='chaos'))};
+  G.lava=isLava; G.lavaVehicle=isLava?sel.lavaVehicle:null; G.lavaHeat=0; G.lavaBurned=false; G.lavaNext=Math.round(9000/lv.tickMs); G.lavaWarn=0; G.lavaBlast=0; G.lavaEscapes=0; G.lavaEruptions=0; G.lavaFace=''; if(isLava)G.zone='lava';
   G.visRand=mulberry32(((seed||1)^0x5f3759df)>>>0); /* AVALANCHE cosmetic stream: coin/snow timing never touches G.rand */
   G.prices.push(G.price);
   if(mode==='duel'){G.p2.side='short'; G.p2.name='Player 2 \u00B7 THE SHORT';}
@@ -1829,6 +1845,8 @@ function startRun(mode){
   $('scr-game').classList.toggle('duel',mode==='duel'||mode==='live');
   $('scr-game').classList.toggle('spectate',mode==='spectate');
   $('scr-game').classList.toggle('chaos',isChaos);
+  $('scr-game').classList.toggle('lava',isLava);
+  $('lava-meter').classList.toggle('hidden',!isLava); $('lava-crash').classList.add('hidden'); $('scr-game').classList.remove('lava-erupt');
   $('scr-game').classList.toggle('ride',rideOn);
   /* LANDSCAPE PASS: solo + live + chaos get the side-rail grid on wide screens;
      the same-phone duel gets its own left/right split class. Portrait is untouched. */
@@ -1954,9 +1972,9 @@ function tick(){
   if(G.voiceCool>0)G.voiceCool--;
   if(G.critHold>0)G.critHold--;
   if(G.critQueued&&!G.critShowing&&!G.predShowing&&Date.now()>=(G.critFreeUntil||0)){var qc=G.critQueued; G.critQueued=null; fireCrit(qc);}
-  raidThink(); tauntThink(); holdThink();
+  raidThink(); tauntThink(); if(!G.lava)holdThink();
   if(G.mode==='solo')cardThink();
-  if(G.ride){chaosZoneThink(); if(G.ava){avaSlideThink(); avaThink();} else chaosSlideThink();}
+  if(G.lava){lavaThink(); if(G.lavaBurned){updateHUD(); drawChart(); stopTimer(); var dead=G; setTimeout(function(){if(G===dead&&!G.endDone)endRun();},1800);return;}} else if(G.ride){chaosZoneThink(); if(G.ava){avaSlideThink(); avaThink();} else chaosSlideThink();}
   coachThink(); carreyThink();
   updateHUD();
   drawChart();
@@ -1984,16 +2002,16 @@ function feedCandle(openP,closeP,pct){
     if(mid>c.h)c.h=mid;
     if(mid<c.l)c.l=mid;
   }
-  c.c=closeP; c.n++;
+  c.h=Math.max(c.h,openP,closeP); c.l=Math.min(c.l,openP,closeP); c.c=closeP; c.n++;
   if(c.n>=(G.real?5:6)){G.candles.push(c); G.curCandle=null; updateCaption();}
 }
 function candleRead(c){
   var range=c.h-c.l; if(range<=0)return 'a flat line — nobody won that round.';
   var body=Math.abs(c.c-c.o), up=c.c>=c.o;
   var topWick=c.h-Math.max(c.o,c.c), botWick=Math.min(c.o,c.c)-c.l;
-  if(body<range*0.12)return 'a DOJI — buyers and sellers tied. The next candle decides.';
-  if(botWick>range*0.5&&body<range*0.35)return 'a HAMMER — sellers pushed it way down, buyers fought back. Often a bottom.';
-  if(topWick>range*0.5&&body<range*0.35)return 'a LONG TOP WICK — buyers pushed it way up, sellers shoved it back. Often a top.';
+  if(botWick>range*0.5&&botWick>2*body&&botWick>1.6*topWick)return 'LONG LOWER WICK — buyers rejected lower prices. Wait for confirmation.';
+  if(topWick>range*0.5&&topWick>2*body&&topWick>1.6*botWick)return 'LONG UPPER WICK — sellers rejected higher prices. Wait for confirmation.';
+  if(body<range*0.12)return 'a DOJI — open and close nearly equal; direction is uncertain.';
   if(body>range*0.7)return up?'a BIG GREEN candle — buyers won that round, big.':'a BIG RED candle — sellers won that round, big.';
   return up?'a green candle — buyers won, but not by a mile.':'a red candle — sellers won, but not by a mile.';
 }
@@ -2360,7 +2378,9 @@ function playerTrade(){
   if(G.tapPaused)return; /* no trade may execute into a frozen tick */
   if(G.skepticUntil)G.skepticUntil=0; /* touching the button while the lie is live spends the NEWS SKEPTIC card */
   var you=G.you;
+  if(G.lava&&G.lavaBurned)return;
   var wasIn=you.shares>0;
+  if(G.lava&&wasIn&&G.lavaWarn){G.lavaEscapes++;}
   if(isShortTrader(you)){
     var wasShort=you.shortShares>0;
     if(!wasShort){if(doShort(you,G.price)){G.carreyEvent='youbuy'; flagFeed('You SHORTED at '+money(G.price)+' \u2014 you make money if the price FALLS. Cover before it climbs too far!'); shortPraiseHook('entry',null,you);}}
@@ -2519,6 +2539,10 @@ var VEH={
  tractor:'<svg viewBox="0 0 84 48"><rect x="30" y="4" width="4" height="12" rx="2" fill="#5b6670"/><path d="M12 30 L20 14 H44 L50 24 L58 24 V32 H52" fill="#3e9e4f"/><rect x="20" y="6" width="16" height="12" rx="2" fill="#2f7d3e"/><rect x="23" y="8.5" width="10" height="7" rx="1" fill="#bfe3ef"/><rect x="46" y="16" width="14" height="8" rx="2" fill="#357f43"/><circle cx="58" cy="34" r="12" fill="#22262b"/><circle cx="58" cy="34" r="5.5" fill="#d8b24a"/><circle cx="18" cy="38" r="8" fill="#22262b"/><circle cx="18" cy="38" r="3.5" fill="#d8b24a"/></svg>',
  boat:'<svg viewBox="0 0 84 46"><path d="M40 4 V24" stroke="#8a5a3b" stroke-width="3"/><polygon points="43,5 43,23 62,23" fill="#f5f0e1"/><polygon points="37,9 37,23 24,23" fill="#d8b24a"/><path d="M6 26 H78 L68 42 H18 Z" fill="#b03a2e"/><rect x="6" y="24" width="72" height="4" rx="2" fill="#8a2a20"/><path d="M14 45 q6-3 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#7ec3ee" stroke-width="2.5" stroke-linecap="round"/></svg>'
 };
+
+VEH.rocket='<svg viewBox="0 0 84 44"><path d="M5 23L24 16L24 30Z" fill="#ff9b20"/><path d="M20 13H58L79 23L58 33H20Z" fill="#c7d2e0" stroke="#ff5f38" stroke-width="2"/><circle cx="57" cy="23" r="7" fill="#4bbcf1"/></svg>';
+VEH.buggy='<svg viewBox="0 0 84 44"><path d="M8 28L17 15H39L47 7H61L73 28Z" fill="#ffb33f"/><circle cx="20" cy="33" r="10" fill="#292529"/><circle cx="64" cy="33" r="10" fill="#292529"/></svg>';
+VEH.shield='<svg viewBox="0 0 84 44"><rect x="5" y="24" width="74" height="17" rx="8" fill="#26272a" stroke="#9da7af" stroke-width="2"/><path d="M12 24L19 13H37L42 4H60L72 24Z" fill="#89959c" stroke="#e4c278" stroke-width="2"/><rect x="43" y="8" width="13" height="10" rx="2" fill="#65c8df"/></svg>';
 /* AVALANCHE (Phase 4, Caleb 2026-12-06): Hard re-themed as Chaos's snow sibling.
    Same level seat (index 1), same engine parameters -- the layer is ride + zones +
    coins + events, and it consumes NO seeded draws (visuals run on G.visRand and
@@ -2532,7 +2556,7 @@ function chaosZone(){
   var p=G.tick/G.totalTicks;
   return p<0.4?'snow':(p<0.7?'mud':'water');
 }
-function zoneTable(){return (G&&G.ava)?AVA_ZONES:CHAOS_ZONES;}
+function zoneTable(){return (G&&G.lava)?LAVA_ZONES:(G&&G.ava)?AVA_ZONES:CHAOS_ZONES;}
 function zoneKey(){
   if(!G)return 'snow';
   if(G.ava){var p=G.totalTicks>0?G.tick/G.totalTicks:0; return p<0.4?'frost':(p<0.7?'blizzard':'whiteout');}
@@ -2599,7 +2623,7 @@ function placeRiderOn(el,vehId,vehKey,t,x,y,deg){
   if(!el||!G||!t)return;
   var cv=$('chart');
   var ox=(cv&&cv.offsetLeft)||0, oy=(cv&&cv.offsetTop)||0;
-  var veh=zoneTable()[G.zone].veh;
+  var veh=G.lava?G.lavaVehicle:zoneTable()[G.zone].veh;
   if(veh!==G[vehKey]){G[vehKey]=veh; var ve=$(vehId); if(ve)ve.innerHTML=VEH[veh];}
   /* rattle while HIS slope is falling away under him (for the Bear: his inverse slope) */
   var rt=riderTickFor(t);
@@ -2901,7 +2925,45 @@ var SKY_STARS=(function(){
 })();
 var SKY_FAR=[[0,300],[90,225],[180,285],[270,195],[360,268],[450,215],[540,282],[630,205],[720,272],[810,222],[900,286]];
 var SKY_NEAR=[[0,372],[110,300],[220,356],[330,288],[440,350],[560,296],[680,358],[790,306],[900,362]];
+
+var LAVA_VEHICLES={
+ rocket:{name:'Hype Rocket',icon:'🚀',seconds:8,profile:'No earned profit • viral hype • unproven demand',lesson:'A hot story without profits has little protection.'},
+ buggy:{name:'Growth Buggy',icon:'🏎️',seconds:14,profile:'Profitable • growing sales • 40× earned profits',lesson:'Even a good business can be risky at a very high price.'},
+ shield:{name:'Moat Crawler',icon:'🛡️',seconds:22,profile:'Consistent profit • repeat customers • 12× earned profits',lesson:'Proven earnings, loyal customers and a reasonable price can provide a margin of safety. Still check debt and business risks.'}
+};
+var LAVA_ZONES={lava:{veh:'shield',label:'LAVA',tint:'rgba(222,65,12,.34)'}};
+function renderLavaVehicles(){
+ var root=$('lava-choices');root.innerHTML='';$('btn-start').disabled=true;$('lava-choice-note').textContent='Choose a ride to reveal its protection.';
+ Object.keys(LAVA_VEHICLES).forEach(function(k){var v=LAVA_VEHICLES[k],b=document.createElement('button');b.className='lava-choice';b.innerHTML='<b>'+v.icon+' '+v.name+'</b><span>'+v.profile+'</span>';b.onclick=function(){sel.lavaVehicle=k;Array.from(root.children).forEach(function(x){x.classList.toggle('sel',x===b);});$('lava-choice-note').textContent=v.lesson+' Heat capacity: '+v.seconds+' seconds from cold (without eruptions).';$('btn-start').disabled=false;};root.appendChild(b);});
+}
+function lavaFace(m){
+ var eyes=m==='burn'?'<path d="M20 29l7 7m0-7l-7 7m17-7l7 7m0-7l-7 7" stroke="#302820" stroke-width="2.5"/>':m==='panic'?'<ellipse cx="23" cy="33" rx="5" ry="7" fill="white"/><ellipse cx="41" cy="33" rx="5" ry="7" fill="white"/><circle cx="23" cy="34" r="2"/><circle cx="41" cy="34" r="2"/>':'<circle cx="23" cy="33" r="2.8"/><circle cx="41" cy="33" r="2.8"/>';
+ var mouth=m==='cool'?'<path d="M22 42Q32 54 42 42" fill="white" stroke="#633724" stroke-width="2"/>':m==='warm'?'<path d="M25 46Q32 39 39 46" fill="none" stroke="#633724" stroke-width="2.5"/>':m==='panic'?'<ellipse cx="32" cy="46" rx="6" ry="8" fill="#59281e"/>':'<path d="M23 46q9-4 18 0" stroke="#302820" stroke-width="3" fill="none"/>';
+ return '<svg viewBox="0 0 64 64"><circle cx="32" cy="33" r="27" fill="'+(m==='burn'?'#78706a':m==='panic'?'#ff9e78':'#f2c79b')+'"/><path d="M8 23Q16 0 49 5L57 24Z" fill="#143f68"/><path d="M8 23H56" stroke="#d8b24a" stroke-width="5"/>'+eyes+mouth+(m==='burn'?'<circle cx="13" cy="40" r="5" fill="#423a36"/><circle cx="48" cy="48" r="6" fill="#423a36"/>':m==='warm'?'<path d="M49 26q8 9 0 13q-8-4 0-13" fill="#7edfff"/>':'')+'</svg>';
+}
+function lavaThink(){
+ var dt=G.lv.tickMs/1000,v=LAVA_VEHICLES[G.lavaVehicle],inStock=G.you.shares>0;
+ G.lavaHeat=clamp(G.lavaHeat+(inStock?100*dt/v.seconds:-18*dt),0,100);
+ if(!G.lavaWarn&&G.tick>=G.lavaNext){G.lavaWarn=G.tick+Math.round(2500/G.lv.tickMs);$('g-news').textContent='⚠ ERUPTION INCOMING — take shelter in cash!';}
+ if(G.lavaWarn&&G.tick>=G.lavaWarn){G.lavaWarn=0;G.lavaEruptions++;G.lavaBlast=G.tick+Math.round(2000/G.lv.tickMs);G.lavaNext=G.tick+Math.round((9+G.visRand()*5)*1000/G.lv.tickMs);if(inStock)G.lavaHeat=clamp(G.lavaHeat+24,0,100);$('g-news').textContent='🌋 ERUPTION! '+(inStock?'Your vehicle took a heat hit.':'Safe in cash!');}
+ var hot=G.lavaHeat, mood=hot>=100?'burn':G.lavaWarn||hot>=75?'panic':hot>=40?'warm':'cool';
+ $('scr-game').classList.toggle('lava-erupt',G.lavaBlast>G.tick);
+ $('lava-heat').style.width=hot+'%';
+ $('lava-status').textContent=(G.lavaWarn?'ERUPTION WARNING':hot>=75?'CRITICAL HEAT':inStock?'RIDING':'COOLING IN CASH')+' · '+Math.round(hot)+'%';
+ $('lava-seconds').textContent=v.name+' · '+Math.max(0,(100-hot)*v.seconds/100).toFixed(1)+'s heat reserve';
+ if(G.lavaFace!==mood){G.lavaFace=mood;$('lava-face').innerHTML=lavaFace(mood);$('rider-face').innerHTML=lavaFace(mood);}
+ if(hot>=100){G.lavaBurned=true;G.you.cash=0;G.you.shares=0;G.you.holdStart=-1;$('lava-crash-face').innerHTML=lavaFace('burn');$('lava-crash').classList.remove('hidden');}
+}
+function drawLavaBackdrop(ctx,W,H){
+ var t=G.tick, g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#230d20');g.addColorStop(.5,'#541c1a');g.addColorStop(1,'#ff4b0d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#291821';ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(W*.19,H*.43);ctx.lineTo(W*.33,H*.58);ctx.lineTo(W*.64,H*.12);ctx.lineTo(W*.73,H*.12);ctx.lineTo(W,H*.72);ctx.lineTo(W,H);ctx.fill();
+ ctx.strokeStyle='#ff7a19';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(W*.69,H*.13);ctx.lineTo(W*.65,H*.35);ctx.lineTo(W*.74,H*.51);ctx.lineTo(W*.6,H);ctx.stroke();
+ for(var i=0;i<35;i++){var x=((i*97+t*(1+i%3))%Math.max(1,W)),y=H-((i*53+t*(1+i%4))%Math.max(1,H));ctx.fillStyle=i%2?'#ffd36b':'#ff6328';ctx.globalAlpha=.35+.3*Math.sin(i+t*.1);ctx.beginPath();ctx.arc(x,y,1+i%3,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
+ if(G.lavaBlast>t){var age=1-(G.lavaBlast-t)*G.lv.tickMs/2000;for(var j=0;j<28;j++){var a=(j/28)*Math.PI*2,rad=age*(60+j%6*25);var px=W*.69+Math.cos(a)*rad,py=H*.18+Math.sin(a)*rad+age*age*H*.45;ctx.fillStyle=j%3===0?'#fff1a0':'#ff591b';ctx.beginPath();ctx.arc(px,py,2+j%4,0,Math.PI*2);ctx.fill();}}
+}
+
 function drawBackdrop(ctx,W,H){
+  if(G&&G.lava){drawLavaBackdrop(ctx,W,H);return;}
   var g=ctx.createLinearGradient(0,0,0,H);
   g.addColorStop(0,'#0a1c33'); g.addColorStop(0.6,'#0d2440'); g.addColorStop(1,'#0a1a2e');
   ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
@@ -2929,6 +2991,7 @@ function drawBackdrop(ctx,W,H){
   }
 }
 function drawZoneChip(ctx){
+  if(G.lava)return;
   var z=zoneTable()[G.zone], label=z.label;
   var zy=chartStripOn()?44:8; /* in landscape the chip drops below the standings strip */
   ctx.save();
@@ -3144,7 +3207,7 @@ function drawChart(){
     var cw=(W-2*pad)/(G.ava?42:Math.max(1,show.length));
     show.forEach(function(c,idx){
       var cx=pad+idx*cw+cw/2, up=c.c>=c.o;
-      ctx.strokeStyle=up?'#3ecf6f':'#ff6b5e'; ctx.fillStyle=up?'#3ecf6f':'#ff6b5e'; ctx.lineWidth=1.4;
+      ctx.strokeStyle=up?'#3ecf6f':'#ff6b5e'; ctx.fillStyle=up?'#3ecf6f':'#ff6b5e'; ctx.lineWidth=1.8;
       ctx.beginPath(); ctx.moveTo(cx,Y2(c.h)); ctx.lineTo(cx,Y2(c.l)); ctx.stroke();
       var yO=Y2(c.o), yC=Y2(c.c);
       var bh=Math.max(2,Math.abs(yC-yO));
@@ -3393,9 +3456,10 @@ function endRun(){
   cardFisherCheck(); /* BOTTOM FISHER is judged now, on the run's final low */
   var cleared=youV>1000;
   title=cleared?'YOU CLEARED IT!':'SO CLOSE — RUN IT AGAIN';
-  lines.push('<p class="storyline">\u23F3 Hold bonuses: <b>+$'+G.you.holdBonus+'</b> \u2014 you completed '+G.you.holdQuarters+' full quarter'+(G.you.holdQuarters===1?'':'s')+' of holding this run. Every full quarter of the run you hold pays +$10, up to 4 per hold \u2014 patience is a paycheck.</p>');
+  if(!G.lava)lines.push('<p class="storyline">\u23F3 Hold bonuses: <b>+$'+G.you.holdBonus+'</b> \u2014 you completed '+G.you.holdQuarters+' full quarter'+(G.you.holdQuarters===1?'':'s')+' of holding this run. Every full quarter of the run you hold pays +$10, up to 4 per hold \u2014 patience is a paycheck.</p>');
   if(G.you.perfects>0)lines.push('<p class="storyline">\u2B50 Perfect sells: <b>'+G.you.perfects+'</b> — you sold right at the top. That\u2019s the skill.</p>');
   if(G.you.fearWins>0)lines.push('<p class="storyline">\uD83D\uDE0E Bought the fear: <b>'+G.you.fearWins+'</b> \u2014 you bought when everyone was scared and sold for a profit. That is the habit this whole game exists to build.</p>');
+  if(G.lava){title=G.lavaBurned?'BURNED OUT — GAME OVER':(youV>1000?'LAVA SURVIVOR!':'BACK TO SOLID GROUND');lines.push('<p class="storyline">🌋 Eruptions: '+G.lavaEruptions+' · warning exits: '+G.lavaEscapes+' · vehicle: '+LAVA_VEHICLES[G.lavaVehicle].name+'. This is a fictional hazard, not a real holding-period rule. A sound business can be worth holding for years.</p>');}
   if(G.ava)G.avaComposure=!!(G.avaHit&&(G.avaRecovered||G.avaCoins>0));
   if(G.avaOutruns>0)lines.push('<p class="storyline">\uD83C\uDFC2 <b>Outran the avalanche: '+G.avaOutruns+'</b> \u2014 you sold before the wall arrived, +$15 each time.</p>');
   if(G.ava&&G.avaCoins>0)lines.push('<p class="storyline">\uD83E\uDE99 <b>\u00D7'+G.avaCoins+' banked</b> \u2014 coins your sled collected on the mountain. No cash value \u2014 pure composure points.</p>');
@@ -3993,6 +4057,7 @@ function specFinish(){
 
 /* ---------- wiring ---------- */
 function renderBrief(mode){
+  var lavaBrief=mode==='solo'&&LEVELS[sel.lv].id==='lava';
   if(LEVELS[sel.lv]&&LEVELS[sel.lv].retired)sel.lv=1; /* a stale selection of the retired Extreme presents as Hard */
   var co=COMPANIES[sel.co];
   var lesson=LESSONS[co.id];
@@ -4028,6 +4093,8 @@ function renderBrief(mode){
   if(mode==='solo'&&(sel.lv===1||(LEVELS[sel.lv]&&LEVELS[sel.lv].id==='chaos'))){
     $('br-watch').innerHTML+='<br/><b>\uD83C\uDFC6 THE BAR \u2014 TINA:</b> Tina trades this same chart, doing almost nothing. Beat Tina and you\u2019ve learned the game. She does almost nothing \u2014 that\u2019s the hard part.';
   }
+  $('lava-select').classList.toggle('hidden',!lavaBrief); $('btn-start').disabled=false;
+  if(lavaBrief){sel.lavaVehicle=null;renderLavaVehicles(); $('br-watch').innerHTML='<b>🌋 Lava challenge:</b> While invested, heat rises. Eruptions add heat after a warning. At 100% your entire imaginary balance burns up. Cash cools your ride. Choose a business profile first.'; $('br-hint').textContent='Warren: look for earned profits, a moat and a fair price — not a promise of future growth.';}
   show('scr-brief');
 }
 $('btn-brief').onclick=function(){renderBrief('solo');};
