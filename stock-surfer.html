@@ -799,6 +799,28 @@
     #scr-game.rot90 .timerwrap{margin:2px 0;}
 
   }
+
+  /* Compact trade controls and inset RSI footer. Keep the plot clear above it. */
+  #scr-game #g-btn,#scr-game #p2-btn{width:50%;min-width:88px;max-width:100%;justify-self:center;margin-left:auto;margin-right:auto;display:block;min-height:44px;white-space:normal;overflow-wrap:anywhere;}
+  #scr-game.spectate #g-btn{display:none;}
+  #scr-game #g-rsiwrap .rsilab span:first-child{font-size:0;}
+  #scr-game #g-rsiwrap .rsilab span:first-child::after{content:"RSI";font-size:10px;}
+  @media (orientation:landscape){
+    #scr-game.rail #g-rsiwrap{grid-area:chart;align-self:end;justify-self:end;width:min(220px,65%);margin:0 5px 4px;padding:3px 7px 4px;background:rgba(8,20,38,.90);border:1px solid rgba(216,178,74,.35);border-radius:7px;z-index:7;pointer-events:none;}
+    #scr-game.rail{grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart controls" "chart news" "chart feed" "prompt prompt";}
+    #scr-game.rail #g-rsiwrap .rsilab{font-size:9px;line-height:1.1;letter-spacing:0;gap:3px;flex-wrap:nowrap;}
+    #scr-game.rail #g-rsiwrap .rsibar{height:5px;margin-top:3px;}
+    #scr-game.rail #g-rsiwrap .rsimark{height:9px;top:-2px;width:3px;}
+    #scr-game.rail #g-rsiwrap .rsihint{display:none;}
+}
+  @media (orientation:portrait){
+    #scr-game.rot90.rail #g-rsiwrap{grid-area:chart;align-self:end;justify-self:end;width:min(220px,65%);margin:0 5px 4px;padding:3px 7px 4px;background:rgba(8,20,38,.90);border:1px solid rgba(216,178,74,.35);border-radius:7px;z-index:7;pointer-events:none;}
+    #scr-game.rot90.rail{grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart controls" "chart news" "chart feed" "prompt prompt";}
+    #scr-game.rot90.rail #g-rsiwrap .rsilab{font-size:9px;line-height:1.1;letter-spacing:0;gap:3px;flex-wrap:nowrap;}
+    #scr-game.rot90.rail #g-rsiwrap .rsibar{height:5px;margin-top:3px;}
+    #scr-game.rot90.rail #g-rsiwrap .rsimark{height:9px;top:-2px;width:3px;}
+    #scr-game.rot90.rail #g-rsiwrap .rsihint{display:none;}
+}
 </style>
 </head>
 <body>
@@ -2932,7 +2954,7 @@ function drawChart(){
   var s=setupCanvas(), ctx=s.ctx, W=s.w, H=s.h;
   ctx.clearRect(0,0,W,H);
   drawBackdrop(ctx,W,H); /* night mountainside behind EVERY run chart (Chaos adds its terrain on top) */
-  var pad=6, top=chartStripOn()?42:10, bot=H-16; /* landscape: the plot starts below the standings chip strip that overlays the chart's top edge */
+  var pad=6, top=chartStripOn()?42:10, bot=Math.max(top+1,H-(G.mode==='solo'&&chartStripOn()?35:16)); /* landscape: the plot starts below the standings chip strip that overlays the chart's top edge */
   var i, mn=Infinity, mx=-Infinity;
   var flags=[];
   function collectFlags(t,letter,color,who){
