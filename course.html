@@ -651,7 +651,7 @@
           <p class="progress-count" id="progress-count">0 of 17 modules done</p>
           <button type="button" id="clips-toggle" aria-pressed="false">Clips only</button>
           <button type="button" id="cheat-btn">Cheat sheet</button>
-          <button type="button" id="watch-btn" hidden>Continue watching</button>
+          <button type="button" id="watch-btn">Continue watching ▶</button><button type="button" id="watch-stop" hidden>Stop autoplay</button><span id="watch-status" role="status" aria-live="polite" style="font-size:12px;display:block"></span>
           <button type="button" id="move-btn">Move progress</button>
         </div>
         <p class="device-note">Progress is remembered on this device only.</p>
@@ -4467,14 +4467,15 @@
           var link = li ? li.querySelector('.seg-link') : null;
           var href = link ? link.getAttribute('href') : ('https://www.youtube.com/watch?v=' + g.id);
           loadAPI(function (ok) {
-            if (!ok) { window.open(href, '_blank'); return; }
+            if (!ok) { if(window.GibbsCourseAutoplay&&window.GibbsCourseAutoplay.active()){window.GibbsCourseAutoplay.blocked(block);return;} window.open(href, '_blank'); return; }
             if (!facade.parentNode) { return; }
+            if(window.GibbsCourseAutoplay&&!window.GibbsCourseAutoplay.allowPending(block))return;
             var holder = document.createElement('div');
             holder.className = 'seg-yt-frame';
             var mount = document.createElement('div');
             holder.appendChild(mount);
             facade.parentNode.replaceChild(holder, facade);
-            var rec = { group: g, player: null };
+            var rec = { group: g, player: null, block: block };
             g.players.push(rec);
             try {
               rec.player = new window.YT.Player(mount, {
@@ -4486,7 +4487,7 @@
                     save();
                     applyFill(g.id);
                   },
-                  onStateChange: function (ev2) { onStateChange(rec, ev2); }
+                  onStateChange: function (ev2) { onStateChange(rec, ev2); if(window.GibbsCourseAutoplay)window.GibbsCourseAutoplay.ytState(rec,ev2.data); }, onError:function(){if(window.GibbsCourseAutoplay)window.GibbsCourseAutoplay.blocked(block);}, onAutoplayBlocked:function(){if(window.GibbsCourseAutoplay)window.GibbsCourseAutoplay.blocked(block);}
                 }
               });
             } catch (e) {
@@ -4597,13 +4598,13 @@
           if (!watchBtn) { return; }
           var store = readJSON(CLIP_KEY);
           var any = false;
-          var allComplete = items.length > 0;
-          items.forEach(function (it) {
+          var core=coreQueue(); var allComplete = core.length > 0;
+          core.forEach(function (it) {
             var s = stateOf(it.key, store);
             if (s !== 'none') { any = true; }
             if (s !== 'complete') { allComplete = false; }
           });
-          watchBtn.hidden = !(any && !allComplete);
+          watchBtn.hidden = allComplete && !autoOn;
         }
         var cwLast = 0;
         var cwTimer = null;
@@ -4618,25 +4619,23 @@
             }, 1000);
           }
         }
-        if (watchBtn) {
-          watchBtn.addEventListener('click', function () {
-            var store = readJSON(CLIP_KEY);
-            var target = null;
-            var i;
-            for (i = 0; i < items.length; i++) {
-              if (stateOf(items[i].key, store) === 'partial') { target = items[i]; break; }
-            }
-            if (!target) {
-              for (i = 0; i < items.length; i++) {
-                if (stateOf(items[i].key, store) === 'none') { target = items[i]; break; }
-              }
-            }
-            if (!target) { refreshWatch(); return; }
-            target.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            target.el.classList.add('cw-flash');
-            setTimeout(function () { target.el.classList.remove('cw-flash'); }, 1800);
-          });
-        }
+        var autoOn=false,autoItem=null,autoAttempt=0,cancelledBlocks=new WeakSet(),autoStop=document.getElementById('watch-stop'),autoStatus=document.getElementById('watch-status');
+        function sayAuto(t){autoStatus.textContent=t;}
+        function visibleCore(it){return !!it.el.closest('section.module')&&!it.el.closest('[hidden]');}
+        function coreQueue(){var seen=new Set();return items.filter(function(it){if(!visibleCore(it)||seen.has(it.key))return false;seen.add(it.key);return true;});}
+        function pauseItem(it){if(!it)return;var v=it.el.querySelector('video');if(v)v.pause();var g=window.GibbsYTProgress&&window.GibbsYTProgress.groups[it.el.getAttribute('data-yt')];if(g)g.players.forEach(function(rec){if(rec.block===it.el&&rec.player&&rec.player.pauseVideo)try{rec.player.pauseVideo()}catch(e){}});}
+        function stopAuto(pause){var old=autoItem;autoOn=false;autoAttempt++;if(old)cancelledBlocks.add(old.el);autoItem=null;autoStop.hidden=true;if(pause)pauseItem(old);sayAuto('Autoplay stopped. Your progress is saved.');refreshWatch();}
+        function blocked(block){if(autoOn&&autoItem&&autoItem.el===block)sayAuto('Tap Play on this video to continue. Autoplay will resume when it finishes.');}
+        function chooseNext(first){var q=coreQueue(),store=readJSON(CLIP_KEY),unfinished=q.filter(function(it){return stateOf(it.key,store)!=='complete';});if(!unfinished.length)return null;if(first)return unfinished.find(function(it){return stateOf(it.key,store)==='partial';})||unfinished[0];var i=q.indexOf(autoItem);return unfinished.find(function(it){return q.indexOf(it)>i;})||null;}
+        function startItem(it){if(!it){autoOn=false;autoItem=null;autoStop.hidden=true;sayAuto('Course playback finished. You can revisit any remaining unwatched sections.');refreshWatch();return;}autoItem=it;cancelledBlocks.delete(it.el);var token=++autoAttempt;autoStop.hidden=false;var q=coreQueue();sayAuto('Autoplay · video '+(q.indexOf(it)+1)+' of '+q.length+' · pause anytime');it.el.scrollIntoView({behavior:'smooth',block:'center'});var v=it.el.querySelector('video');if(v){var e=readJSON(CLIP_KEY)[it.key];if(e&&e.resume>0&&v.readyState>=1)try{v.currentTime=e.resume}catch(err){}else if(v.ended)v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){if(token===autoAttempt)blocked(it.el)});}else{var g=window.GibbsYTProgress&&window.GibbsYTProgress.groups[it.el.getAttribute('data-yt')],rec=g&&g.players.find(function(x){return x.block===it.el;});if(rec&&rec.player&&rec.player.playVideo){try{var e=readJSON(CLIP_KEY)[it.key];if(e&&e.resume>0)rec.player.seekTo(e.resume,true);else if(rec.player.getPlayerState()===0)rec.player.seekTo(0,true);rec.player.playVideo()}catch(e){blocked(it.el)}}else{var facade=it.el.querySelector('.seg-yt-facade');if(facade)facade.click();else blocked(it.el);}}}
+        function advance(block){if(!autoOn||!autoItem||autoItem.el!==block)return;var token=autoAttempt;setTimeout(function(){if(autoOn&&token===autoAttempt)startItem(chooseNext(false));},100);}
+        function beginAuto(){if(document.body.classList.contains('clips-on')){var exit=document.getElementById('clips-exit');if(exit)exit.click();}if(autoOn)stopAuto(true);autoOn=true;autoStop.hidden=false;startItem(chooseNext(true));}
+        window.GibbsCourseAutoplay={active:function(){return autoOn},blocked:blocked,allowPending:function(block){return !cancelledBlocks.has(block)||(autoOn&&autoItem&&autoItem.el===block)},ytState:function(rec,state){if(state===0)advance(rec.block);else if(state===1&&autoOn&&autoItem&&rec.block!==autoItem.el)stopAuto(false);}};
+        items.forEach(function(it){var v=it.el.querySelector('video');if(v){v.addEventListener('ended',function(){advance(it.el)});v.addEventListener('play',function(){if(autoOn&&autoItem&&autoItem.el!==it.el)stopAuto(false)});v.addEventListener('error',function(){blocked(it.el)});}});
+        document.addEventListener('click',function(e){var f=e.target.closest('.seg-yt-facade');if(f){var block=f.closest('.seg-yt');cancelledBlocks.delete(block);if(autoOn&&autoItem&&autoItem.el!==block)stopAuto(false);}},true);
+        if(watchBtn)watchBtn.addEventListener('click',beginAuto);
+        autoStop.addEventListener('click',function(){stopAuto(true)});
+        var clipsToggle=document.getElementById('clips-toggle');if(clipsToggle)clipsToggle.addEventListener('click',function(){if(autoOn)stopAuto(true)},true);
         window.addEventListener('gibbs-progress', scheduleRefresh);
         window.addEventListener('storage', function (ev) {
           if (!ev.key || ev.key === CLIP_KEY) { scheduleRefresh(); }
