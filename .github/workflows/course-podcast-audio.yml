@@ -1,0 +1,65 @@
+name: Build course podcast audio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/course-podcast-audio.yml'
+      - 'clips/*.mp4'
+permissions:
+  contents: write
+concurrency:
+  group: course-podcast-audio
+  cancel-in-progress: false
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Install audio encoder
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Build audio-only copies of existing locally hosted lessons
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p audio/course
+          python3 - <<'PY'
+          import pathlib, re, subprocess
+          from html.parser import HTMLParser
+          class Clips(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.paths = set()
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'video':
+                      src = dict(attrs).get('src', '')
+                      if re.fullmatch(r'clips/[A-Za-z0-9_.-]+\.mp4', src):
+                          self.paths.add(src)
+          parser = Clips()
+          parser.feed(pathlib.Path('course.html').read_text())
+          if not parser.paths:
+              raise RuntimeError('No local course clips found')
+          for src in sorted(parser.paths):
+              p = pathlib.Path(src)
+              if not p.is_file():
+                  raise FileNotFoundError(src)
+              out = pathlib.Path('audio/course') / (p.stem + '.m4a')
+              if out.exists() and out.stat().st_size > 0 and out.stat().st_mtime >= p.stat().st_mtime:
+                  continue
+              temp = out.with_suffix('.tmp.m4a')
+              subprocess.run(['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-i',str(p),'-map','0:a:0','-vn','-c:a','aac','-b:a','64k','-movflags','+faststart',str(temp)],check=True)
+              subprocess.run(['ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=codec_name','-of','csv=p=0',str(temp)],check=True)
+              temp.replace(out)
+          print('Prepared', len(parser.paths), 'audio-only lessons')
+          PY
+      - name: Save generated course audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/course
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Build audio-only course podcast tracks"
+          git pull --rebase origin main
+          git push origin HEAD:main
