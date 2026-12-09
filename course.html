@@ -603,7 +603,25 @@
         font-family: inherit; font-size: 15px; font-weight: bold; cursor: pointer;
       }
       .cg-notes { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin: 14px 0 4px; }
-    </style>
+     .module.bucket-collapsed > .module-bucket-body {display:none;}
+      .module .module-bucket-head {display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+      .module .module-bucket-head .module-title {flex:1;min-width:0;margin:0;}
+      .module .module-bucket-head .done-toggle {flex-shrink:0;margin:0;}
+      .module .module-bucket-toggle {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;cursor:pointer;background:transparent;border:0;color:var(--gold-bright);font:inherit;padding:5px 0;}
+      .bucket-number {grid-column:1;display:block;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);}
+      .bucket-name {grid-column:1;font-size:16px;line-height:1.35;}
+      .bucket-meta {grid-column:1;font-size:12px;font-weight:500;color:var(--muted);}
+      .bucket-chevron {grid-column:2;grid-row:1 / 4;align-self:center;font-size:26px;transition:transform .18s;}
+      .module-bucket-toggle[aria-expanded="true"] .bucket-chevron {transform:rotate(180deg);}
+      .module .module-bucket-body {padding-top:16px;}
+      .module.bucket-collapsed {padding-bottom:20px;}
+      .bucket-watched {margin-left:5px;color:var(--gold);}
+      .module.is-done .module-title::after {content:none;}
+      .module.is-done .bucket-number::after {content:" ✓";color:var(--gold);}
+      .bucket-tools {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+      .bucket-tools button {cursor:pointer;padding:8px 12px;border:1px solid var(--tile-border);border-radius:8px;background:var(--tile);color:var(--text);font:inherit;font-size:13px;}
+      @media(max-width:520px){.module .module-bucket-head {gap:7px;}.module .module-bucket-head .done-toggle {font-size:11px;padding:5px 8px;}.bucket-name{font-size:14px;}}
+      </style>
   <script src="course-audio-files.js"></script></head>
   <body>
     <main class="wrap">
@@ -695,9 +713,7 @@
       <div class="advanced"><h2>Graduation bonus library</h2><p>Complete the core lessons to unlock the original long-form recordings. <a href="#bonus-library">View progress and bonus library ↓</a></p></div>
       </div>
 
-      <section class="module" id="module-0">
-        <h2 class="module-title">MODULE 0 — CIRCLE OF COMPETENCE</h2>
-        <button type="button" class="done-toggle" data-module="module-0" aria-pressed="false">Mark done</button>
+      <div class="bucket-tools"><button type="button" id="bucket-expand-all">Expand all modules</button><button type="button" id="bucket-collapse-all">Collapse all modules</button></div><section class="module" id="module-0"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-0"><span class="bucket-number">Module 0</span><span class="bucket-name">CIRCLE OF COMPETENCE</span><span class="bucket-meta">3 videos <span class="bucket-watched" data-bucket-count="0"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-0" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-0">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Only judge businesses you understand. Knowing the edge of what you understand matters more than how much you understand. If you doubt it is inside your circle, it is not. Test for any holding: explain to a 10-year-old, in two minutes, why you own it.</p>
@@ -796,11 +812,9 @@
             <button type="button" class="kg-btn kg-again">Play again</button>
           </div>
         </div>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-1">
-        <h2 class="module-title">MODULE 1 — THE DEBT-ADJUSTED P/E FORMULA</h2>
-        <button type="button" class="done-toggle" data-module="module-1" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-1"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-1"><span class="bucket-number">Module 1</span><span class="bucket-name">THE DEBT-ADJUSTED P/E FORMULA</span><span class="bucket-meta">3 videos <span class="bucket-watched" data-bucket-count="1"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-1" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-1">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>The formula: (market cap − cash − investments + total debt) ÷ net income. It prices the whole earnings stream as if buying the business, net of its balance sheet. A multiple is a shortcut, not the valuation itself. Also judge a P/E against the growth rate: a high P/E can be cheap if the growth runway is still long.</p>
@@ -887,11 +901,9 @@
             <button type="button" class="kg-btn kg-again">Play again</button>
           </div>
         </div>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-2">
-        <h2 class="module-title">MODULE 2 — TRAILING VS FORWARD: CONSERVATIVE VALUATION</h2>
-        <button type="button" class="done-toggle" data-module="module-2" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-2"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-2"><span class="bucket-number">Module 2</span><span class="bucket-name">TRAILING VS FORWARD: CONSERVATIVE VALUATION</span><span class="bucket-meta">4 videos <span class="bucket-watched" data-bucket-count="2"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-2" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-2">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Value off earnings already earned (trailing), not earnings promised (forward). Projecting high growth far into the future is where investors lose the most. Watch facts you can check — real prices, inventories, occupancy — not forecasts.</p>
@@ -958,11 +970,9 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=Ix7c5PbZkWE&amp;t=172" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
         </ul>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-3">
-        <h2 class="module-title">MODULE 3 — THREE CASES (BEAR / BASE / BULL) &amp; THE DOWNSIDE RULE</h2>
-        <button type="button" class="done-toggle" data-module="module-3" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-3"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-3"><span class="bucket-number">Module 3</span><span class="bucket-name">THREE CASES (BEAR / BASE / BULL) &amp; THE DOWNSIDE RULE</span><span class="bucket-meta">3 videos <span class="bucket-watched" data-bucket-count="3"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-3" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-3">
         <div class="rule-bubble">
           <span class="rule-tag">Written rule — no video for this one</span>
           <p class="rule-text">Build three cases for every stock: bear, base, bull. The base case must clear about 20% a year to be interesting. The bear case must not lose money. Protect the downside two other ways as well: a balance sheet that cannot kill the company, and portfolio math — being right 6 times out of 10 is enough if the winners pay for the losers.</p>
@@ -1028,11 +1038,9 @@
             <div id="tc-after"></div>
           </div>
         </div>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-4">
-        <h2 class="module-title">MODULE 4 — COMPARABLES: STACK IT AGAINST ITS PEERS</h2>
-        <button type="button" class="done-toggle" data-module="module-4" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-4"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-4"><span class="bucket-number">Module 4</span><span class="bucket-name">COMPARABLES: STACK IT AGAINST ITS PEERS</span><span class="bucket-meta">2 videos <span class="bucket-watched" data-bucket-count="4"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-4" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-4">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>A stock is only cheap or expensive relative to the alternatives. First decide what kind of stock it is — slow grower, stalwart, fast grower, cyclical, turnaround, asset play — then judge it only against its own kind. Add up the pieces of a company and compare with the price of the whole.</p>
@@ -1097,11 +1105,9 @@
             
           <p class="seg-clip-note">Core teaching note; the original recording is in the graduation bonus library. A focused source excerpt is pending.</p></li>
         </ul>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-5">
-        <h2 class="module-title">MODULE 5 — SPOTTING VALUE TRAPS</h2>
-        <button type="button" class="done-toggle" data-module="module-5" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-5"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-5"><span class="bucket-number">Module 5</span><span class="bucket-name">SPOTTING VALUE TRAPS</span><span class="bucket-meta">4 videos <span class="bucket-watched" data-bucket-count="5"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-5" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-5">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Cheap is not the same as good. A bad business erodes the bargain every year you hold it. Turnarounds seldom turn. A shrinking moat makes a low price a mirage. And a $3 stock can lose exactly as much as a $50 stock: everything.</p>
@@ -1183,11 +1189,9 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=2j4FVxjHsnw&amp;t=531" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
         </ul>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-6">
-        <h2 class="module-title">MODULE 6 — EARNINGS STORIES: COMMITTED EVIDENCE VS HYPE</h2>
-        <button type="button" class="done-toggle" data-module="module-6" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-6"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-6"><span class="bucket-number">Module 6</span><span class="bucket-name">EARNINGS STORIES: COMMITTED EVIDENCE VS HYPE</span><span class="bucket-meta">4 videos <span class="bucket-watched" data-bucket-count="6"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-6" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-6">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Grade management on what it has done, not what it projects. Companies that guide and hype are telling you something about themselves. Under-promise and over-deliver is the pattern worth paying for. If a pitch has to be whispered, it is bait, not a story.</p>
@@ -1275,11 +1279,9 @@
             <button type="button" class="kg-btn kg-again">Play again</button>
           </div>
         </div>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-7">
-        <h2 class="module-title">MODULE 7 — GROWTH THAT IS PRESENT, NOT HOPED FOR</h2>
-        <button type="button" class="done-toggle" data-module="module-7" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-7"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-7"><span class="bucket-number">Module 7</span><span class="bucket-name">GROWTH THAT IS PRESENT, NOT HOPED FOR</span><span class="bucket-meta">2 videos <span class="bucket-watched" data-bucket-count="7"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-7" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-7">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Growth counts only when it is already visible in the numbers. Growth that needs huge amounts of capital to fuel it is worth far less. You have plenty of time: a proven grower can be bought years late and still multiply your money.</p>
@@ -1343,11 +1345,9 @@
             
           <p class="seg-clip-note">Core teaching note; the original recording is in the graduation bonus library. A focused source excerpt is pending.</p></li>
         </ul>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-8">
-        <h2 class="module-title">MODULE 8 — DIVIDENDS: YIELD, COVERAGE, AND THE RETENTION TEST</h2>
-        <button type="button" class="done-toggle" data-module="module-8" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-8"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-8"><span class="bucket-number">Module 8</span><span class="bucket-name">DIVIDENDS: YIELD, COVERAGE, AND THE RETENTION TEST</span><span class="bucket-meta">1 video <span class="bucket-watched" data-bucket-count="8"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-8" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-8">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>A dividend is only good if the business earns it comfortably. The retention test: every $1 a company keeps must create more than $1 of value, or it should be paid out. A dividend that grows every year is evidence of durability; a huge yield is usually a warning. Ask what kind of stock it is before asking what it pays.</p>
@@ -1394,11 +1394,9 @@
             
           <p class="seg-clip-note">Core teaching note; the original recording is in the graduation bonus library. A focused source excerpt is pending.</p></li>
         </ul>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-9">
-        <h2 class="module-title">MODULE 9 — BALANCE SHEET: CASH, DEBT, AND NOT GOING BROKE</h2>
-        <button type="button" class="done-toggle" data-module="module-9" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-9"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-9"><span class="bucket-number">Module 9</span><span class="bucket-name">BALANCE SHEET: CASH, DEBT, AND NOT GOING BROKE</span><span class="bucket-meta">3 videos <span class="bucket-watched" data-bucket-count="9"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-9" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-9">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Look at the balance sheet first, not last. Debt is how bright people go broke. Cash on hand plus no near-term debts means nobody can force you to sell. Same price with opposite balance sheets means opposite risk.</p>
@@ -1459,11 +1457,9 @@
             
           <p class="seg-clip-note">Core teaching note; the original recording is in the graduation bonus library. A focused source excerpt is pending.</p></li>
         </ul>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-10">
-        <h2 class="module-title">MODULE 10 — POSITION SIZING</h2>
-        <button type="button" class="done-toggle" data-module="module-10" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-10"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-10"><span class="bucket-number">Module 10</span><span class="bucket-name">POSITION SIZING</span><span class="bucket-meta">1 video <span class="bucket-watched" data-bucket-count="10"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-10" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-10">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Size follows understanding: the better you understand it, the more it can carry. Treat decisions as scarce — as if you only got 20 in a lifetime. Own only as many stocks as you can actually follow. A few big winners in a lifetime is enough.</p>
@@ -1518,11 +1514,9 @@
             <a class="seg-link" href="https://www.youtube.com/watch?v=ol907h0G9LY&amp;t=2560" target="_blank" rel="noopener noreferrer">Watch &#9654;</a>
           </li>
         </ul>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-11">
-        <h2 class="module-title">MODULE 11 — SELL RULES / WHEN TO EXIT</h2>
-        <button type="button" class="done-toggle" data-module="module-11" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-11"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-11"><span class="bucket-number">Module 11</span><span class="bucket-name">SELL RULES / WHEN TO EXIT</span><span class="bucket-meta">1 video <span class="bucket-watched" data-bucket-count="11"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-11" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-11">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Sell when the story changes — the business breaking is the signal, not the price moving. Sell when something else is simply more attractive. Cyclicals: sell when things look terrific. Growers: sell when the written story breaks. Never sell a wonderful business just because the price moved. Do not cut the flowers to water the weeds.</p>
@@ -1601,11 +1595,9 @@
             <button type="button" class="kg-btn kg-again">Play again</button>
           </div>
         </div>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-12">
-        <h2 class="module-title">MODULE 12 — WATCHLISTS, BUY ZONES &amp; WAITING FOR YOUR PRICE</h2>
-        <button type="button" class="done-toggle" data-module="module-12" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-12"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-12"><span class="bucket-number">Module 12</span><span class="bucket-name">WATCHLISTS, BUY ZONES &amp; WAITING FOR YOUR PRICE</span><span class="bucket-meta">2 videos <span class="bucket-watched" data-bucket-count="12"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-12" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-12">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Do the work before the price arrives. A buy zone is a price decided in advance, calmly. In investing there are no called strikes — you can wait indefinitely. Preparing for corrections has cost investors more than corrections themselves.</p>
@@ -1655,11 +1647,9 @@
             
           <p class="seg-clip-note">Core teaching note; the original recording is in the graduation bonus library. A focused source excerpt is pending.</p></li>
         </ul>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-13">
-        <h2 class="module-title">MODULE 13 — SENTIMENT &amp; OVERREACTION SELL-OFFS (FEAR &amp; GREED)</h2>
-        <button type="button" class="done-toggle" data-module="module-13" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-13"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-13"><span class="bucket-number">Module 13</span><span class="bucket-name">SENTIMENT &amp; OVERREACTION SELL-OFFS (FEAR &amp; GREED)</span><span class="bucket-meta">3 videos <span class="bucket-watched" data-bucket-count="13"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-13" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-13">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>The market is there to serve you, not to advise you. Fear spreads instantly; confidence returns one person at a time. Overreaction sell-offs are where buy zones get hit. Budget for declines like winter: about 50 drops of 10% or more, and about 15 bear markets, per century.</p>
@@ -1769,11 +1759,9 @@
             <button type="button" class="gf-btn" id="gf-again">Play again</button>
           </div>
         </div>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-14">
-        <h2 class="module-title">MODULE 14 — THESIS WRITING: WHY, WHY DURABLE, MAIN RISK</h2>
-        <button type="button" class="done-toggle" data-module="module-14" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-14"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-14"><span class="bucket-number">Module 14</span><span class="bucket-name">THESIS WRITING: WHY, WHY DURABLE, MAIN RISK</span><span class="bucket-meta">3 videos <span class="bucket-watched" data-bucket-count="14"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-14" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-14">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>Every position gets a written thesis: why this business, why its earnings are durable, what breaks it. Durability is the moat — ask every year whether it is widening or shrinking. If you cannot state it plainly, it is not in your circle.</p>
@@ -1857,11 +1845,9 @@
             
           <p class="seg-clip-note">Core teaching note; the original recording is in the graduation bonus library. A focused source excerpt is pending.</p></li>
         </ul>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-15">
-        <h2 class="module-title">MODULE 15 — TEMPERAMENT &amp; LONG-TERM HOLDING</h2>
-        <button type="button" class="done-toggle" data-module="module-15" aria-pressed="false">Mark done</button>
+      <section class="module" id="module-15"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-15"><span class="bucket-number">Module 15</span><span class="bucket-name">TEMPERAMENT &amp; LONG-TERM HOLDING</span><span class="bucket-meta">6 videos <span class="bucket-watched" data-bucket-count="15"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-15" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-15">
         <div class="keys">
           <h3>Key ideas</h3>
           <p>The market transfers money from the active to the patient. Volatility is the real investor&#x27;s friend, not risk. The key organ in investing is the stomach, not the brain. The hard part is not finding great companies — it is sitting still afterward.</p>
@@ -1954,9 +1940,9 @@
             
           <p class="seg-clip-note">Core teaching note; the original recording is in the graduation bonus library. A focused source excerpt is pending.</p></li>
         </ul>
-      </section>
+      </div></section>
 
-      <section class="module" id="module-16"><h2 class="module-title">MODULE 16 — ECONOMIC &amp; MARKET CYCLES</h2><button type="button" class="done-toggle" data-module="module-16" aria-pressed="false">Mark done</button><div class="keys"><h3>Key ideas</h3><p>Credit, debt, interest rates and productivity influence economic expansions and contractions. Stock prices and economic activity are related, but not identical. Cycles vary in length and severity; nobody can reliably pinpoint every top or bottom. Evaluate business quality, financial resilience and price instead of relying on forecasts.</p></div><ul class="segs"><li class="seg" id="core-media-46"><div class="seg-main"><span class="seg-label">Ray Dalio — How the Economic Machine Works (2013)</span><span class="seg-watch">Full video</span><p class="seg-point">Watch the complete animated explanation. Use the five checkpoints below to connect the economic framework to investing. This is one simplified model, not a guaranteed forecasting tool.</p></div><div class="seg-yt" data-yt="PHe0bXAIuk0"><button type="button" class="seg-yt-facade" aria-label="Play the full video right here"><img src="https://i.ytimg.com/vi/PHe0bXAIuk0/hqdefault.jpg" alt="" loading="lazy"><span class="seg-yt-play" aria-hidden="true">&#9654;</span></button><div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div><p class="seg-clip-note">Plays here with saved viewing progress. The Watch link opens the original on YouTube.</p></div><a class="seg-link" href="https://www.youtube.com/watch?v=PHe0bXAIuk0" target="_blank" rel="noopener noreferrer">Watch &#9654;</a></li></ul><div class="keys"><h3>Five learning checkpoints</h3><ol><li><b>Transactions:</b> Why does one person's spending become another person's income?</li><li><b>Credit:</b> How does borrowing increase spending today and create repayment obligations tomorrow?</li><li><b>Productivity:</b> Why does producing more value matter over the long run?</li><li><b>Cycles:</b> How can rising credit and asset prices reinforce each other, and what happens when borrowing slows?</li><li><b>Recovery:</b> How can debt reduction, policy changes and stronger productivity contribute to recovery?</li></ol><h3>Apply it</h3><p>Imagine a profitable company with modest debt and a heavily indebted competitor during a recession. Compare their ability to survive weaker sales and higher borrowing costs. Which facts would you need before deciding whether either stock offers value?</p></div></section>
+      <section class="module" id="module-16"><div class="module-bucket-head"><h2 class="module-title"><button class="module-bucket-toggle" type="button" aria-expanded="false" aria-controls="bucket-16"><span class="bucket-number">Module 16</span><span class="bucket-name">ECONOMIC &amp; MARKET CYCLES</span><span class="bucket-meta">1 video <span class="bucket-watched" data-bucket-count="16"></span></span><span class="bucket-chevron" aria-hidden="true">⌄</span></button></h2><button type="button" class="done-toggle" data-module="module-16" aria-pressed="false">Mark done</button></div><div class="module-bucket-body" id="bucket-16"><div class="keys"><h3>Key ideas</h3><p>Credit, debt, interest rates and productivity influence economic expansions and contractions. Stock prices and economic activity are related, but not identical. Cycles vary in length and severity; nobody can reliably pinpoint every top or bottom. Evaluate business quality, financial resilience and price instead of relying on forecasts.</p></div><ul class="segs"><li class="seg" id="core-media-46"><div class="seg-main"><span class="seg-label">Ray Dalio — How the Economic Machine Works (2013)</span><span class="seg-watch">Full video</span><p class="seg-point">Watch the complete animated explanation. Use the five checkpoints below to connect the economic framework to investing. This is one simplified model, not a guaranteed forecasting tool.</p></div><div class="seg-yt" data-yt="PHe0bXAIuk0"><button type="button" class="seg-yt-facade" aria-label="Play the full video right here"><img src="https://i.ytimg.com/vi/PHe0bXAIuk0/hqdefault.jpg" alt="" loading="lazy"><span class="seg-yt-play" aria-hidden="true">&#9654;</span></button><div class="clip-progress" aria-hidden="true"><div class="clip-progress-fill"></div></div><p class="seg-clip-note">Plays here with saved viewing progress. The Watch link opens the original on YouTube.</p></div><a class="seg-link" href="https://www.youtube.com/watch?v=PHe0bXAIuk0" target="_blank" rel="noopener noreferrer">Watch &#9654;</a></li></ul><div class="keys"><h3>Five learning checkpoints</h3><ol><li><b>Transactions:</b> Why does one person's spending become another person's income?</li><li><b>Credit:</b> How does borrowing increase spending today and create repayment obligations tomorrow?</li><li><b>Productivity:</b> Why does producing more value matter over the long run?</li><li><b>Cycles:</b> How can rising credit and asset prices reinforce each other, and what happens when borrowing slows?</li><li><b>Recovery:</b> How can debt reduction, policy changes and stronger productivity contribute to recovery?</li></ol><h3>Apply it</h3><p>Imagine a profitable company with modest debt and a heavily indebted competitor during a recession. Compare their ability to survive weaker sales and higher borrowing costs. Which facts would you need before deciding whether either stock offers value?</p></div></div></section>
       <section class="cg-exercise" id="chart-game" data-game-keywords="game games exercise chart charts chart game rsi macd trading qqq tqqq sqqq leverage candles technical analysis">
         <h2 class="cg-title">COURSE EXERCISE &mdash; THE CHART GAME</h2>
         <p class="cg-intro">Practice reading real QQQ charts &mdash; candles, RSI, and MACD &mdash; and call the next five days: Long, Short, or Stay out. Fifty real charts, scored as you go. This is chart-reading practice, a separate skill from the value lessons above &mdash; past charts teach pattern reading, not prediction, and no real money is involved.</p>
@@ -2177,6 +2163,20 @@
         <p class="move-msg" id="move-msg" aria-live="polite"></p>
       </div>
     </div>
+    <script>(function(){
+      var modules=Array.from(document.querySelectorAll('section.module'));
+      function setOpen(m,open){if(!m)return;var t=m.querySelector('.module-bucket-toggle');if(!t)return;m.classList.toggle('bucket-collapsed',!open);t.setAttribute('aria-expanded',String(open));}
+      function openTarget(el){if(!el)return;var m=el.closest('section.module');if(m)setOpen(m,true);}
+      function openHash(){var id=location.hash.slice(1);if(id){try{id=decodeURIComponent(id)}catch(e){}var el=document.getElementById(id);openTarget(el);}}
+      modules.forEach(function(m){var t=m.querySelector('.module-bucket-toggle');setOpen(m,false);t.addEventListener('click',function(){setOpen(m,m.classList.contains('bucket-collapsed'));});});
+      document.getElementById('bucket-expand-all').addEventListener('click',function(){modules.forEach(function(m){setOpen(m,true)});});
+      document.getElementById('bucket-collapse-all').addEventListener('click',function(){modules.forEach(function(m){setOpen(m,false)});});
+      document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);openTarget(document.getElementById(id));},true);
+      window.addEventListener('hashchange',openHash);openHash();
+      function counts(){var clips={};try{clips=JSON.parse(localStorage.getItem('gibbsClipProgress')||'{}')||{}}catch(e){}modules.forEach(function(m){var keys=new Set();m.querySelectorAll('.seg-yt,.seg-clip video').forEach(function(v){var id=v.getAttribute('data-yt'),src=v.getAttribute('src');if(id)keys.add('yt:'+id);else if(src)keys.add(src.split('/').pop());});var done=0;keys.forEach(function(k){var e=clips[k];if(typeof e==='number'?e>=.97:e&&e.complete)done++;});var label=m.querySelector('.bucket-watched');if(label)label.textContent=keys.size?'· '+done+'/'+keys.size+' watched':'';});}
+      window.addEventListener('gibbs-progress',counts);window.addEventListener('storage',counts);window.addEventListener('focus',counts);counts();
+      window.GibbsBuckets={open:openTarget,openOnly:function(el){var m=el&&el.closest('section.module');if(!m)return;modules.forEach(function(x){setOpen(x,x===m)});}};
+      })();</script>
     <script>
       (function () {
         var KEY = 'gibbsCourseProgress';
@@ -2250,7 +2250,7 @@
             if (segs.length === 0) {
               var showBare = m.textContent.toLowerCase().indexOf(q) !== -1 || !!gameMods[m.id];
               m.hidden = !showBare;
-              if (showBare) { shownMods++; }
+              if (showBare) { shownMods++; if(window.GibbsBuckets)GibbsBuckets.open(m); }
               return;
             }
             var modMatch = head.indexOf(q) !== -1;
@@ -2262,7 +2262,7 @@
             });
             var show = modMatch || anySeg || !!gameMods[m.id];
             m.hidden = !show;
-            if (show) { shownMods++; }
+            if (show) { shownMods++; if(window.GibbsBuckets)GibbsBuckets.open(m); }
           });
           resultEl.textContent = shownSegs + (shownSegs === 1 ? ' segment' : ' segments') +
             ' in ' + shownMods + (shownMods === 1 ? ' module' : ' modules') +
@@ -3360,7 +3360,7 @@
         var modules = Array.prototype.slice.call(document.querySelectorAll('section.module'));
 
         function moduleTitle(mod) {
-          var t = mod.querySelector('.module-title');
+          var t = mod.querySelector('.bucket-name')||mod.querySelector('.module-title');
           return t ? t.textContent.trim() : mod.id;
         }
         function keyIdeas(mod) {
@@ -3386,7 +3386,7 @@
             dailyLink.textContent = 'Watch today\u2019s clip \u2192';
             dailyLink.addEventListener('click', function (ev) {
               ev.preventDefault();
-              todayClip.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              if(window.GibbsBuckets)GibbsBuckets.open(todayClip);todayClip.scrollIntoView({ behavior: 'smooth', block: 'center' });
               if (window.history && history.replaceState) { history.replaceState(null, '', '#' + todayMod.id); }
             });
           } else {
@@ -3419,7 +3419,7 @@
         if (continueBtn) {
           continueBtn.addEventListener('click', function () {
             var target = firstUndone(readDone());
-            if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            if (target) { if(window.GibbsBuckets)GibbsBuckets.open(target);target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
           });
         }
         document.querySelectorAll('.done-toggle').forEach(function (b) {
@@ -4371,7 +4371,7 @@
         function stopAuto(pause){clearReturnPlayback();var old=autoItem;endListen();listenMode=false;autoOn=false;autoAttempt++;if(old)cancelledBlocks.add(old.el);autoItem=null;autoStop.hidden=true;if(pause)pauseItem(old);sayAuto('Autoplay stopped. Your progress is saved.');refreshWatch();}
         function blocked(block){if(autoOn&&autoItem&&autoItem.el===block)sayAuto('Tap Play on this video to continue. Autoplay will resume when it finishes.');}
         function chooseNext(first){var q=coreQueue(),store=readJSON(CLIP_KEY),unfinished=q.filter(function(it){return stateOf(it.key,store)!=='complete'&&(!listenMode||it.el.querySelector('video'));});if(!unfinished.length)return null;if(first)return unfinished.find(function(it){return stateOf(it.key,store)==='partial';})||unfinished[0];var i=q.indexOf(autoItem);return unfinished.find(function(it){return q.indexOf(it)>i;})||unfinished.find(function(it){return it!==autoItem;})||null;}
-        function startItem(it){clearReturnPlayback();if(!it){var wasListening=listenMode;endListen();listenMode=false;autoOn=false;autoItem=null;autoStop.hidden=true;sayAuto(wasListening?'Available audio lessons finished. Use Continue Watching for remaining YouTube videos or unwatched sections.':'Course playback finished. You can revisit any remaining unwatched sections.');refreshWatch();return;}autoItem=it;cancelledBlocks.delete(it.el);var token=++autoAttempt;autoStop.hidden=false;var q=coreQueue();sayAuto('Autoplay · video '+(q.indexOf(it)+1)+' of '+q.length+' · pause anytime');if(!document.hidden&&!listenMode)it.el.scrollIntoView({behavior:'smooth',block:'center'});var v=it.el.querySelector('video');if(listenMode&&v){startListen(it,v);return;}if(listenMode&&!v){endListen();listenMode=false;sayAuto('This lesson is hosted on YouTube. Unlock your screen and tap Play to continue.');if(!document.hidden)it.el.scrollIntoView({behavior:'smooth',block:'center'});return;}if(v){var e=readJSON(CLIP_KEY)[it.key];if(e&&e.resume>0&&v.readyState>=1)try{v.currentTime=e.resume}catch(err){}else if(v.ended)v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){if(token===autoAttempt)blocked(it.el)});}else{var g=window.GibbsYTProgress&&window.GibbsYTProgress.groups[it.el.getAttribute('data-yt')],rec=g&&g.players.find(function(x){return x.block===it.el;});if(rec&&rec.player&&rec.player.playVideo){try{var e=readJSON(CLIP_KEY)[it.key];if(e&&e.resume>0)rec.player.seekTo(e.resume,true);else if(rec.player.getPlayerState()===0)rec.player.seekTo(0,true);rec.player.playVideo()}catch(e){blocked(it.el)}}else{var facade=it.el.querySelector('.seg-yt-facade');if(facade)facade.click();else blocked(it.el);}}}
+        function startItem(it){clearReturnPlayback();if(!it){var wasListening=listenMode;endListen();listenMode=false;autoOn=false;autoItem=null;autoStop.hidden=true;sayAuto(wasListening?'Available audio lessons finished. Use Continue Watching for remaining YouTube videos or unwatched sections.':'Course playback finished. You can revisit any remaining unwatched sections.');refreshWatch();return;}autoItem=it;cancelledBlocks.delete(it.el);var token=++autoAttempt;autoStop.hidden=false;var q=coreQueue();sayAuto('Autoplay · video '+(q.indexOf(it)+1)+' of '+q.length+' · pause anytime');if(!listenMode){if(window.GibbsBuckets)GibbsBuckets.openOnly(it.el);if(!document.hidden)it.el.scrollIntoView({behavior:'smooth',block:'center'});}var v=it.el.querySelector('video');if(listenMode&&v){startListen(it,v);return;}if(listenMode&&!v){endListen();listenMode=false;sayAuto('This lesson is hosted on YouTube. Unlock your screen and tap Play to continue.');if(!document.hidden)it.el.scrollIntoView({behavior:'smooth',block:'center'});return;}if(v){var e=readJSON(CLIP_KEY)[it.key];if(e&&e.resume>0&&v.readyState>=1)try{v.currentTime=e.resume}catch(err){}else if(v.ended)v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){if(token===autoAttempt)blocked(it.el)});}else{var g=window.GibbsYTProgress&&window.GibbsYTProgress.groups[it.el.getAttribute('data-yt')],rec=g&&g.players.find(function(x){return x.block===it.el;});if(rec&&rec.player&&rec.player.playVideo){try{var e=readJSON(CLIP_KEY)[it.key];if(e&&e.resume>0)rec.player.seekTo(e.resume,true);else if(rec.player.getPlayerState()===0)rec.player.seekTo(0,true);rec.player.playVideo()}catch(e){blocked(it.el)}}else{var facade=it.el.querySelector('.seg-yt-facade');if(facade)facade.click();else blocked(it.el);}}}
         function advance(block){if(!autoOn||!autoItem||autoItem.el!==block)return;var token=autoAttempt;setTimeout(function(){if(autoOn&&token===autoAttempt)startItem(chooseNext(false));},100);}
         function beginAuto(asAudio){if(document.body.classList.contains('clips-on')){var exit=document.getElementById('clips-exit');if(exit)exit.click();}if(autoOn)stopAuto(true);listenMode=asAudio===true;autoOn=true;autoStop.hidden=false;startItem(chooseNext(true));}
         window.GibbsCourseAutoplay={active:function(){return autoOn},blocked:blocked,allowPending:function(block){return !cancelledBlocks.has(block)||(autoOn&&autoItem&&autoItem.el===block)},ytState:function(rec,state){if(state===0)advance(rec.block);else if(state===1&&autoOn&&autoItem&&rec.block!==autoItem.el)stopAuto(false);}};
