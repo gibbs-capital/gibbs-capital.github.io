@@ -3355,28 +3355,54 @@
           if (rule) { return rule.textContent.trim(); }
           return '';
         }
-        /* ---------- Daily lesson ---------- */
-        function dailyIndexFor(date, count) {
-          var day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
-          return ((day % count) + count) % count;
+        /* ---------- Daily lesson: choose only a playable, unlocked module ---------- */
+        function dailyIndexFor(date,count){
+          var day=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);
+          return ((day%count)+count)%count;
         }
-        var dailyTitle = document.getElementById('daily-title');
-        var dailyLink = document.getElementById('daily-link');
-        if (dailyTitle && dailyLink && modules.length) {
-          var todayMod = modules[dailyIndexFor(new Date(), modules.length)];
-          dailyTitle.textContent = moduleTitle(todayMod);
-          dailyLink.setAttribute('href', '#' + todayMod.id);
-          var todayClip = todayMod.querySelector('.seg-clip');
-          if (todayClip) {
-            dailyLink.textContent = 'Watch today\u2019s clip \u2192';
-            dailyLink.addEventListener('click', function (ev) {
-              ev.preventDefault();
-              if(window.GibbsBuckets)GibbsBuckets.open(todayClip);todayClip.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              if (window.history && history.replaceState) { history.replaceState(null, '', '#' + todayMod.id); }
-            });
-          } else {
-            dailyLink.textContent = 'Go to the lesson \u2192';
-          }
+        var dailyTitle=document.getElementById('daily-title'),dailyLink=document.getElementById('daily-link');
+        function dailyMedia(mod){
+          return Array.from(mod.querySelectorAll('.seg-clip,.seg-yt')).filter(function(block){
+            return !!block.querySelector('video,.seg-yt-facade')||!!block.getAttribute('data-yt');
+          });
+        }
+        function dailyChoice(){
+          var available=modules.filter(function(m){return (!window.GibbsBuckets||GibbsBuckets.canOpen(m))&&dailyMedia(m).length;});
+          if(!available.length)return null;
+          var mod=available[dailyIndexFor(new Date(),available.length)],clips=dailyMedia(mod),store={};
+          try{store=JSON.parse(localStorage.getItem('gibbsClipProgress')||'{}')||{}}catch(e){}
+          var clip=clips.find(function(b){var v=b.querySelector('video'),src=v&&(v.getAttribute('src')||v.src),key=src?src.split('/').pop():'yt:'+b.getAttribute('data-yt'),e=store[key];return !(typeof e==='number'?e>=.97:e&&e.complete);})||clips[0];
+          return {mod:mod,clip:clip,count:clips.length};
+        }
+        function refreshDaily(){
+          if(!dailyTitle||!dailyLink)return;
+          var target=dailyChoice();
+          if(!target){dailyTitle.textContent='No unlocked video lesson yet';dailyLink.hidden=true;return;}
+          dailyLink.hidden=false;
+          dailyTitle.textContent=moduleTitle(target.mod)+' · '+target.count+' video'+(target.count===1?'':'s');
+          dailyLink.href='#'+target.mod.id;
+          dailyLink.textContent='Open today’s videos →';
+        }
+        if(dailyLink){
+          dailyLink.addEventListener('click',function(ev){
+            ev.preventDefault();
+            if(document.body.classList.contains('clips-on')){var exit=document.getElementById('clips-exit');if(exit)exit.click();}
+            var search=document.getElementById('course-search');
+            if(search&&search.value){search.value='';search.dispatchEvent(new Event('input'));}
+            if(window.GibbsBuckets)GibbsBuckets.refreshLocks();
+            var target=dailyChoice();if(!target){refreshDaily();return;}
+            if(window.GibbsBuckets)GibbsBuckets.openOnly(target.mod);
+            target.mod.hidden=false;
+            var segment=target.clip.closest('.seg');if(segment)segment.hidden=false;
+            if(window.history&&history.replaceState)history.replaceState(null,'','#'+target.mod.id);
+            requestAnimationFrame(function(){target.clip.scrollIntoView({behavior:'smooth',block:'center'});});
+            refreshDaily();
+          });
+          window.addEventListener('gibbs-progress',refreshDaily);
+          window.addEventListener('storage',refreshDaily);
+          window.addEventListener('focus',refreshDaily);
+          document.addEventListener('click',function(e){if(e.target.closest('.done-toggle'))setTimeout(refreshDaily,0);});
+          refreshDaily();
         }
 
         /* ---------- Continue where you left off ---------- */
