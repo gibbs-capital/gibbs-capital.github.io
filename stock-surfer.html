@@ -3383,7 +3383,26 @@ function updateHUD(){
 }
 function setupCanvas(){
   var cv=$('chart');
-  var j1=$('jump-one'),j2=$('jump-two'),right=cv.offsetLeft+cv.clientWidth-10,bottom=cv.offsetTop+cv.clientHeight-62,duel=G&&G.mode==='duel'; if(j1){j1.style.left=(duel?cv.offsetLeft+10:Math.max(cv.offsetLeft,right-j1.offsetWidth))+'px';j1.style.top=Math.max(cv.offsetTop+8,(duel?bottom:bottom+50)-j1.offsetHeight)+'px';}if(j2&&duel){j2.style.left=Math.max(cv.offsetLeft,right-j2.offsetWidth)+'px';j2.style.top=Math.max(cv.offsetTop+8,bottom-j2.offsetHeight)+'px';} var dpr=Math.min(2,window.devicePixelRatio||1);
+  var j1=$('jump-one'),j2=$('jump-two'),duel=G&&G.mode==='duel',gap=14;
+  function positionJump(j,trade,leftSide){
+    if(!j||j.classList.contains('hidden'))return;
+    var w=j.offsetWidth||90,h=j.offsetHeight||48;
+    var x=leftSide?cv.offsetLeft+10:cv.offsetLeft+cv.clientWidth-w-10;
+    var y=cv.offsetTop+cv.clientHeight-h-12;
+    if(duel&&trade){
+      // Use actual trade-control geometry in the game container, including rotated layouts.
+      var top=0,node=trade,screen=$('scr-game');
+      while(node&&node!==screen){top+=node.offsetTop||0;node=node.offsetParent;}
+      if(node===screen)y=Math.min(y,top-h-gap);
+      else y-=58+gap;
+    }
+    j.style.gridArea='auto';j.style.right='auto';j.style.bottom='auto';
+    j.style.left=Math.max(cv.offsetLeft+5,x)+'px';
+    j.style.top=Math.max(cv.offsetTop+8,y)+'px';
+  }
+  positionJump(j1,$('g-btn'),duel);
+  if(duel)positionJump(j2,$('p2-btn'),false);
+  var dpr=Math.min(2,window.devicePixelRatio||1);
   var w=cv.clientWidth||520, h=cv.clientHeight||230;
   dpr=Math.min(dpr,Math.sqrt(3200000/Math.max(1,w*h)));
   var uiScale=Math.max(.9,Math.min(1.7,Math.min(w/720,h/330)));
