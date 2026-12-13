@@ -895,6 +895,9 @@
     position:absolute;right:6px;bottom:40px;width:min(250px,45%);max-height:70%;overflow:auto;z-index:15;background:var(--panel);
   }
 
+  /* Shared-phone RSI is an in-chart overlay, not an extra grid row. */
+  #scr-game.samephone #g-rsiwrap,#scr-game.rot90.samephone #g-rsiwrap{grid-area:chart;align-self:end;justify-self:center;width:min(170px,42%);margin:0 0 56px;padding:3px 6px;background:rgba(8,20,38,.92);border-radius:7px;z-index:8;pointer-events:none;}
+  #scr-game.samephone #g-rsiwrap .rsilab{font-size:9px;line-height:1.1;} #scr-game.samephone #g-rsiwrap .rsihint{display:none;}
   /* Couch duel: pin both trading controls to the actual chart grid cell. */
   #scr-game.samephone:not(.hidden),#scr-game.rot90.samephone:not(.hidden){position:relative;}
   #scr-game.rot90.samephone:not(.hidden){position:fixed;}
@@ -1779,14 +1782,18 @@ function startRun(mode){
   else if(SEED_OVERRIDE!==null){seed=SEED_OVERRIDE; SEED_OVERRIDE=null;}
   else seed=(Date.now()%2000000000)+Math.floor(Math.random()*99991)+7;
   if(LEVELS[lvIdx]&&LEVELS[lvIdx].retired)lvIdx=1; /* Extreme is retired: any path still carrying it (an old live/spectate start message, a forced selection) lands on Hard -- no Extreme run can ever start */
-  if(mode!=='solo'&&LEVELS[lvIdx]&&['chaos','lava'].indexOf(LEVELS[lvIdx].id)>=0)lvIdx=1; /* Chaos is solo-only: duel/live/spectate entry points fall back to Hard */
-  var lv=LEVELS[lvIdx], co=COMPANIES[coIdx];
-  var isChaos=(mode==='solo'&&lv.id==='chaos');
+  if(mode!=='solo'&&LEVELS[lvIdx]&&LEVELS[lvIdx].id==='lava')lvIdx=1; /* Lava requires independent heat and elimination state for each seat. */
+  var lv=Object.assign({},LEVELS[lvIdx]), co=COMPANIES[coIdx];
+  var multi=mode!=='solo';
+  var historical=lvIdx===1&&typeof REAL!=='undefined'&&REAL[co.realKey];
+  var baseTicks=Math.round(lv.secs*1000/lv.tickMs);
+  if(multi){lv.tickMs*=historical?5:2; lv.secs*=5;}
+  var isChaos=lv.id==='chaos';
   var isAva=(mode==='solo'&&lv.id==='hard');
   var isLava=(mode==='solo'&&lv.id==='lava');
   if(isLava&&!LAVA_VEHICLES[sel.lavaVehicle]){renderBrief('solo');return;}
-  var rideOn=(mode==='solo'&&(lv.id==='chaos'||lv.id==='easy'||lv.id==='hard'||lv.id==='lava'))||(mode!=='solo'&&lv.id==='easy'); /* AVALANCHE (Phase 4): the ride now belongs to Easy, Chaos AND Avalanche (solo lv 1 -- it was rider-free as Hard); duel/live riders stay Easy-only, exactly the gating duels already had. */
-  var totalTicks=Math.round(lv.secs*1000/lv.tickMs);
+  var rideOn=['chaos','easy','hard','lava'].indexOf(lv.id)>=0;
+  var totalTicks=multi?Math.round(baseTicks*2.5):baseTicks;
   var randFn=mulberry32(seed);
   var startPrice=60+randFn()*50;
   G={mode:mode, co:co, coIdx:coIdx, lv:lv, lvIdx:lvIdx, seed:seed,
@@ -1819,7 +1826,7 @@ function startRun(mode){
   if(mode==='spectate'){G.you.side='long'; G.you.name='Player 1 \u00B7 THE BULL'; G.opp.side='short'; G.opp.name='Player 2 \u00B7 THE SHORT';} /* the watcher always watches the same canonical game: Bull in the main seat, Short mirrored */
   if(co.id==='house')G.breakTick=Math.floor(totalTicks*(0.5+G.rand()*0.15));
   /* Advanced levels replay REAL history (solo only) */
-  var realData=(mode!=='duel'&&lvIdx===1&&typeof REAL!=='undefined')?REAL[co.realKey]:null;
+  var realData=historical||null;
   if(realData){
     G.real=realData; G.dayIdx=0; G.tickInDay=0; G.dayPath=null;
     G.totalTicks=realData.days.length*5;
@@ -1865,7 +1872,7 @@ function startRun(mode){
   var rh=$('g-rotate-hint'); if(rh)rh.classList.toggle('showhint',isChaos&&!chaosHintDismissed);
   $('p2panel').classList.toggle('hidden',mode!=='duel');
   var p2p=$('p2panel'); if(p2p)p2p.classList.toggle('shortpanel',mode==='duel');
-  var rw=$('g-rsiwrap'); if(rw)rw.classList.toggle('hidden',mode==='duel'||mode==='live'||mode==='spectate');
+  var rw=$('g-rsiwrap'); if(rw)rw.classList.remove('hidden');
   var gcc=$('g-coins'); if(gcc){gcc.classList.toggle('hidden',!isAva); gcc.textContent='\uD83E\uDE99 \u00D70';}
   var bd=$('g-board'); if(bd)bd.classList.toggle('hidden',mode==='duel'||mode==='live');
   $('g-news').textContent=co.emoji+' '+co.name+' — the market is open!';
@@ -3188,7 +3195,7 @@ function drawChart(){
       ctx.closePath(); ctx.fill();
       ctx.font='900 9px sans-serif'; ctx.textAlign='center'; ctx.fillText(f.letter,x,f.type==='buy'?y-16:y+24);
     });
-    if(G.ava||(G.mode==='duel'&&G.ride))drawAvaSnow(ctx,W,H);
+    if(G.ava||(G.duelMode&&G.lv.id==='hard')||(G.mode==='duel'&&G.ride&&!G.chaos))drawAvaSnow(ctx,W,H);
     if(G.ride){
       G.headXY={x:X(data.length-1),y:Y(data[data.length-1])};
       drawZoneChip(ctx);
@@ -3257,7 +3264,7 @@ function drawChart(){
       if(G.mode!=='solo')drawOneRide(ctx,otherTrader(),true,ptCandle);
       if(G.ava){var ptAvaC=function(tk){var ciA=Math.floor(tk/6)-(all.length-show.length); if(ciA<0||ciA>=show.length)return null; var vC=G.prices[tk]; if(vC===undefined)return null; return {x:pad+ciA*cw+cw/2,y:Y2(vC)};}; drawAvaLayer(ctx,top,bot,ptAvaC);}
     }
-    if(G.ava||(G.mode==='duel'&&G.ride))drawAvaSnow(ctx,W,H);
+    if(G.ava||(G.duelMode&&G.lv.id==='hard')||(G.mode==='duel'&&G.ride&&!G.chaos))drawAvaSnow(ctx,W,H);
     var baseTick=G.tick-show.length*6+ (G.curCandle?0:0);
     flags.forEach(function(f){
       var ci=Math.floor((f.tick-(G.tick-all.length*6))/6)+show.length- (all.length-show.length) ;
@@ -4087,7 +4094,7 @@ function renderBrief(mode){
   if(mode!=='solo')$('br-watch').innerHTML='<b>Watch out:</b> in a duel, every trap in this company\u2019s story is aimed at BOTH players \u2014 the chart does not care which side of the phone you are on.';
   var bhR=$('br-howto-rivals'); if(bhR)bhR.textContent=(mode==='solo')?'Every sale has a buyer. Watch Eddie and Tina trade the same chart \u2014 their mistakes are your chances.':'Every sale has a buyer. In a duel, the other side of every trade is the human across from you \u2014 their mistakes are your chances.';
   $('br-hint').textContent='\uD83D\uDD0E Warren\u2019s hint: '+HINTS[co.id];
-  $('br-mode').textContent=(mode==='duel'?'2-player duel · Avalanche pace · ':'Level: '+LEVELS[sel.lv].name+' · ')+'Chart: '+(sel.chart==='line'?'Line':'Candlesticks');
+  $('br-mode').textContent=(mode==='duel'?'2-player duel · '+LEVELS[sel.lv].name+' · slower pace · 5× duration · ':'Level: '+LEVELS[sel.lv].name+' · ')+'Chart: '+(sel.chart==='line'?'Line':'Candlesticks');
   $('btn-start').textContent=mode==='duel'?'START THE DUEL':'START — $1,000 ON THE LINE';
   var brR=$('br-roles');
   if(brR){
@@ -4095,7 +4102,7 @@ function renderBrief(mode){
     else brR.style.display='none';
   }
   $('btn-start').onclick=function(){startRun(mode);};
-  var rd=(mode==='solo'&&sel.lv===1&&typeof REAL!=='undefined')?REAL[co.realKey]:null;
+  var rd=(sel.lv===1&&typeof REAL!=='undefined')?REAL[co.realKey]:null;
   if(rd){
     $('br-title').textContent='\uD83D\uDCC8 '+rd.name+' ('+rd.ticker+') \u2014 '+rd.era;
     $('br-what').textContent=rd.story+' '+(HISTORY[co.realKey]||'');
@@ -4105,6 +4112,7 @@ function renderBrief(mode){
     $('br-real-note').style.display='';
     $('spk-lesson').onclick=function(){playSeq(dlgFor(co,true));};
   }else{$('br-real-note').style.display='none';}
+  if(mode!=='solo'&&LEVELS[sel.lv].id==='lava'){$('br-mode').textContent='2-player duel · Avalanche fallback · slower pace · 5× duration';}
   if(mode==='solo'&&(sel.lv===1||(LEVELS[sel.lv]&&LEVELS[sel.lv].id==='chaos'))){
     $('br-watch').innerHTML+='<br/><b>\uD83C\uDFC6 THE BAR \u2014 TINA:</b> Tina trades this same chart, doing almost nothing. Beat Tina and you\u2019ve learned the game. She does almost nothing \u2014 that\u2019s the hard part.';
   }
