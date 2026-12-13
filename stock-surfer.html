@@ -206,8 +206,6 @@
   .hostqr #hq-share-note{font-size:12.5px;color:var(--muted);margin-left:8px;}
   .hostqr .hq-code{font-size:13px;color:var(--muted);margin-top:6px;}
   .hostqr .hq-code b{color:var(--gold);letter-spacing:2px;}
-  /* Warren coach bar = intro/pick screen only (Caleb, 2026-12-13): never on brief/game/end */
-  .wrap:has(>#scr-pick.hidden)>.cast{display:none;}
   .cast{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 12px;}
   .cast .bubble{flex:1;font-size:14px;line-height:1.45;padding-top:4px;}
   .cast.carrey{border-color:rgba(180,140,232,.55);}
@@ -341,7 +339,7 @@
      Same vehicle as yours -- it is the same mountain -- but tinted, with the other
      side's face, so two riders on one chart never blur together. */
   #rider2{z-index:7;}
-  #rider2 .rider-veh{filter:hue-rotate(-38deg) saturate(1.45) drop-shadow(0 2px 3px rgba(0,0,0,.45));}
+  #rider2 .rider-veh{filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));} #rider .rider-face,#rider2 .rider-face{display:none;} #rider .rider-veh,#rider2 .rider-veh{filter:drop-shadow(0 2px 2px #0009);}
   .rider-bob{animation:riderBob 1.6s ease-in-out infinite;}
   @keyframes riderBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
   #rider.rattle .rider-bob{animation:riderRattle .18s linear infinite;}
@@ -353,25 +351,6 @@
   @keyframes tumbleSpin{0%{transform:rotate(0)}30%{transform:rotate(200deg) translateY(6px)}60%{transform:rotate(330deg)}100%{transform:rotate(360deg)}}
   #rider.hopoff,#rider2.hopoff{animation:riderHop .55s ease-in forwards;}
   @keyframes riderHop{0%{opacity:1}35%{transform:translate(-50%,-115%) rotate(-9deg);opacity:1}100%{transform:translate(-50%,-160%) rotate(-16deg);opacity:0}}
-  /* JUMP (Caleb, 2026-12-13): cosmetic hop, right-hand side, every map/mode.
-     Overlay only -- no layout row, so the landscape fit budget is untouched;
-     trade button stays dominant. Same-phone duel: one per player. */
-  #rider.jumping .rider-bob,#rider2.jumping .rider-bob{animation:jumpArc .55s ease-out;}
-  @keyframes jumpArc{0%{transform:translateY(0)}40%{transform:translateY(-34px) rotate(-5deg)}75%{transform:translateY(2px)}100%{transform:translateY(0)}}
-  .jumpbtn{position:absolute;right:10px;top:44%;z-index:30;width:62px;height:62px;border-radius:50%;
-    background:rgba(216,178,74,.92);color:#14273d;border:2.5px solid #ffe9a8;font-family:inherit;
-    font-weight:900;font-size:13px;letter-spacing:.05em;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45);
-    touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
-  .jumpbtn:active{transform:scale(.93);}
-  #p2-jump{display:none;right:auto;left:10px;background:rgba(255,110,94,.92);border-color:#ffc4ba;}
-  #scr-game.samephone #p2-jump{display:block;}
-  #scr-game.samephone #g-jump{right:10px;}
-  #scr-game.spectate .jumpbtn{display:none;}
-  @media (orientation:landscape){
-    .jumpbtn{width:56px;height:56px;top:40%;}
-    #scr-game.rail #g-jump{right:292px;} /* chart's right edge, clear of the rail */
-    #scr-game.samephone #g-jump{right:10px;}
-  }
   .rider-face{width:34px;height:34px;margin:0 auto -7px;position:relative;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));}
   .rider-face svg{width:100%;height:100%;display:block;}
   .rider-veh svg{width:64px;display:block;}
@@ -720,6 +699,256 @@
     #scr-game.rot90.spectate #g-thread,#scr-game.rot90.spectate .cast.carrey{display:none;}
     #scr-game.rot90.spectate .news{min-height:34px;font-size:15px;}
   }
+
+  /* Chart-first sizing on the current Avalanche build. Keep the existing landscape lock and standings overlays. */
+  .card,.cast,.co-grid,.seg,.board,.chalbox{min-width:0;max-width:100%;}
+  .card,.cast .bubble,.co .ds,.hq-label{overflow-wrap:anywhere;}
+  .cast .bubble,.lesson>div{min-width:0;}
+  .qrwrap svg{max-width:100%;height:auto;aspect-ratio:1;}
+  #scr-game canvas#chart{display:block;width:100%;min-width:0;max-width:100%;align-self:stretch;justify-self:stretch;}
+  #scr-game #g-btn,#scr-game #p2-btn{padding:8px 10px;min-height:44px;font-size:15px;line-height:1.2;border-radius:10px;}
+  #scr-game #g-controls{flex-wrap:wrap;gap:4px!important;margin-top:3px!important;}
+  #scr-game #g-controls .minibtn{padding:6px 9px;font-size:12px;min-height:36px;}
+  #scr-game #g-cardflip{width:auto;max-width:calc(100% - 24px);}
+  #scr-game .card3d{max-width:100%;}
+  #scr-game:not(.spectate) .news{min-height:28px;padding:4px 7px;font-size:12px;margin:3px 0;}
+  #scr-game:not(.spectate) .timerwrap{height:5px;margin:3px 0;}
+  #scr-game:not(.spectate) .caption,#scr-game:not(.spectate) .feed{font-size:11px;min-height:0;margin:2px 0;}
+  #scr-game:not(.spectate) .cast{padding:4px 6px;gap:5px;}
+  #scr-game:not(.spectate) .cast .bubble{font-size:11.5px;line-height:1.3;}
+  #scr-game:not(.spectate) .rsilab{font-size:10px;flex-wrap:wrap;gap:3px;}
+  #scr-game .hud{min-width:0;}
+  #scr-game .hud .price{font-size:24px;}
+  #scr-game.rot90.rail{grid-template-columns:minmax(0,1fr) minmax(164px,24%);gap:3px 8px;grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto auto;grid-template-areas:"news hud" "thread timer" "chart btn" "chart rsi" "chart controls" "caption feed" "prompt prompt" "coachW coachC";}
+  #scr-game.rot90.samephone{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto auto auto auto;}
+  #scr-game.rot90 #g-cardflip{left:12px;bottom:12px;transform:none;}
+  #scr-game.rot90 canvas#chart{height:100%;min-height:0;}
+  @media (orientation:landscape){
+    #scr-game.rail{grid-template-columns:minmax(0,1fr) minmax(164px,24%);gap:3px 8px;grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto auto;grid-template-areas:"news hud" "thread timer" "chart btn" "chart rsi" "chart controls" "caption feed" "prompt prompt" "coachW coachC";}
+    #scr-game.samephone{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;grid-template-rows:auto auto minmax(0,1fr) auto auto auto auto auto auto auto;}
+    #scr-game #g-cardflip{left:12px;bottom:12px;transform:none;}
+    #scr-game canvas#chart{height:100%;min-height:0;}
+  }
+  @media (orientation:portrait){
+    #scr-game:not(.rot90) canvas#chart{height:clamp(260px,48dvh,560px);}
+    #scr-game.spectate:not(.rot90) canvas#chart{height:clamp(320px,60dvh,720px);}
+  }
+
+  /* Full-height game chart: reserve one narrow column for controls, not chart rows. */
+  @media (orientation:landscape){
+    
+    #scr-game.rail{grid-template-columns:minmax(0,1fr) minmax(144px,27%);grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart rsi" "chart controls" "chart news" "chart feed" "prompt prompt";gap:3px 6px;}
+    #scr-game.rail canvas#chart{height:100%;width:100%;min-height:0;}
+    #scr-game.rail #g-board{grid-area:chart;}
+    #scr-game.rail #g-thread,#scr-game.rail #g-caption{display:none;}
+    #scr-game.rail .cast{display:none;}
+    #scr-game.rail #g-news{align-self:start;max-height:100%;overflow:auto;min-height:0;}
+    #scr-game.rail #g-feed{max-height:34px;overflow:auto;}
+    #scr-game.rail #g-prompt{max-height:35%;max-height:min(110px,100%);overflow:auto;padding:4px;}
+    #scr-game.rail #g-prompt .pq{font-size:11px;margin:0 0 3px;}
+    #scr-game.rail #g-prompt .predbtn{padding:6px;font-size:12px;min-width:0;min-height:36px;}
+    #scr-game.samephone{grid-template-columns:minmax(0,1fr) minmax(152px,29%);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart p2" "chart news" "chart controls";gap:3px 6px;}
+    #scr-game.samephone canvas#chart{height:100%;width:100%;min-height:0;}
+    #scr-game.samephone #g-thread,#scr-game.samephone #g-caption,#scr-game.samephone #g-feed,#scr-game.samephone .cast{display:none;}
+    #scr-game.samephone #p2panel{align-self:start;padding:4px 6px;min-width:0;}
+    #scr-game.samephone #p2panel .hud{display:flex;flex-wrap:wrap;gap:2px;}
+    #scr-game.samephone #p2panel .who{font-size:10px;letter-spacing:0;}
+    #scr-game.samephone #p2panel .avatar{display:none;}
+    #scr-game.samephone #g-news{max-height:48px;overflow:auto;}
+    #scr-game.spectate{grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"head" "time" "news" "chart" "controls";gap:3px;}
+    #scr-game.spectate #g-thread,#scr-game.spectate #g-caption,#scr-game.spectate #g-feed,#scr-game.spectate .cast{display:none;}
+    #scr-game.spectate canvas#chart{height:100%;width:100%;min-height:0;}
+    #scr-game #g-btn,#scr-game #p2-btn{padding:5px 6px;min-height:44px;font-size:13px;line-height:1.1;border-radius:8px;}
+    #scr-game #g-controls .minibtn{padding:4px 6px;font-size:11px;min-height:32px;}
+    #scr-game .hud .price{font-size:21px;}
+    #scr-game .rsiwrap{margin:2px 0;}
+    #scr-game .rsihint{display:none;}
+    #scr-game .rsibar{height:8px;}
+    #scr-game .timerwrap{margin:2px 0;}
+
+  }
+  @media (orientation:portrait){
+    
+    #scr-game.rot90.rail{grid-template-columns:minmax(0,1fr) minmax(144px,27%);grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart rsi" "chart controls" "chart news" "chart feed" "prompt prompt";gap:3px 6px;}
+    #scr-game.rot90.rail canvas#chart{height:100%;width:100%;min-height:0;}
+    #scr-game.rot90.rail #g-board{grid-area:chart;}
+    #scr-game.rot90.rail #g-thread,#scr-game.rot90.rail #g-caption{display:none;}
+    #scr-game.rot90.rail .cast{display:none;}
+    #scr-game.rot90.rail #g-news{align-self:start;max-height:100%;overflow:auto;min-height:0;}
+    #scr-game.rot90.rail #g-feed{max-height:34px;overflow:auto;}
+    #scr-game.rot90.rail #g-prompt{max-height:35%;max-height:min(110px,100%);overflow:auto;padding:4px;}
+    #scr-game.rot90.rail #g-prompt .pq{font-size:11px;margin:0 0 3px;}
+    #scr-game.rot90.rail #g-prompt .predbtn{padding:6px;font-size:12px;min-width:0;min-height:36px;}
+    #scr-game.rot90.samephone{grid-template-columns:minmax(0,1fr) minmax(152px,29%);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart p2" "chart news" "chart controls";gap:3px 6px;}
+    #scr-game.rot90.samephone canvas#chart{height:100%;width:100%;min-height:0;}
+    #scr-game.rot90.samephone #g-thread,#scr-game.rot90.samephone #g-caption,#scr-game.rot90.samephone #g-feed,#scr-game.rot90.samephone .cast{display:none;}
+    #scr-game.rot90.samephone #p2panel{align-self:start;padding:4px 6px;min-width:0;}
+    #scr-game.rot90.samephone #p2panel .hud{display:flex;flex-wrap:wrap;gap:2px;}
+    #scr-game.rot90.samephone #p2panel .who{font-size:10px;letter-spacing:0;}
+    #scr-game.rot90.samephone #p2panel .avatar{display:none;}
+    #scr-game.rot90.samephone #g-news{max-height:48px;overflow:auto;}
+    #scr-game.rot90.spectate{grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"head" "time" "news" "chart" "controls";gap:3px;}
+    #scr-game.rot90.spectate #g-thread,#scr-game.rot90.spectate #g-caption,#scr-game.rot90.spectate #g-feed,#scr-game.rot90.spectate .cast{display:none;}
+    #scr-game.rot90.spectate canvas#chart{height:100%;width:100%;min-height:0;}
+    #scr-game.rot90 #g-btn,#scr-game.rot90 #p2-btn{padding:5px 6px;min-height:44px;font-size:13px;line-height:1.1;border-radius:8px;}
+    #scr-game.rot90 #g-controls .minibtn{padding:4px 6px;font-size:11px;min-height:32px;}
+    #scr-game.rot90 .hud .price{font-size:21px;}
+    #scr-game.rot90 .rsiwrap{margin:2px 0;}
+    #scr-game.rot90 .rsihint{display:none;}
+    #scr-game.rot90 .rsibar{height:8px;}
+    #scr-game.rot90 .timerwrap{margin:2px 0;}
+
+  }
+
+  /* Compact trade controls and inset RSI footer. Keep the plot clear above it. */
+  #scr-game #g-btn,#scr-game #p2-btn{width:25%;min-width:64px;max-width:100%;justify-self:center;margin-left:auto;margin-right:auto;display:block;min-height:44px;white-space:normal;overflow-wrap:normal;font-size:11px;padding:3px 4px;line-height:1.1;}
+  #scr-game.spectate #g-btn{display:none;}
+  #scr-game #g-rsiwrap .rsilab span:first-child{font-size:0;}
+  #scr-game #g-rsiwrap .rsilab span:first-child::after{content:"RSI";font-size:10px;}
+  @media (orientation:landscape){
+    #scr-game.rail #g-rsiwrap{grid-area:chart;align-self:end;justify-self:start;width:min(220px,65%);margin:0 5px 4px;padding:3px 7px 4px;background:rgba(8,20,38,.90);border:1px solid rgba(216,178,74,.35);border-radius:7px;z-index:7;pointer-events:none;}
+    #scr-game.rail{grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart controls" "chart news" "chart feed" "prompt prompt";}
+    #scr-game.rail #g-rsiwrap .rsilab{font-size:9px;line-height:1.1;letter-spacing:0;gap:3px;flex-wrap:nowrap;}
+    #scr-game.rail #g-rsiwrap .rsibar{height:5px;margin-top:3px;}
+    #scr-game.rail #g-rsiwrap .rsimark{height:9px;top:-2px;width:3px;}
+    #scr-game.rail #g-rsiwrap .rsihint{display:none;}
+}
+  @media (orientation:portrait){
+    #scr-game.rot90.rail #g-rsiwrap{grid-area:chart;align-self:end;justify-self:start;width:min(220px,65%);margin:0 5px 4px;padding:3px 7px 4px;background:rgba(8,20,38,.90);border:1px solid rgba(216,178,74,.35);border-radius:7px;z-index:7;pointer-events:none;}
+    #scr-game.rot90.rail{grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart controls" "chart news" "chart feed" "prompt prompt";}
+    #scr-game.rot90.rail #g-rsiwrap .rsilab{font-size:9px;line-height:1.1;letter-spacing:0;gap:3px;flex-wrap:nowrap;}
+    #scr-game.rot90.rail #g-rsiwrap .rsibar{height:5px;margin-top:3px;}
+    #scr-game.rot90.rail #g-rsiwrap .rsimark{height:9px;top:-2px;width:3px;}
+    #scr-game.rot90.rail #g-rsiwrap .rsihint{display:none;}
+}
+
+  /* Same compact trade control in every player mode, including forced rotation. */
+  #scr-game #g-btn,#scr-game #p2-btn{width:25%;min-width:64px;min-height:44px;font-size:11px;padding:3px 4px;line-height:1.1;overflow-wrap:normal;word-break:normal;}
+  #scr-game.rot90 #g-btn,#scr-game.rot90 #p2-btn{width:25%;min-width:64px;min-height:44px;font-size:11px;padding:3px 4px;line-height:1.1;}
+  #scr-game.samephone #g-btn,#scr-game.samephone #p2-btn{width:25%;min-width:64px;font-size:11px;padding:3px 4px;line-height:1.1;}
+  #scr-game.spectate #g-btn{display:none;}
+
+  /* Phone-sized chart-first layouts, with explicit tracks rather than percentage-based controls. */
+  @media (orientation:landscape) and (max-height:519px){
+    #scr-game:not(.hidden){padding:4px 6px;}
+    #scr-game.rail:not(.hidden){grid-template-columns:minmax(0,1fr) 132px;grid-template-rows:auto auto auto auto minmax(0,1fr) auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart controls" "chart news" "chart feed";gap:2px 5px;}
+    #scr-game.rail #g-prompt:not(.hidden){position:absolute;right:6px;bottom:6px;width:132px;max-height:70%;overflow:auto;z-index:15;background:var(--panel);}
+    #scr-game.samephone:not(.hidden){grid-template-columns:minmax(0,1fr) 140px;grid-template-rows:auto auto auto auto minmax(0,1fr) auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart p2" "chart news" "chart controls";gap:2px 5px;}
+    #scr-game.rail canvas#chart,#scr-game.samephone canvas#chart{width:100%;height:100%;min-height:0;min-width:0;}
+    #scr-game.rail>#g-btn,#scr-game.samephone>#g-btn,#scr-game.samephone #p2-btn{width:68px;min-width:0;max-width:100%;height:44px;min-height:44px;padding:2px 3px;font-size:10px;letter-spacing:0;line-height:1.1;align-self:start;}
+    #scr-game.samephone #p2panel{padding:3px 4px;margin:0;transform:none;}
+    #scr-game.samephone #p2panel .hud{gap:2px;font-size:11px;}
+    #scr-game.samephone #p2panel .st{font-size:10px!important;}
+    #scr-game > .hud{flex-wrap:wrap;gap:2px;}
+    #scr-game > .hud .price{font-size:18px;}
+    #scr-game #g-clock{font-size:11px;}
+    #scr-game #g-news{font-size:11px;line-height:1.25;}
+    #scr-game #g-feed{font-size:10px;}
+    #scr-game.rail #g-rsiwrap{justify-self:start;width:min(180px,55%);}
+}
+  @media (orientation:portrait) and (max-width:519px){
+    #scr-game.rot90:not(.hidden){padding:4px 6px;}
+    #scr-game.rot90.rail:not(.hidden){grid-template-columns:minmax(0,1fr) 132px;grid-template-rows:auto auto auto auto minmax(0,1fr) auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart controls" "chart news" "chart feed";gap:2px 5px;}
+    #scr-game.rot90.rail #g-prompt:not(.hidden){position:absolute;right:6px;bottom:6px;width:132px;max-height:70%;overflow:auto;z-index:15;background:var(--panel);}
+    #scr-game.rot90.samephone:not(.hidden){grid-template-columns:minmax(0,1fr) 140px;grid-template-rows:auto auto auto auto minmax(0,1fr) auto;grid-template-areas:"chart hud" "chart timer" "chart btn" "chart p2" "chart news" "chart controls";gap:2px 5px;}
+    #scr-game.rot90.rail canvas#chart,#scr-game.rot90.samephone canvas#chart{width:100%;height:100%;min-height:0;min-width:0;}
+    #scr-game.rot90.rail>#g-btn,#scr-game.rot90.samephone>#g-btn,#scr-game.rot90.samephone #p2-btn{width:68px;min-width:0;max-width:100%;height:44px;min-height:44px;padding:2px 3px;font-size:10px;letter-spacing:0;line-height:1.1;align-self:start;}
+    #scr-game.rot90.samephone #p2panel{padding:3px 4px;margin:0;transform:none;}
+    #scr-game.rot90.samephone #p2panel .hud{gap:2px;font-size:11px;}
+    #scr-game.rot90.samephone #p2panel .st{font-size:10px!important;}
+    #scr-game.rot90 > .hud{flex-wrap:wrap;gap:2px;}
+    #scr-game.rot90 > .hud .price{font-size:18px;}
+    #scr-game.rot90 #g-clock{font-size:11px;}
+    #scr-game.rot90 #g-news{font-size:11px;line-height:1.25;}
+    #scr-game.rot90 #g-feed{font-size:10px;}
+    #scr-game.rot90.rail #g-rsiwrap{justify-self:start;width:min(180px,55%);}
+}
+
+  /* Same-phone duel: one shared full-width chart with controls inside its corners. */
+  #scr-game.samephone:not(.hidden),#scr-game.rot90.samephone:not(.hidden){
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;
+    grid-template-areas:"hud" "timer" "chart" "news" "controls";gap:3px;
+  }
+  #scr-game.samephone canvas#chart,#scr-game.rot90.samephone canvas#chart{grid-area:chart;width:100%;height:100%;min-height:0;}
+  #scr-game.samephone>#g-btn,#scr-game.rot90.samephone>#g-btn{grid-area:chart;align-self:end;justify-self:start;margin:0 0 6px 6px;z-index:12;width:76px;min-width:0;min-height:44px;padding:3px 4px;font-size:11px;line-height:1.15;}
+  #scr-game.samephone>#p2panel,#scr-game.rot90.samephone>#p2panel{grid-area:chart;align-self:end;justify-self:end;z-index:12;width:auto;max-width:42%;margin:0 6px 6px 0;padding:0;transform:none;background:transparent;border:0;pointer-events:none;}
+  #scr-game.samephone #p2panel .hud,#scr-game.samephone #p2-st{display:none;}
+  #scr-game.samephone #p2-btn,#scr-game.rot90.samephone #p2-btn{width:76px;min-width:0;min-height:44px;padding:3px 4px;font-size:11px;line-height:1.15;margin:0;pointer-events:auto;}
+  #scr-game.samephone #g-controls{justify-content:center;}
+  #scr-game.samephone #g-caption,#scr-game.samephone #g-thread,#scr-game.samephone #g-feed,#scr-game.samephone .cast{display:none;}
+
+  /* Solo and two-phone play use the same in-chart button as the shared-phone duel. */
+  #scr-game.rail:not(.hidden),#scr-game.rot90.rail:not(.hidden){
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;
+    grid-template-areas:"hud" "timer" "chart" "news" "controls";gap:3px;
+  }
+  #scr-game.rail canvas#chart,#scr-game.rot90.rail canvas#chart{grid-area:chart;width:100%;height:100%;min-height:0;min-width:0;}
+  #scr-game.rail>#g-btn,#scr-game.rot90.rail>#g-btn{
+    grid-area:chart;align-self:end;justify-self:start;margin:0 0 6px 6px;z-index:12;width:76px;min-width:0;min-height:44px;padding:3px 4px;font-size:11px;line-height:1.15;
+  }
+  #scr-game.rail #g-rsiwrap,#scr-game.rot90.rail #g-rsiwrap{
+    grid-area:chart;align-self:end;justify-self:start;width:min(180px,55%);margin:0 6px 56px;
+  }
+  #scr-game.rail #g-controls{justify-content:center;}
+  #scr-game.rail #g-caption,#scr-game.rail #g-thread,#scr-game.rail #g-feed,#scr-game.rail .cast{display:none;}
+  #scr-game.rail #g-prompt:not(.hidden),#scr-game.rot90.rail #g-prompt:not(.hidden){
+    position:absolute;right:6px;bottom:40px;width:min(250px,45%);max-height:70%;overflow:auto;z-index:15;background:var(--panel);
+  }
+
+  /* Jump buttons and controls stay out of the live price area. */
+  #scr-game .ridejump{position:absolute;z-index:24;display:flex;align-items:center;justify-content:center;margin:0!important;padding:8px 12px;color:#ffe9a8;background:#15283de8;border:1px solid #e1bd5d;border-radius:14px;font-weight:900;font-size:13px;min-width:66px;min-height:48px;touch-action:manipulation;box-shadow:0 3px 14px #0006;user-select:none;-webkit-tap-highlight-color:transparent} #scr-game #jump-two{color:#ffd1d5;border-color:#f16a7d} #scr-game .ridejump:active{background:#936c28;}
+  #jump-two{justify-self:end;margin:0 88px 6px 0}
+  #scr-game:not(.rail):not(.samephone) .ridejump{margin:4px}
+  #scr-game .ridejump.hidden{display:none!important}
+  #wick-coach{font-size:13px;color:#ffdfa0;background:#101d31ee;border:1px solid #a87936;border-radius:8px;padding:4px 6px;pointer-events:none;max-width:100%;z-index:10}
+ #wick-coach.hidden{display:none!important}
+ .wick-example{display:flex;align-items:center;gap:3px;line-height:1.1}.wick-example svg{width:65px;height:62px;flex:none}.wick-example small,.wick-note{display:block;font-size:11px;color:#c5d0df}.wick-note{text-align:center;margin-top:2px}
+ #scr-game.rail #wick-coach,#scr-game.samephone #wick-coach,#scr-game.spectate #wick-coach{grid-area:chart;align-self:start;justify-self:end;width:min(230px,36%);margin:4px 4px 0 0;}
+ #arcade-stats{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;color:#ffe0a0;line-height:1;padding:3px 5px;background:#101b2c;border-radius:8px;border:1px solid #ffffff24}
+.life-seat,.life-hearts{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.life-seat b{font-size:9px;letter-spacing:.04em}.life-seat small{font-size:10px}.life-heart{width:21px;height:21px;flex:none}.life-heart.alive{fill:#ff4059;stroke:#ffb2bc;stroke-width:1;filter:drop-shadow(0 1px 2px #f52e5566)}.life-heart.lost{fill:#283345;stroke:#7f8796;stroke-width:1.5}
+@media(max-width:420px){.life-heart{width:18px;height:18px}.life-seat{gap:2px}#arcade-stats{gap:4px}}
+@keyframes arcadeDamageBlink{0%,100%{opacity:1;filter:brightness(1)}20%,60%{opacity:.15;filter:brightness(1.8)}40%,80%{opacity:1;filter:brightness(1.35)}}
+#rider.arcade-damaged,#rider2.arcade-damaged{animation:arcadeDamageBlink .24s linear infinite}
+ @keyframes sensoryShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-2px,1px)}}#chart.sensory-shake{animation:sensoryShake .28s ease-out,gcImpactGlow .42s ease-out}@media(prefers-reduced-motion:reduce){#chart.sensory-shake{animation:none}}
+@keyframes gcImpactGlow{0%{box-shadow:inset 0 0 0 3px #ff704c,0 0 14px #ff754c88}100%{box-shadow:none}}
+#chart.impact-glow{animation:gcImpactGlow .42s ease-out}#chart.impact-fatal{animation:gcImpactGlow .5s ease-out}
+@media(prefers-reduced-motion:reduce){#chart.impact-glow,#chart.impact-fatal{animation:none}#rider.arcade-damaged,#rider2.arcade-damaged{animation:none;opacity:.6!important}}
+ /* Shared-phone RSI is an in-chart overlay, not an extra grid row. */
+  #scr-game.samephone #g-rsiwrap,#scr-game.rot90.samephone #g-rsiwrap{grid-area:chart;align-self:end;justify-self:center;width:min(170px,42%);margin:0 0 56px;padding:3px 6px;background:rgba(8,20,38,.92);border-radius:7px;z-index:8;pointer-events:none;}
+  #scr-game.samephone #g-rsiwrap .rsilab{font-size:9px;line-height:1.1;} #scr-game.samephone #g-rsiwrap .rsihint{display:none;}
+  /* Couch duel: pin both trading controls to the actual chart grid cell. */
+  #scr-game.samephone:not(.hidden),#scr-game.rot90.samephone:not(.hidden){position:relative;}
+  #scr-game.rot90.samephone:not(.hidden){position:fixed;}
+  #scr-game.samephone:not(.hidden)>#g-btn,#scr-game.rot90.samephone:not(.hidden)>#g-btn{
+    position:absolute;grid-area:chart;left:5px;right:auto;top:auto;bottom:5px;margin:0;z-index:42;
+    width:82px;height:44px;min-width:0;min-height:44px;box-sizing:border-box;touch-action:manipulation;
+  }
+  #scr-game.samephone:not(.hidden)>#p2panel,#scr-game.rot90.samephone:not(.hidden)>#p2panel{
+    position:absolute;grid-area:chart;left:auto;right:5px;top:auto;bottom:5px;margin:0;padding:0;
+    z-index:42;width:82px;max-width:none;box-sizing:border-box;
+  }
+  #scr-game.samephone #p2panel>#p2-btn,#scr-game.rot90.samephone #p2panel>#p2-btn{
+    width:100%;height:44px;min-width:0;min-height:44px;box-sizing:border-box;touch-action:manipulation;
+  }
+  #scr-game.samephone #g-paused.show{z-index:50;}
+
+.lava-choice{display:block;width:100%;text-align:left;padding:10px;margin:6px 0;background:#301d24;color:#fff0d2;border:1px solid #98542e;border-radius:9px;font:inherit;}
+.lava-choice b,.lava-choice span{display:block}.lava-choice span{font-size:12px;margin-top:3px}.lava-choice.sel{border:2px solid #ffd16b;background:#573021}
+#lava-meter{grid-area:chart;align-self:start;justify-self:end;display:flex;gap:5px;align-items:center;background:#25151bea;border:1px solid #f38643;border-radius:10px;padding:4px 7px;margin:47px 7px 0 0;z-index:10;pointer-events:none;max-width:48%}
+#lava-face{width:38px;flex:none}#lava-face svg,#lava-crash-face svg{width:100%;display:block}.lava-readout{font-size:10px;color:#ffe2b0;min-width:0}.lava-track{height:6px;background:#4d2a24;border-radius:8px;overflow:hidden;margin:3px 0}#lava-heat{height:100%;background:linear-gradient(90deg,#f4b746,#ff3b17);transition:width .12s linear}
+#lava-crash{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#240d11d9;color:#ffbc65;text-align:center;gap:8px;pointer-events:none}#lava-crash-face{width:100px;animation:lavaSoot .4s ease-in-out infinite alternate}#lava-crash strong{font-size:30px}#lava-crash span{font-size:13px}
+#lava-meter.hidden,#lava-crash.hidden,#lava-select.hidden{display:none!important}
+#scr-game.lava-erupt #chart{animation:lavaShake .2s linear infinite}#scr-game.lava-erupt #lava-face{animation:lavaSoot .3s ease-in-out infinite alternate}
+@keyframes lavaShake{0%,100%{filter:brightness(1.05)}50%{filter:brightness(1.3)}}@keyframes lavaSoot{from{transform:rotate(-5deg) scale(.96)}to{transform:rotate(5deg) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){#scr-game.lava-erupt #chart,#scr-game.lava-erupt #lava-face,#lava-crash-face{animation:none}}
+
+/* Use chart-relative sprite sizing instead of a fixed phone-sized sprite on desktop. */
+#rider,#rider2{width:calc(57px * var(--ride-scale,1));transition:left .12s linear,top .12s linear,transform .12s linear;will-change:transform;}
+.rider-face{width:calc(34px * var(--ride-scale,1));height:calc(34px * var(--ride-scale,1));margin-bottom:calc(-7px * var(--ride-scale,1));}
+.rider-veh svg{width:100%;}
+#lava-face{width:calc(38px * var(--ride-scale,1));}
+#lava-crash-face{width:calc(100px * var(--ride-scale,1));}
+@media(prefers-reduced-motion:reduce){#rider,#rider2{transition:none;}.rider-bob{animation:none;}}
 </style>
 </head>
 <body>
@@ -747,14 +976,14 @@
     </div>
     <div class="rowlabel" style="margin-top:0">1 &middot; Pick your company</div>
     <div class="co-grid" id="co-grid"></div>
-    <div class="rowlabel">2 &middot; Pick your level</div>
+    <div class="rowlabel">2 &middot; Choose your map</div>
     <div class="seg" id="lv-seg"></div>
     <div class="rowlabel">3 &middot; Pick your chart</div>
     <div class="seg" id="ch-seg">
       <button data-ch="line" class="sel">Line chart<span class="sub">start here</span></button>
       <button data-ch="candle">Candlesticks<span class="sub">read the fight</span></button>
     </div>
-    <button class="bigbtn" id="btn-brief">SEE THE BRIEFING &#8250;</button>
+    <button class="bigbtn" id="btn-brief">SEE THE BRIEFING &#8250;</button><button id="impact-toggle" class="minibtn" type="button" aria-pressed="true">Impact effects: ON</button><button id="impact-test" class="minibtn" type="button">Test flashlight</button><button id="sensory-toggle" class="minibtn" type="button" aria-pressed="true">Game sound: ON</button><button id="sensory-test" class="minibtn" type="button">Test sound</button><small id="sensory-status" style="display:block;color:var(--muted);font-size:11px"></small><small id="impact-status" style="display:block;color:var(--muted);font-size:11px;margin:4px 0">Vibration + flashlight on supported phones.</small>
     <div class="p2btn" id="p2-btn-row">
       <button class="p2half left" id="btn-duel"><span class="p2t">&#128101; 2P &mdash; SAME PHONE</span><span class="p2s">one phone, side by side</span></button>
       <button class="p2half right" id="btn-2p-live"><span class="p2t">&#128241; 2P &mdash; TWO PHONES</span><span class="p2s">two phones, host runs it</span></button>
@@ -822,6 +1051,7 @@
       <p id="br-mode" style="color:var(--muted);font-size:13px;margin:10px 0 0"></p>
       <div class="rolebox" id="br-roles" style="display:none"></div>
     </div>
+    <div class="card hidden" id="lava-select"><h2>🌋 Choose your investment vehicle</h2><p>These fictional business profiles turn investing rules into heat protection. Which business would you rather own?</p><div id="lava-choices"></div><p id="lava-choice-note" aria-live="polite"></p></div>
     <button class="bigbtn" id="btn-start">START &mdash; $1,000 ON THE LINE</button>
     <button class="bigbtn ghost" id="btn-back">&#8249; BACK</button>
   </section>
@@ -834,17 +1064,17 @@
     </div>
     <div class="hud">
       <span class="price" id="g-price">$0.00</span>
-      <span id="g-clock" style="color:var(--muted);font-weight:700"></span><span class="pips" id="pips-you"></span><span id="g-coins" class="coinchip hidden">&#x1FA99; &times;0</span>
+      <span id="arcade-stats" role="status" aria-label="Remaining lives"></span><span id="g-clock" style="color:var(--muted);font-weight:700"></span><span class="pips" id="pips-you"></span><span id="g-coins" class="coinchip hidden">&#x1FA99; &times;0</span>
     </div>
     <div class="timerwrap"><div class="timerbar" id="g-timer"></div></div>
     <div class="news" id="g-news">Get ready&hellip;</div>
     <div class="thread" id="g-thread"></div>
     <canvas id="chart" width="520" height="230"></canvas>
     <div id="g-paused"><div class="pz-big">&#9208; PAUSED</div><div class="pz-sub">Tap the chart to resume</div></div>
-    <p class="caption" id="g-caption"></p>
+    <p class="caption" id="g-caption"></p><div id="wick-coach" class="hidden" role="status" aria-live="polite"></div>
     <div class="rsiwrap" id="g-rsiwrap"><div class="rsilab"><span>FEAR &harr; GREED METER (RSI)</span><span id="g-mood"></span><span id="g-rsi-val"></span></div><div class="rsibar"><div class="rsimark" id="g-rsi-mark"></div></div><div class="rsihint" id="g-rsi-hint">Warren&rsquo;s rule: buy fear, be careful with greed.</div></div>
     <div class="board" id="g-board"></div>
-    <button class="tradebtn buy" id="g-btn">BUY IN</button>
+    <button class="tradebtn buy" id="g-btn">BUY IN</button><button id="jump-one" class="ridejump" aria-label="Jump">↑ JUMP</button><button id="jump-two" class="ridejump hidden" aria-label="Player 2 jump">↑ JUMP</button>
     <p class="feed" id="g-feed"></p>
     <div class="cast" style="margin-top:10px">
       <div class="avatar" id="av-ue-game" data-speaker="warren"></div>
@@ -871,14 +1101,13 @@
     <div id="slide-layer"></div>
     <div id="rider" class="hidden"><div class="rider-bob"><div class="rider-face" id="rider-face"></div><div class="rider-veh" id="rider-veh"></div></div></div>
     <div id="rider2" class="hidden"><div class="rider-bob"><div class="rider-face" id="rider2-face"></div><div class="rider-veh" id="rider2-veh"></div></div></div>
-    <button class="jumpbtn" id="p2-jump" aria-label="Player 2 jump">JUMP</button>
-    <button class="jumpbtn" id="g-jump" aria-label="Jump">JUMP</button>
     <div id="g-slidecap"></div>
+    <div id="lava-meter" class="hidden"><div id="lava-face"></div><div class="lava-readout"><div id="lava-status">COOL</div><div class="lava-track"><div id="lava-heat"></div></div><div id="lava-seconds"></div></div></div><div id="lava-crash" class="hidden"><div id="lava-crash-face"></div><strong id="crash-title">GAME OVER</strong><span id="crash-detail">All three lives lost.</span></div>
     <div id="g-rotate-hint"><span>&#128260; Chaos Mode loves it sideways &mdash; turn your phone for the full mountain.</span><button id="g-rotate-x" aria-label="Dismiss">&times;</button></div>
   </section>
 
   <section id="scr-end" class="hidden">
-    <p class="endbig" id="e-title"></p>
+    <p class="endbig" id="e-title"></p><div id="end-dead-face" class="hidden" style="width:112px;margin:0 auto 12px"></div>
     <div class="endfaces" id="e-faces" style="display:none">
       <div class="endface"><span class="crown" id="crown-bull">&#128081;</span><div class="avatar big" id="av-bull-end"></div><div class="aname" id="name-bull-end">THE BULL</div></div>
       <div class="endface"><span class="crown" id="crown-short">&#128081;</span><div class="avatar big" id="av-short-end"></div><div class="aname" id="name-short-end">THE SHORT</div></div>
@@ -997,8 +1226,8 @@ var HISTORY={ko:'The history: Coke traded near $60 in February 2020. The crash t
  aapl:'The history: Apple fell from $232 to $142 between October 2018 and January 2019 \u2014 about 39% \u2014 while remaining one of the most profitable companies on Earth. Within a year it passed its old high. Fear set the price; the business set the recovery.',
  luckin:'The history: Luckin claimed sales that never happened \u2014 about $310 million faked. From $51 in January 2020 to about $1 by June, a 98% loss. Selling the day the story broke saved most of your money. Buying the dip bought a lie.'};
 var LEVELS=[
- {id:'easy',name:'Easy',sub:'slow + rumor warnings',tickMs:170,secs:105,volMult:0.7,warn:true,fake:0},
- {id:'hard',name:'❄️ Avalanche',sub:'the snow mountain ride',tickMs:120,secs:90,volMult:1.0,warn:false,fake:0},
+ {id:'easy',name:'🏔️ Snow Peak',sub:'Easy • gentle slopes',tickMs:170,secs:105,volMult:0.7,warn:true,fake:0},
+ {id:'hard',name:'❄️ Avalanche',sub:'Hard • snowballs and avalanches',tickMs:120,secs:90,volMult:1.0,warn:false,fake:0},
  /* EXTREME RETIRED (Caleb, 2026-12-06): Chaos took its seat as the wild mode, so
     Extreme no longer plays a role and is not offered anywhere. The entry stays in
     the array ONLY to keep indices stable -- startRun refuses to start a
@@ -1009,7 +1238,9 @@ var LEVELS=[
     engine numbers (same tick, length, volatility, fake-headline rate) wearing the
     mountainside skin with the trailing rider and slide events. Solo only; always
     open (it is not part of the easy->hard unlock chain). */
- {id:'chaos',name:'\uD83C\uDF0B Chaos',sub:'wild ride + the mountain',tickMs:110,secs:95,volMult:1.45,warn:false,fake:0.25,alwaysOpen:true}
+ {id:'chaos',name:'\uD83C\uDF0B Chaos',sub:'Expert • mudslides and fake news',tickMs:110,secs:95,volMult:1.45,warn:false,fake:0.25,alwaysOpen:true},
+ {id:'lava',name:'🌋 Lava',sub:'Extreme • escape the heat',tickMs:120,secs:85,volMult:1.25,warn:false,fake:0.12,alwaysOpen:true},
+ {id:'jungle',name:'🌴 Jungle',sub:'Moderate • jump logs and rocks',tickMs:145,secs:100,volMult:0.9,warn:true,fake:0.05,alwaysOpen:true}
 ];
 /* v8 duel fairness (DUEL MODES ONLY; solo keeps each company's real character):
    drift is neutralized at the source (fair-coin news, Lemonade's wave centered,
@@ -1147,6 +1378,19 @@ function renderCardRow(){
   var det=$('card-detail');
   if(det&&!det.textContent)det.textContent=cardCount()?('You hold '+cardCount()+' of '+CARD_DEFS.length+' rule cards. Tap one to read its rule.'):'Do the rule in a game, earn the card forever. Tap a card to see how.';
 }
+
+/* Character identity shared across the picker, markers and actual riders. */
+function rivalArt(short,full,vehicle){
+ var a=short?'#ff4a51':'#ffc83d', b=short?'#8e172b':'#a96912', hair=short?'#392324':'#f4bb32', id=short?'bear':'bull';
+ var emblem=short?'<path d="M-8 -4Q-13 -10 -8 -12L-4 -9Q0 -11 4 -9L8 -12Q13 -10 8 -4L9 1Q0 8 -9 1Z" fill="'+a+'"/>':'<path d="M-3 -5Q-11 -4 -12 -11Q-6 -7 0 -7Q6 -7 12 -11Q11 -4 3 -5L5 1L0 6L-5 1Z" fill="'+a+'"/>';
+ var head='<g stroke-linejoin="round"><path d="M20 42Q12 29 18 16Q32 1 48 16Q56 25 50 42Z" fill="'+hair+'" stroke="#281e25" stroke-width="2"/><ellipse cx="17" cy="33" rx="5" ry="7" fill="#e5a273"/><ellipse cx="49" cy="33" rx="5" ry="7" fill="#e5a273"/><path d="M19 24Q19 15 34 15Q48 16 49 29L47 42Q41 53 33 53Q23 52 18 40Z" fill="#ffcda0" stroke="#9b583e" stroke-width="1.3"/><path d="M20 28Q24 23 30 27M36 27Q42 23 46 28" stroke="#563521" stroke-width="2.7" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="34" rx="4.4" ry="5.6" fill="white"/><ellipse cx="42" cy="34" rx="4.4" ry="5.6" fill="white"/><ellipse cx="28" cy="34" rx="2.5" ry="3.8" fill="#142239"/><ellipse cx="43" cy="34" rx="2.5" ry="3.8" fill="#142239"/><circle cx="28.7" cy="32" r=".9" fill="white"/><circle cx="43.7" cy="32" r=".9" fill="white"/><path d="M33 36l-2 4 4 1" fill="none" stroke="#c67b54" stroke-width="1.6"/><path d="'+(short?'M26 45Q33 40 42 43L40 47Q33 46 27 48Z':'M25 43Q34 47 43 41Q41 51 33 50Q28 49 25 43Z')+'" fill="#fff" stroke="#783d32" stroke-width="1.4"/>'+(short?'<path d="M16 24Q12 7 34 5Q51 5 53 22L61 26L46 27L42 20Q29 16 16 24Z" fill="#e63043" stroke="#72152b" stroke-width="2"/><path d="M24 8Q41 6 48 15" fill="none" stroke="#ff8180" stroke-width="2"/><path d="M17 27Q20 19 31 21L25 28Z" fill="#392324"/>':'<path d="M15 25L11 16L23 18L19 7L32 13L39 3L41 13L52 9L48 24Q34 16 15 25Z" fill="#f9c83f" stroke="#a96c13" stroke-width="1.5"/><path d="M16 19Q31 12 49 17" stroke="#14243d" stroke-width="6" fill="none"/><rect x="22" y="12" width="14" height="10" rx="4" fill="#8ee6ff" stroke="#e6f6ff" stroke-width="2"/><rect x="37" y="12" width="13" height="10" rx="4" fill="#356b93" stroke="#e6f6ff" stroke-width="2"/>')+'</g>';
+ if(!full)return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="'+(short?'#3d1420':'#17334f')+'" stroke="'+a+'" stroke-width="2"/><path d="M10 64Q15 48 33 48Q51 48 56 64Z" fill="#15243e"/><path d="M17 58L28 52H40L51 58" stroke="'+a+'" stroke-width="5" fill="none"/>'+head+'<g transform="translate(33 59) scale(.52)">'+emblem+'</g></svg>';
+ var body='<path d="M33 46Q22 47 18 63L26 75L45 75L54 61L46 46Z" fill="#15243e" stroke="#080f20" stroke-width="2"/><path d="M22 51L9 60L5 48M47 51L61 42L67 46" fill="none" stroke="'+a+'" stroke-width="10" stroke-linecap="round"/><circle cx="5" cy="46" r="5" fill="#ffcda0"/><circle cx="68" cy="46" r="5" fill="#ffcda0"/><path d="M29 72L17 84L25 91M42 72L54 81L61 88" stroke="#17253b" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M15 89L29 89M53 90L67 90" stroke="'+a+'" stroke-width="7" stroke-linecap="round"/><path d="M23 48Q12 47 3 36L0 43Q9 56 24 55Z" fill="'+a+'" stroke="'+b+'"/><g transform="translate(35 61) scale(.78)">'+emblem+'</g>';
+ var board='<path d="M2 92Q5 101 23 101H65Q79 99 82 85L65 91Z" fill="'+b+'" stroke="#101722" stroke-width="2"/><path d="M3 91Q12 87 24 90L65 89L81 84Q78 94 65 96H18Z" fill="'+a+'" stroke="#fff0c9" stroke-width="1.6"/><g transform="translate(46 92) scale(.44)">'+emblem+'</g>';
+ if(vehicle&&vehicle!=='sled'&&typeof VEH!=='undefined'&&VEH[vehicle])board='<svg x="0" y="75" width="84" height="40" viewBox="0 0 84 48">'+VEH[vehicle].replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 112"><g transform="translate(6 2)">'+body+'<g transform="translate(2 0)">'+head+'</g></g>'+board+'</svg>';
+}
+GIBBLET_SVG=rivalArt(false,false); SHORT_SVG=rivalArt(true,false);
 
 function goldFace(svg,bg){
   return svg.split('fill="'+bg+'"').join('fill="#caa20a"')
@@ -1400,10 +1644,11 @@ var GAME_URL='https://gibbs-capital.github.io/stock-surfer.html';
 var SEED_OVERRIDE=null;
 
 /* ---------- selection state ---------- */
-var sel={co:0,lv:0,chart:'line'};
+var sel={co:0,lv:0,chart:'line',lavaVehicle:null};
+try{var requestedMap=new URLSearchParams(location.search).get('map');var mapIndex=LEVELS.findIndex(function(l){return l.id===requestedMap&&!l.retired;});if(mapIndex>=0)sel.lv=mapIndex;}catch(e){}
 var pickEnter=true; /* arms the company cards' staggered entrance for the next renderPick (once per pick-screen show) */
 
-function show(id){
+function show(id){if(id!=='scr-game'){impactRelease();sensoryStop();}
   if(typeof TALLY!=='undefined'&&TALLY&&TALLY.active)tallyFinish(false);
   stopSeq(); setSpeaker(null);
   if(id==='scr-pick'&&$('scr-pick').classList.contains('hidden'))pickEnter=true; /* only a real transition onto the pick screen re-arms the entrance */
@@ -1438,7 +1683,7 @@ function renderPick(){
   LEVELS.forEach(function(l,i){
     if(l.retired)return; /* retired levels (Extreme) are never offered -- the pick screen shows Easy / Hard / Chaos */
     var b=document.createElement('button');
-    var locked=i>store.unlocked&&!l.alwaysOpen;
+    var locked=false; /* all published levels are available for practice and duels */
     b.innerHTML=l.name+'<span class="sub">'+(locked?'clear the level before to unlock':l.sub)+'</span>';
     if(i===sel.lv)b.className='sel';
     if(l.id==='chaos')b.classList.add('chaosbtn');
@@ -1452,15 +1697,15 @@ function renderPick(){
 
 /* ---------- game state ---------- */
 var G=null;
-function newTrader(name){return {name:name,cash:1000,shares:0,buyPrice:0,cool:0,perfects:0,wins:0,streak:0,bestStreak:0,trades:[],fearBuy:false,fearWins:0,side:'long',shortShares:0,shortPrice:0,shortStake:0,holdStart:-1,holdPaid:0,holdBonus:0,holdQuarters:0,crits:{}};}
-function traderValue(t,price){
+function newTrader(name){return {name:name,cash:1000,shares:0,buyPrice:0,cool:0,perfects:0,wins:0,streak:0,bestStreak:0,trades:[],fearBuy:false,fearWins:0,arcadeLives:3,arcadeDead:false,side:'long',shortShares:0,shortPrice:0,shortStake:0,holdStart:-1,holdPaid:0,holdBonus:0,holdQuarters:0,crits:{}};}
+function traderValue(t,price){if(t.arcadeDead)return 0;
   var v=t.cash+t.shares*price;
   if(t.shortShares>0)v+=t.shortStake+(t.shortPrice-price)*t.shortShares;
   return v;
 }
 function isShortTrader(t){return !!(t&&(t.side==='short'||t.shortShares>0));}
 function doShort(t,price){
-  if(t.shortShares>0||t.shares>0||t.cash<=0.01)return false;
+  if(t.arcadeDead||t.heatBurned||t.shortShares>0||t.shares>0||t.cash<=0.01)return false;
   t.shortShares=t.cash/price; t.shortPrice=price; t.shortStake=t.cash; t.cash=0;
   t.holdStart=G.tick; t.holdPaid=0;
   t.trades.push({type:'short',price:price,tick:G.tick,why:''});
@@ -1479,7 +1724,7 @@ function doCover(t,price,auto){
   return rec;
 }
 function doBuy(t,price,why){
-  if(t.shares>0||t.cash<=0.01)return false;
+  if(t.arcadeDead||t.heatBurned||t.shares>0||t.cash<=0.01)return false;
   t.shares=t.cash/price; t.cash=0; t.buyPrice=price;
   t.holdStart=G.tick; t.holdPaid=0;
   t.trades.push({type:'buy',price:price,tick:G.tick,why:why||''});
@@ -1570,12 +1815,18 @@ function startRun(mode){
   else if(SEED_OVERRIDE!==null){seed=SEED_OVERRIDE; SEED_OVERRIDE=null;}
   else seed=(Date.now()%2000000000)+Math.floor(Math.random()*99991)+7;
   if(LEVELS[lvIdx]&&LEVELS[lvIdx].retired)lvIdx=1; /* Extreme is retired: any path still carrying it (an old live/spectate start message, a forced selection) lands on Hard -- no Extreme run can ever start */
-  if(mode!=='solo'&&LEVELS[lvIdx]&&LEVELS[lvIdx].id==='chaos')lvIdx=1; /* Chaos is solo-only: duel/live/spectate entry points fall back to Hard */
-  var lv=LEVELS[lvIdx], co=COMPANIES[coIdx];
-  var isChaos=(mode==='solo'&&lv.id==='chaos');
+  
+  var lv=Object.assign({},LEVELS[lvIdx]), co=COMPANIES[coIdx];
+  var multi=mode!=='solo';
+  var historical=lvIdx===1&&typeof REAL!=='undefined'&&REAL[co.realKey];
+  var baseTicks=Math.round(lv.secs*1000/lv.tickMs);
+  if(multi){lv.tickMs=historical?300000/(historical.days.length*5):Math.max(240,lv.tickMs*2); lv.secs=300;}
+  var isChaos=lv.id==='chaos';
   var isAva=(mode==='solo'&&lv.id==='hard');
-  var rideOn=(mode==='solo'&&(lv.id==='chaos'||lv.id==='easy'||lv.id==='hard'))||(mode!=='solo'&&lv.id==='easy'); /* AVALANCHE (Phase 4): the ride now belongs to Easy, Chaos AND Avalanche (solo lv 1 -- it was rider-free as Hard); duel/live riders stay Easy-only, exactly the gating duels already had. */
-  var totalTicks=Math.round(lv.secs*1000/lv.tickMs);
+  var isLava=lv.id==='lava';
+  if(isLava&&!LAVA_VEHICLES[sel.lavaVehicle]){if(multi)sel.lavaVehicle='shield';else{renderBrief(mode);return;}}
+  var rideOn=['chaos','easy','hard','lava','jungle'].indexOf(lv.id)>=0;
+  var totalTicks=multi?Math.round(300000/lv.tickMs):baseTicks;
   var randFn=mulberry32(seed);
   var startPrice=60+randFn()*50;
   G={mode:mode, co:co, coIdx:coIdx, lv:lv, lvIdx:lvIdx, seed:seed,
@@ -1598,6 +1849,8 @@ function startRun(mode){
      predAsked:0, predGreed:false, predFear:false, predShowing:false, predKind:null, predPending:null, predReact:null, predLastTick:-1000000, predPrevRsi:null, predRot:0,
      slideKind:null, slideUntil:0, slideCoolUntil:0, slideCount:0, headXY:null,
      newCards:[], skepticUntil:0, tinaBeat:false, tinaBoss:(mode==='solo'&&(lvIdx===1||lv.id==='chaos'))};
+  G.lava=isLava; G.lavaVehicle=isLava?sel.lavaVehicle:null; G.lavaHeat=0; G.lavaBurned=false; G.lavaNext=Math.round(9000/lv.tickMs); G.lavaWarn=0; G.lavaBlast=0; G.lavaEscapes=0; G.lavaEruptions=0; G.lavaFace=''; if(isLava)G.zone='lava'; if(lv.id==='jungle')G.zone='jungle';
+  G.arcade=true;G.arcadeBursts=[];G.arcadeEndAt=null; G.hazardRand=mulberry32((seed^0x424a9163)>>>0); G.hazardNext=Math.ceil(7*1000/lv.tickMs); G.obstacle=null; G.duelLava=multi&&isLava; G.duelHeatRand=mulberry32((seed^0x713c9a5d)>>>0);
   G.visRand=mulberry32(((seed||1)^0x5f3759df)>>>0); /* AVALANCHE cosmetic stream: coin/snow timing never touches G.rand */
   G.prices.push(G.price);
   if(mode==='duel'){G.p2.side='short'; G.p2.name='Player 2 \u00B7 THE SHORT';}
@@ -1607,7 +1860,7 @@ function startRun(mode){
   if(mode==='spectate'){G.you.side='long'; G.you.name='Player 1 \u00B7 THE BULL'; G.opp.side='short'; G.opp.name='Player 2 \u00B7 THE SHORT';} /* the watcher always watches the same canonical game: Bull in the main seat, Short mirrored */
   if(co.id==='house')G.breakTick=Math.floor(totalTicks*(0.5+G.rand()*0.15));
   /* Advanced levels replay REAL history (solo only) */
-  var realData=(mode!=='duel'&&lvIdx===1&&typeof REAL!=='undefined')?REAL[co.realKey]:null;
+  var realData=historical||null;
   if(realData){
     G.real=realData; G.dayIdx=0; G.tickInDay=0; G.dayPath=null;
     G.totalTicks=realData.days.length*5;
@@ -1637,21 +1890,23 @@ function startRun(mode){
       if(G.rand()<0.65)G.chargeCand.push(Math.floor(totalTicks*(raidWins[rwi][0]+G.rand()*(raidWins[rwi][1]-raidWins[rwi][0]))));
     }
   }
-  show('scr-game');
+  show('scr-game');sensoryStart();sensoryTone(440,750,.22,.32,0,'triangle');if(mode!=='spectate')impactPrepare();
   $('scr-game').classList.toggle('duel',mode==='duel'||mode==='live');
   $('scr-game').classList.toggle('spectate',mode==='spectate');
   $('scr-game').classList.toggle('chaos',isChaos);
+  $('scr-game').classList.toggle('lava',isLava);
+  $('lava-meter').classList.toggle('hidden',!isLava); $('lava-crash').classList.add('hidden'); $('scr-game').classList.remove('lava-erupt');
   $('scr-game').classList.toggle('ride',rideOn);
   /* LANDSCAPE PASS: solo + live + chaos get the side-rail grid on wide screens;
      the same-phone duel gets its own left/right split class. Portrait is untouched. */
   $('scr-game').classList.toggle('rail',mode==='solo'||mode==='live');
   $('scr-game').classList.toggle('samephone',mode==='duel');
-  setupRider(rideOn); hidePred();
+  setupRider(rideOn); $('end-dead-face').classList.add('hidden'); $('rider').classList.remove('arcade-damaged');$('rider2').classList.remove('arcade-damaged');$('arcade-stats').dataset.key=''; $('jump-one').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP';$('jump-two').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP'; updateArcadeLives(); hidePred(); updateCaption(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
   var cfl=$('g-cardflip'); if(cfl){cfl.classList.remove('show'); cfl.classList.remove('flip');}
   var rh=$('g-rotate-hint'); if(rh)rh.classList.toggle('showhint',isChaos&&!chaosHintDismissed);
   $('p2panel').classList.toggle('hidden',mode!=='duel');
   var p2p=$('p2panel'); if(p2p)p2p.classList.toggle('shortpanel',mode==='duel');
-  var rw=$('g-rsiwrap'); if(rw)rw.classList.toggle('hidden',mode==='duel'||mode==='live'||mode==='spectate');
+  var rw=$('g-rsiwrap'); if(rw)rw.classList.remove('hidden');
   var gcc=$('g-coins'); if(gcc){gcc.classList.toggle('hidden',!isAva); gcc.textContent='\uD83E\uDE99 \u00D70';}
   var bd=$('g-board'); if(bd)bd.classList.toggle('hidden',mode==='duel'||mode==='live');
   $('g-news').textContent=co.emoji+' '+co.name+' — the market is open!';
@@ -1688,6 +1943,7 @@ function tick(){
   if(G.tapPaused)return; /* chart-tap pause: the seeded path simply waits -- resume continues the identical run */
   if(G.pauseAtTick!==null&&G.pauseAtTick!==undefined&&G.tick>=G.pauseAtTick){G.pauseAtTick=null; setTapPaused(true); return;} /* a synced live pause lands exactly on its tick */
   G.tick++;
+  if(G.arcadeEndAt!==null){updateHUD();drawChart();if(G.tick>=G.arcadeEndAt){stopTimer();liveFinish();}return;}
   var co=G.co, lv=G.lv;
   var pct, prev=G.price;
   if(G.real){realStep(); pct=G.price/prev-1;}
@@ -1766,9 +2022,11 @@ function tick(){
   if(G.voiceCool>0)G.voiceCool--;
   if(G.critHold>0)G.critHold--;
   if(G.critQueued&&!G.critShowing&&!G.predShowing&&Date.now()>=(G.critFreeUntil||0)){var qc=G.critQueued; G.critQueued=null; fireCrit(qc);}
-  raidThink(); tauntThink(); holdThink();
+  raidThink(); tauntThink(); if(!G.lava)holdThink();
   if(G.mode==='solo')cardThink();
-  if(G.ride){chaosZoneThink(); if(G.ava){avaSlideThink(); avaThink();} else chaosSlideThink();}
+  if(G.lava){if(G.duelLava)duelLavaThink();else lavaThink(); if(!G.duelLava&&G.lavaBurned){updateHUD(); drawChart(); stopTimer(); var dead=G; setTimeout(function(){if(G===dead&&!G.endDone)endRun();},1800);return;}} else if(G.ride){chaosZoneThink(); if(G.ava){avaSlideThink(); avaThink();} else if(G.lv.id!=='jungle')chaosSlideThink();}
+  sharedObstacleThink();
+  if(G.arcadeEndAt!==null){updateHUD();drawChart();return;}
   coachThink(); carreyThink();
   updateHUD();
   drawChart();
@@ -1781,6 +2039,7 @@ function tick(){
   }
   predThink();
   updateRSI();
+  if(G.chart==='candle'&&$('wick-coach')&&G.tick>=Math.ceil(12000/G.lv.tickMs)&&!(G.wickLessonUntil>=G.tick))$('wick-coach').classList.add('hidden');
   if(G.tick>=G.totalTicks){stopTimer(); liveFinish();}
 }
 function feedCandle(openP,closeP,pct){
@@ -1796,23 +2055,48 @@ function feedCandle(openP,closeP,pct){
     if(mid>c.h)c.h=mid;
     if(mid<c.l)c.l=mid;
   }
-  c.c=closeP; c.n++;
+  c.h=Math.max(c.h,openP,closeP); c.l=Math.min(c.l,openP,closeP); c.c=closeP; c.n++;
   if(c.n>=(G.real?5:6)){G.candles.push(c); G.curCandle=null; updateCaption();}
+}
+function wickSignal(c){
+ if(!c)return '';var range=c.h-c.l,body=Math.abs(c.c-c.o),upper=c.h-Math.max(c.o,c.c),lower=Math.min(c.o,c.c)-c.l;
+ if(range<=0)return '';
+ if(lower>range*.5&&lower>2*body&&lower>1.6*upper)return 'lower';
+ if(upper>range*.5&&upper>2*body&&upper>1.6*lower)return 'upper';
+ return '';
+}
+function wickPicture(signal){
+ function example(lower){
+ var color=lower?'#55e3a6':'#ff7880',body=lower?'#e85864':'#37bd85',y=lower?20:48,fire=lower?73:19,dir=lower?1:-1;
+ return '<div class="wick-example"><svg viewBox="0 0 92 88" aria-hidden="true"><path d="M24 8V79" stroke="'+body+'" stroke-width="2"/><rect x="16" y="'+y+'" width="16" height="21" rx="2" fill="'+body+'"/><g transform="translate(24 '+fire+') scale(1 '+dir+')"><path d="M0 0C-13 -7 -7 -18 -5 -21C-1 -14 2 -29 5 -29C3 -17 14 -9 0 0Z" fill="#ff842b"/><path d="M0 -1Q-8 -9 0 -16Q9 -8 0 -1" fill="#ffe7a0"/></g><path d="M42 48L73 '+(lower?18:76)+'M63 '+(lower?18:76)+'H73V'+(lower?28:66)+'" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><div><b style="color:'+color+'">'+(lower?'BULLISH • buyers fight back':'BEARISH • sellers fight back')+'</b><small>'+(lower?'Long lower wick · possible rise':'Long upper wick · possible fall')+'</small></div></div>';
+ }
+ return (signal?example(signal==='lower'):example(true)+example(false))+'<small class="wick-note">Wait for confirmation.</small>';
+}
+function wickFlame(ctx,x,y,dir,size,phase){
+ var t=performance.now()/1000,h=size*(1+.12*Math.sin(t*14+phase)),sway=Math.sin(t*10+phase)*size*.14;
+ ctx.save();ctx.translate(x,y);ctx.scale(1,dir);
+ var glow=ctx.createRadialGradient(0,-h*.35,0,0,-h*.35,h);glow.addColorStop(0,'rgba(255,161,44,.28)');glow.addColorStop(1,'rgba(255,110,0,0)');ctx.fillStyle=glow;ctx.fillRect(-h,-h*1.5,h*2,h*2);
+ ctx.fillStyle='#ff812d';ctx.beginPath();ctx.moveTo(-h*.25,0);ctx.bezierCurveTo(-h*.55,-h*.42,sway,-h*.55,sway,-h);ctx.bezierCurveTo(h*.42,-h*.52,h*.45,-h*.2,h*.25,0);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#ffe49a';ctx.beginPath();ctx.moveTo(-h*.13,0);ctx.quadraticCurveTo(-h*.25,-h*.28,sway*.5,-h*.58);ctx.quadraticCurveTo(h*.26,-h*.25,h*.13,0);ctx.fill();ctx.restore();
 }
 function candleRead(c){
   var range=c.h-c.l; if(range<=0)return 'a flat line — nobody won that round.';
   var body=Math.abs(c.c-c.o), up=c.c>=c.o;
   var topWick=c.h-Math.max(c.o,c.c), botWick=Math.min(c.o,c.c)-c.l;
-  if(body<range*0.12)return 'a DOJI — buyers and sellers tied. The next candle decides.';
-  if(botWick>range*0.5&&body<range*0.35)return 'a HAMMER — sellers pushed it way down, buyers fought back. Often a bottom.';
-  if(topWick>range*0.5&&body<range*0.35)return 'a LONG TOP WICK — buyers pushed it way up, sellers shoved it back. Often a top.';
+  if(botWick>range*0.5&&botWick>2*body&&botWick>1.6*topWick)return 'LONG LOWER WICK — buyers rejected lower prices. Wait for confirmation.';
+  if(topWick>range*0.5&&topWick>2*body&&topWick>1.6*botWick)return 'LONG UPPER WICK — sellers rejected higher prices. Wait for confirmation.';
+  if(body<range*0.12)return 'a DOJI — open and close nearly equal; direction is uncertain.';
   if(body>range*0.7)return up?'a BIG GREEN candle — buyers won that round, big.':'a BIG RED candle — sellers won that round, big.';
   return up?'a green candle — buyers won, but not by a mile.':'a red candle — sellers won, but not by a mile.';
 }
 function updateCaption(){
-  if(!G||G.chart!=='candle'||G.candles.length===0){$('g-caption').textContent=''; return;}
-  var c=G.candles[G.candles.length-1];
-  $('g-caption').textContent='Last candle: '+candleRead(c);
+  var tip=$('wick-coach');
+  if(!G||G.chart!=='candle'){ $('g-caption').textContent='';if(tip)tip.classList.add('hidden');return;}
+  var c=G.candles[G.candles.length-1],signal=wickSignal(c);
+  $('g-caption').textContent='';
+  if(signal){G.wickLesson=signal;G.wickLessonUntil=G.tick+Math.ceil(12000/G.lv.tickMs);}
+  if(tip){var active=G.wickLessonUntil>=G.tick?G.wickLesson:'';var show=!!active||G.tick<Math.ceil(12000/G.lv.tickMs);tip.classList.toggle('hidden',!show);if(tip.dataset.signal!==active||!tip.innerHTML){tip.innerHTML=wickPicture(active);tip.dataset.signal=active;}}
+
 }
 
 function eddieThink(){
@@ -2172,7 +2456,9 @@ function playerTrade(){
   if(G.tapPaused)return; /* no trade may execute into a frozen tick */
   if(G.skepticUntil)G.skepticUntil=0; /* touching the button while the lie is live spends the NEWS SKEPTIC card */
   var you=G.you;
+  if(you.arcadeDead||G.lava&&(G.lavaBurned||you.heatBurned))return;
   var wasIn=you.shares>0;
+  if(G.lava&&wasIn&&G.lavaWarn){G.lavaEscapes++;}
   if(isShortTrader(you)){
     var wasShort=you.shortShares>0;
     if(!wasShort){if(doShort(you,G.price)){G.carreyEvent='youbuy'; flagFeed('You SHORTED at '+money(G.price)+' \u2014 you make money if the price FALLS. Cover before it climbs too far!'); shortPraiseHook('entry',null,you);}}
@@ -2220,6 +2506,7 @@ function p2Trade(){
   if(!G||G.mode==='spectate')return; /* SPECTATE is read-only */
   if(G.tapPaused)return; /* frozen is frozen for both seats */
   var t=G.p2;
+  if(t.arcadeDead||t.heatBurned)return;
   if(t.shortShares<=0){if(doShort(t,G.price)){flagFeed('Player 2 \u00B7 THE SHORT shorted at '+money(G.price)+' \u2014 he makes money if the price FALLS.'); shortPraiseHook('entry',null,t);}}
   else{var rec=doCover(t,G.price,false); if(rec){flagFeed('Player 2 \u00B7 THE SHORT covered at '+money(G.price)+' ('+(rec.profit>=0?'+':'')+money(rec.profit)+').'); shortPraiseHook('cover',rec,t);}}
   updateHUD(); drawChart();
@@ -2331,6 +2618,10 @@ var VEH={
  tractor:'<svg viewBox="0 0 84 48"><rect x="30" y="4" width="4" height="12" rx="2" fill="#5b6670"/><path d="M12 30 L20 14 H44 L50 24 L58 24 V32 H52" fill="#3e9e4f"/><rect x="20" y="6" width="16" height="12" rx="2" fill="#2f7d3e"/><rect x="23" y="8.5" width="10" height="7" rx="1" fill="#bfe3ef"/><rect x="46" y="16" width="14" height="8" rx="2" fill="#357f43"/><circle cx="58" cy="34" r="12" fill="#22262b"/><circle cx="58" cy="34" r="5.5" fill="#d8b24a"/><circle cx="18" cy="38" r="8" fill="#22262b"/><circle cx="18" cy="38" r="3.5" fill="#d8b24a"/></svg>',
  boat:'<svg viewBox="0 0 84 46"><path d="M40 4 V24" stroke="#8a5a3b" stroke-width="3"/><polygon points="43,5 43,23 62,23" fill="#f5f0e1"/><polygon points="37,9 37,23 24,23" fill="#d8b24a"/><path d="M6 26 H78 L68 42 H18 Z" fill="#b03a2e"/><rect x="6" y="24" width="72" height="4" rx="2" fill="#8a2a20"/><path d="M14 45 q6-3 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#7ec3ee" stroke-width="2.5" stroke-linecap="round"/></svg>'
 };
+
+VEH.rocket='<svg viewBox="0 0 84 44"><path d="M5 23L24 16L24 30Z" fill="#ff9b20"/><path d="M20 13H58L79 23L58 33H20Z" fill="#c7d2e0" stroke="#ff5f38" stroke-width="2"/><circle cx="57" cy="23" r="7" fill="#4bbcf1"/></svg>';
+VEH.buggy='<svg viewBox="0 0 84 44"><path d="M8 28L17 15H39L47 7H61L73 28Z" fill="#ffb33f"/><circle cx="20" cy="33" r="10" fill="#292529"/><circle cx="64" cy="33" r="10" fill="#292529"/></svg>';
+VEH.shield='<svg viewBox="0 0 84 44"><rect x="5" y="24" width="74" height="17" rx="8" fill="#26272a" stroke="#9da7af" stroke-width="2"/><path d="M12 24L19 13H37L42 4H60L72 24Z" fill="#89959c" stroke="#e4c278" stroke-width="2"/><rect x="43" y="8" width="13" height="10" rx="2" fill="#65c8df"/></svg>';
 /* AVALANCHE (Phase 4, Caleb 2026-12-06): Hard re-themed as Chaos's snow sibling.
    Same level seat (index 1), same engine parameters -- the layer is ride + zones +
    coins + events, and it consumes NO seeded draws (visuals run on G.visRand and
@@ -2344,9 +2635,11 @@ function chaosZone(){
   var p=G.tick/G.totalTicks;
   return p<0.4?'snow':(p<0.7?'mud':'water');
 }
-function zoneTable(){return (G&&G.ava)?AVA_ZONES:CHAOS_ZONES;}
+var JUNGLE_ZONES={jungle:{veh:'sled',label:'🌴 JUNGLE TRAIL',cap:'',col:'#9de8a5',tint:'rgba(49,125,72,.48)'}};
+function zoneTable(){return (G&&G.lv.id==='jungle')?JUNGLE_ZONES:(G&&G.lava)?LAVA_ZONES:(G&&G.ava)?AVA_ZONES:CHAOS_ZONES;}
 function zoneKey(){
   if(!G)return 'snow';
+  if(G.lv.id==='jungle')return 'jungle';
   if(G.ava){var p=G.totalTicks>0?G.tick/G.totalTicks:0; return p<0.4?'frost':(p<0.7?'blizzard':'whiteout');}
   return chaosZone();
 }
@@ -2378,7 +2671,7 @@ function riderEntryFor(t){
 function riderEntryTrade(){ return riderEntryFor(G?G.you:null); }
 function riderEntryPrice(t){ var bt=riderEntryFor(t); return bt?bt.price:0; }
 function riderTickFor(t){
-  if(!G||!G.ride||!t)return null;
+  if(!G||!G.ride||!t||t.arcadeDead)return null;
   if(t.shares<=0&&t.shortShares<=0)return null;
   var bt=riderEntryFor(t); if(!bt)return null;
   return Math.max(bt.tick,G.tick-G.riderLag);
@@ -2411,8 +2704,9 @@ function placeRiderOn(el,vehId,vehKey,t,x,y,deg){
   if(!el||!G||!t)return;
   var cv=$('chart');
   var ox=(cv&&cv.offsetLeft)||0, oy=(cv&&cv.offsetTop)||0;
-  var veh=zoneTable()[G.zone].veh;
-  if(veh!==G[vehKey]){G[vehKey]=veh; var ve=$(vehId); if(ve)ve.innerHTML=VEH[veh];}
+  /* Rider positions follow the interpolated visual clock in both chart modes. */
+  var veh=G.lava?G.lavaVehicle:zoneTable()[G.zone].veh;
+  var artKey=veh+':'+(isShortTrader(t)?'short':'bull'); if(artKey!==G[vehKey]){G[vehKey]=artKey; var ve=$(vehId); if(ve)ve.innerHTML=rivalArt(isShortTrader(t),true,veh);}
   /* rattle while HIS slope is falling away under him (for the Bear: his inverse slope) */
   var rt=riderTickFor(t);
   var falling=false;
@@ -2421,7 +2715,7 @@ function placeRiderOn(el,vehId,vehKey,t,x,y,deg){
   el.classList.remove('hidden');
   el.style.left=(ox+x)+'px';
   el.style.top=(oy+y)+'px';
-  el.style.transform='translate(-50%,-88%) rotate('+deg.toFixed(1)+'deg)';
+  if(isShortTrader(t)){var h=el.offsetHeight||50; var limit=Math.max(12,(cv.clientHeight||230)-h-10);el.style.top=(oy+clamp(y+3,8,limit))+'px';el.style.transformOrigin='50% 88%';el.style.transform='translate(-50%,-88%) rotate('+deg.toFixed(1)+'deg) scaleY(-1)';}else{el.style.transformOrigin='50% 88%';el.style.transform='translate(-50%,-88%) rotate('+deg.toFixed(1)+'deg)';}
 }
 function placeRider(x,y,deg){ placeRiderOn($('rider'),'rider-veh','riderVeh',G?G.you:null,x,y,deg); }
 function placeRider2(x,y,deg){ placeRiderOn($('rider2'),'rider2-veh','riderVeh2',otherTrader(),x,y,deg); }
@@ -2455,13 +2749,218 @@ function riderExitHop(t){
 }
 /* draw one trader's flag + rider through a branch's point function ptFn(tick, trader)
    -> {x, y, deg} (null when the lagged point is off the visible window) */
+function jumpHeight(t,tk){if(!t||!t.jumpSpan||tk<t.jumpStart||tk>=t.jumpUntil)return 0;return 64*Math.sin(Math.PI*clamp((tk-t.jumpStart)/t.jumpSpan,0,1));}
+function lavaAirborne(t,tk){return jumpHeight(t,tk)>1;}
+function lavaHeatStep(heat,active,air,dt,reserve,eruption,hit){return clamp(heat+(active?(air?-48*dt:100*dt/reserve):-18*dt)+(active&&eruption?(air?5:24):0)+(active&&hit?15:0),0,100);}
+function applyJump(t,tk){if(!t||t.heatBurned||t.jumpUntil>tk)return; t.jumpSpan=Math.max(4,Math.ceil((G.lava?1650:1350)/G.lv.tickMs));t.jumpStart=tk;t.jumpUntil=tk+t.jumpSpan;sensoryJump(t);if(G.lava){if(G.duelLava)t.heat=clamp((t.heat||0)-10,0,100);else if(t===G.you)G.lavaHeat=clamp(G.lavaHeat-10,0,100);}}
+function jumpRider(t){if(!G||G.tapPaused||G.endDone||G.arcadeEndAt!==null||!t||t.arcadeDead||t.heatBurned||riderTickFor(t)===null||t.jumpUntil>G.tick||G.tick<(t.jumpUntil||0)+Math.ceil(180/G.lv.tickMs))return;applyJump(t,G.tick);if(G.mode==='live'&&t===G.you&&LIVE&&LIVE.conn){var msg={t:'jump',tick:G.tick,who:isShortTrader(t)?'short':'bull'};try{LIVE.conn.send(msg);if(LIVE.isHost)liveToWatchers(msg);}catch(e){}}drawChart();}
+/* Shared obstacle clock runs independently of chart animation. */
+function obstacleProgress(o,tk){return clamp((tk-o.born)/(o.end-o.born),0,1);}
+function obstacleX(o,tk,W){return W+48-(W+96)*obstacleProgress(o,tk);}
+function hearts(t){var n=t.arcadeLives,html='';for(var i=0;i<3;i++)html+='<svg class="life-heart '+(i<n?'alive':'lost')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2 15 2 7.9C2 2.5 8.5 .9 12 6c3.5-5.1 10-3.5 10 1.9C22 15 12 21 12 21Z"/></svg>';return html;}
+function updateArcadeLives(){if(!G)return;var chip=$('arcade-stats');if(!chip)return;var a=G.you,b=G.duelMode?otherTrader():null;
+ var key=[a.arcadeLives,a.arcadeCoins||0,isShortTrader(a),b?b.arcadeLives:'',b?b.arcadeCoins||0:''].join('|');
+ if(chip.dataset.key===key)return;chip.dataset.key=key;
+ function seat(t,label){return '<span class="life-seat"><b>'+label+'</b><span class="life-hearts">'+hearts(t)+'</span><small>🪙 '+(t.arcadeCoins||0)+'</small></span>';}
+ chip.innerHTML=seat(a,b?(isShortTrader(a)?'BEAR':'BULL'):'LIVES')+(b?seat(b,isShortTrader(b)?'BEAR':'BULL'):'');
+ chip.setAttribute('aria-label','Your lives: '+a.arcadeLives+' of 3'+(b?', rival lives: '+b.arcadeLives+' of 3':''));
+}
+/* Hardware feedback is opt-out; camera permission is always browser-controlled.
+   No camera frames are read, displayed, saved or transmitted. */
+var impactEnabled=true,impactTrack=null,impactRequest=null,impactTimer=null,impactGeneration=0,impactPulseId=0,impactTail=Promise.resolve(),impactDenied=false,impactLastStatus='',impactCameraId=null,impactPreview=null;
+try{impactEnabled=localStorage.getItem('gc-impact-effects')!=='off';}catch(e){}
+function impactStatus(msg){var b=$('impact-toggle'),p=$('impact-status');if(msg)impactLastStatus=msg;if(b){b.textContent='Impact effects: '+(impactEnabled?'ON':'OFF');b.setAttribute('aria-pressed',String(impactEnabled));}if(p)p.textContent=!impactEnabled?'Flashlight and vibration disabled.':msg||impactLastStatus||(impactTrack?'Flashlight ready.':'Vibration + flashlight on supported phones.');}
+function impactRelease(){impactGeneration++;impactPulseId++;if(impactTimer)clearTimeout(impactTimer);impactTimer=null;var t=impactTrack;impactTrack=null;if(impactPreview){impactPreview.pause();impactPreview.srcObject=null;impactPreview.remove();impactPreview=null;}if(t){try{t.stop();}catch(e){}}}
+async function impactPrepare(force){
+ if(!impactEnabled||document.hidden)return null;if(impactTrack&&impactTrack.readyState==='live')return impactTrack;if(impactRequest)return impactRequest;
+ if(impactDenied&&!force)return null;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){impactStatus('Camera access unsupported in this browser.');return null;}
+ if(!force&&!window.matchMedia('(pointer: coarse)').matches)return null;
+ var gen=impactGeneration;
+ impactStatus('Connecting to rear camera… allow camera access if asked.');
+ impactRequest=(async function(){
+ var stream=null,t=null;
+ try{
+ try{stream=await navigator.mediaDevices.getUserMedia({video:impactCameraId?{deviceId:{exact:impactCameraId}}:{facingMode:{exact:'environment'}},audio:false});}
+ catch(e){if(e.name==='NotAllowedError'||e.name==='SecurityError')throw e;stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});}
+ t=stream.getVideoTracks()[0];stream.getTracks().forEach(function(x){if(x!==t)x.stop();});
+ if(!t)return null;if(gen!==impactGeneration||!impactEnabled||document.hidden){t.stop();return null;}
+ var caps=t.getCapabilities?t.getCapabilities():{};
+ function supportsTorch(track){var c=track.getCapabilities?track.getCapabilities():{};return c.torch===true||(Array.isArray(c.torch)&&c.torch.includes(true));}
+ if(!supportsTorch(t)){
+ var current=t.getSettings?t.getSettings().deviceId:null;
+ var devices=await navigator.mediaDevices.enumerateDevices();
+ var choices=devices.filter(function(d){return d.kind==='videoinput'&&d.deviceId&&d.deviceId!==current&&!/front|selfie|user facing/i.test(d.label);});
+ choices.sort(function(a,b){return Number(/back|rear|environment/i.test(b.label))-Number(/back|rear|environment/i.test(a.label));});
+ if(choices.length){t.stop();t=null;for(var i=0;i<choices.length;i++){
+ if(gen!==impactGeneration||!impactEnabled||document.hidden)return null;
+ try{var candidate=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:choices[i].deviceId}},audio:false});var ct=candidate.getVideoTracks()[0];if(ct&&supportsTorch(ct)){t=ct;break;}candidate.getTracks().forEach(function(tr){tr.stop();});}catch(e){}
+ }}
+ }
+ if(!t||!supportsTorch(t)){if(t)t.stop();impactDenied=true;impactStatus('No camera exposes flashlight control to Chrome ('+(typeof devices!=='undefined'?devices.filter(function(d){return d.kind==='videoinput';}).length:1)+' cameras detected).');return null;}
+ if(gen!==impactGeneration||!impactEnabled||document.hidden){t.stop();return null;}
+ impactCameraId=t.getSettings?t.getSettings().deviceId:null;
+ impactTrack=t;var preview=document.createElement('video');preview.muted=true;preview.autoplay=true;preview.playsInline=true;preview.setAttribute('playsinline','');preview.setAttribute('aria-hidden','true');preview.style.cssText='position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;bottom:0;left:0';document.body.appendChild(preview);impactPreview=preview;preview.srcObject=new MediaStream([t]);try{await preview.play();}catch(e){}if(gen!==impactGeneration||impactTrack!==t){t.stop();return null;}var photoModes=[];try{if(typeof ImageCapture==='function'){var pc=await new ImageCapture(t).getPhotoCapabilities();photoModes=pc.fillLightMode||[];}}catch(e){}t.onended=function(){if(impactTrack===t){impactTrack=null;impactStatus('Camera disconnected. Tap Test flashlight to reconnect.');}};
+ impactDenied=false;impactStatus('Rear camera active · photo flash '+(photoModes.includes('flash')?'supported':'not reported')+' · torch test ready.');return t;
+ }catch(e){if(t)t.stop();impactDenied=true;impactStatus('Flashlight unavailable: '+(e.name||'camera error')+'. Check Chrome camera permission.');return null;}
+ })().finally(function(){impactRequest=null;});
+ return impactRequest;
+}
+async function setImpactTorch(t,on){
+ try{await t.applyConstraints({advanced:[{torch:on}]});var settings=t.getSettings?t.getSettings():{};if(typeof settings.torch==='boolean'&&settings.torch!==on)await t.applyConstraints({torch:{exact:on}});}
+ catch(e){await t.applyConstraints({torch:{exact:on}});}
+ var st=t.getSettings?t.getSettings():{};if(typeof st.torch==='boolean'&&st.torch!==on)throw Error('Camera did not switch flashlight');
+}
+function impactHardware(fatal,test){
+ if(!impactEnabled)return Promise.resolve(false);
+ var duration=280,gap=220;
+ var t=impactTrack;
+ if(!t||t.readyState!=='live'||document.hidden){
+ try{if(typeof navigator.vibrate==='function')navigator.vibrate([duration,gap,duration]);}catch(e){}
+ if(!document.hidden&&!test)return impactPrepare().then(function(track){return track?impactHardware(fatal,true):false;});
+ return Promise.resolve(false);
+ }
+ var id=++impactPulseId;if(impactTimer)clearTimeout(impactTimer);
+ function current(){return id===impactPulseId&&impactTrack===t&&impactEnabled&&!document.hidden;}
+ function wait(ms){return new Promise(function(resolve){setTimeout(resolve,ms);});}
+ impactTail=impactTail.catch(function(){}).then(async function(){
+ if(!current())return false;
+ try{
+ for(var i=0;i<2;i++){
+ if(!current())return false;
+ await setImpactTorch(t,true);
+ if(!current())return false;
+ try{if(typeof navigator.vibrate==='function')navigator.vibrate(duration);}catch(e){}
+ await wait(duration);
+ if(impactTrack!==t)return false;
+ await setImpactTorch(t,false);
+ if(!current())return false;
+ if(i===0)await wait(gap);
+ }
+ impactStatus((test?'Test: ':'Hit: ')+'Two short flashlight pulses sent.');
+ return true;
+ }finally{if(impactTrack===t){try{await setImpactTorch(t,false);}catch(e){impactRelease();}}}
+ }).catch(function(e){impactRelease();impactStatus('Flashlight command failed: '+e.message);return false;});return impactTail;
+}
+function impactVisual(fatal){var cv=$('chart');if(!cv)return;cv.classList.remove('impact-glow','impact-fatal');void cv.offsetWidth;cv.classList.add(fatal?'impact-fatal':'impact-glow');setTimeout(function(){cv.classList.remove('impact-glow','impact-fatal');},500);}
+function deadFace(t){
+ var short=isShortTrader(t),color=short?'#d53b51':'#e9b73c',dark=short?'#751d35':'#263c58';
+ return '<svg viewBox="0 0 100 100" style="width:100%;display:block"><circle cx="50" cy="50" r="46" fill="#192435" stroke="'+color+'" stroke-width="3"/><path d="M21 90Q25 72 50 72Q75 72 79 90" fill="'+dark+'" stroke="'+color+'" stroke-width="4"/><path d="M27 31Q50 11 73 31L74 55Q69 77 50 79Q31 77 26 55Z" fill="#99928b" stroke="#514b49" stroke-width="2"/>'+(short?'<path d="M22 34Q18 10 50 10Q80 10 79 33L92 39H69L63 31Q42 26 22 34Z" fill="'+color+'" stroke="'+dark+'" stroke-width="3"/>':'<path d="M22 34L17 18L34 23L30 8L48 18L60 5L63 18L80 12L74 34Q47 23 22 34Z" fill="'+color+'" stroke="#9b7323" stroke-width="2"/><path d="M28 25H72" stroke="'+dark+'" stroke-width="8"/>')+'<g stroke="#27252b" stroke-width="4" stroke-linecap="round"><path d="M32 43l12 12m0-12L32 55M56 43l12 12m0-12L56 55"/><path d="M39 67Q50 60 61 67" fill="none"/></g><circle cx="29" cy="62" r="4" fill="#56504e"/><circle cx="69" cy="66" r="5" fill="#56504e"/></svg>';
+}
+function showDeadFace(t,burned){var name=G.duelMode?(isShortTrader(t)?'BEAR':'BULL'):'';$('lava-crash-face').innerHTML=deadFace(t);$('crash-title').textContent=(name?name+' — ':'')+(burned?'BURNED OUT!':'GAME OVER');$('crash-detail').textContent=burned?'Your ride overheated.':'All three hearts lost.';$('lava-crash').classList.remove('hidden');}
+/* Shared sensory engine: locally synthesized audio, no assets or microphone.
+   All sound uses an independent audio clock, never the seeded market RNG. */
+var sensoryOn=true,sensoryAC=null,sensoryBus=null,sensoryNoise=null,sensoryBed=null,sensoryRoll=null,sensoryRollKey=null,sensoryGame=null,sensoryBeat=0,sensoryEnv=0,sensoryShakeTimer=null,sensoryDuck=1;
+try{sensoryOn=localStorage.getItem('gc-sensory-sound')!=='off';}catch(e){}
+function sensoryStatus(msg){var e=$('sensory-status');if(e)e.textContent=msg;}
+function sensoryInit(){try{if(!sensoryAC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return false;sensoryAC=new C();sensoryBus=sensoryAC.createGain();sensoryBus.gain.value=sensoryOn?.75:0;var limiter=sensoryAC.createDynamicsCompressor();limiter.threshold.value=-14;limiter.ratio.value=8;sensoryBus.connect(limiter);limiter.connect(sensoryAC.destination);sensoryNoise=sensoryAC.createBuffer(1,sensoryAC.sampleRate*2,sensoryAC.sampleRate);var d=sensoryNoise.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;}if(sensoryAC.state!=='running')sensoryAC.resume().then(function(){sensoryStatus('Audio running');}).catch(function(e){sensoryStatus('Audio blocked: '+e.message);});else sensoryStatus('Audio running');return true;}catch(e){sensoryStatus('Audio unavailable: '+e.message);return false;}}
+function sensoryRoute(node,pan){if(sensoryAC.createStereoPanner){var p=sensoryAC.createStereoPanner();p.pan.value=clamp(pan||0,-1,1);node.connect(p);p.connect(sensoryBus);}else node.connect(sensoryBus);}
+function sensoryTone(f,end,duration,vol,pan,type,delay){if(!sensoryOn||!sensoryAC||document.hidden)return;try{var a=sensoryAC,t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+duration);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+duration);o.connect(g);sensoryRoute(g,pan);o.start(t);o.stop(t+duration+.03);}catch(e){}}
+function sensoryHiss(freq,duration,vol,pan,delay){if(!sensoryOn||!sensoryAC||document.hidden)return;try{var a=sensoryAC,t=a.currentTime+(delay||0),o=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();o.buffer=sensoryNoise;f.type='lowpass';f.frequency.value=freq;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(vol,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+duration);o.connect(f);f.connect(g);sensoryRoute(g,pan);o.start(t);o.stop(t+duration+.03);}catch(e){}}
+function sensoryLoop(freq,type){var a=sensoryAC,o=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),p=a.createStereoPanner?a.createStereoPanner():null;o.buffer=sensoryNoise;o.loop=true;f.type=type||'lowpass';f.frequency.value=freq;g.gain.value=.001;o.connect(f);f.connect(g);if(p){g.connect(p);p.connect(sensoryBus);}else g.connect(sensoryBus);o.start();return {src:o,g:g,p:p,f:f};}
+function sensoryKill(o){if(o){try{o.src.stop();o.src.disconnect();o.g.disconnect();o.f.disconnect();if(o.p)o.p.disconnect();}catch(e){}}}
+function sensoryStop(){sensoryKill(sensoryBed);sensoryKill(sensoryRoll);sensoryBed=sensoryRoll=null;sensoryRollKey=null;sensoryGame=null;}
+function sensoryStart(){sensoryStop();sensoryGame=G;sensoryBeat=0;sensoryEnv=0;if(sensoryOn&&sensoryInit()&&!document.hidden){try{var m=G.lv.id;sensoryBed=sensoryLoop(m==='lava'?155:m==='jungle'?1100:m==='chaos'?250:740,m==='easy'||m==='hard'?'bandpass':'lowpass');sensoryBed.g.gain.value=.085;}catch(e){}}}
+function sensoryPan(t){var w=G.hazardWidth||$('chart').clientWidth||320;return t&&t.hazardPoint?clamp((t.hazardPoint.x/w-.5)*1.5,-.8,.8):0;}
+function sensoryJump(t){sensoryTone(350,950,.19,.27,sensoryPan(t),'sine');sensoryHiss(1800,.23,.10,sensoryPan(t));}
+function sensoryClear(t){var p=sensoryPan(t);sensoryHiss(2600,.23,.19,p);sensoryTone(620,920,.16,.13,p);sensoryTone(920,1240,.19,.12,p,'sine',.09);}
+function sensoryImpact(t,fatal){var p=sensoryPan(t);sensoryTone(fatal?165:210,60,fatal?.65:.32,.65,p,'triangle');sensoryHiss(3800,fatal?.5:.28,.65,p);sensoryTone(120,48,.24,.32,p);
+ var cv=$('chart');if(cv&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){cv.classList.remove('sensory-shake');void cv.offsetWidth;cv.classList.add('sensory-shake');clearTimeout(sensoryShakeTimer);sensoryShakeTimer=setTimeout(function(){cv.classList.remove('sensory-shake');},320);}
+ if(impactEnabled&&(t===G.you||G.mode==='duel')){try{var pads=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<pads.length;i++){var pad=pads[i];if(pad&&pad.vibrationActuator&&pad.vibrationActuator.playEffect)pad.vibrationActuator.playEffect('dual-rumble',{duration:260,strongMagnitude:fatal?1:.7,weakMagnitude:.45}).catch(function(){});}}catch(e){}}
+}
+function sensoryFrame(){if(!G||G.endDone||!G.timer||document.hidden||G.tapPaused||!sensoryOn||!sensoryAC||$('scr-game').classList.contains('hidden')){if(sensoryBed)sensoryBed.g.gain.value=0;if(sensoryRoll)sensoryRoll.g.gain.value=0;return;}
+ if(sensoryGame!==G||!sensoryBed){sensoryStart();if(!sensoryBed)return;}
+ var a=sensoryAC,now=a.currentTime,m=G.lv.id,o=G.obstacle,w=G.hazardWidth||$('chart').clientWidth||320;
+ var seats=G.duelMode?[G.you,otherTrader()]:[G.you],live=seats.filter(function(t){return t&&!t.arcadeDead&&!t.heatBurned;}),danger=live.some(function(t){return t.arcadeLives===1;})||(G.lava&&(G.duelLava?live.some(function(t){return (t.heat||0)>65;}):G.lavaHeat>65));
+ var voice=$('ue-audio'),duck=voice&&!voice.paused?.7:1;sensoryBed.g.gain.setTargetAtTime(.22*duck,now,.15);
+ if(o!==sensoryRollKey){sensoryKill(sensoryRoll);sensoryRoll=null;sensoryRollKey=o;if(o){try{sensoryRoll=sensoryLoop(m==='jungle'?420:m==='easy'||m==='hard'?800:260);}catch(e){}}}
+ if(o&&sensoryRoll){var x=obstacleX(o,smoothTick(),w),target=G.you.hazardPoint?G.you.hazardPoint.x:w*.55;if(G.mode==='duel'||G.mode==='spectate'){var near=live.filter(function(t){return t.hazardPoint;}).sort(function(a,b){return Math.abs(a.hazardPoint.x-x)-Math.abs(b.hazardPoint.x-x);})[0];if(near)target=near.hazardPoint.x;}
+ var rel=(x-target)/Math.max(1,w*.55),volume=clamp(1-Math.abs(rel)*.72,0,1)*.48*duck;sensoryRoll.g.gain.setTargetAtTime(volume,now,.055);if(sensoryRoll.p)sensoryRoll.p.pan.setTargetAtTime(clamp(rel,-1,1),now,.055);}
+ if(danger&&now>=sensoryBeat){sensoryBeat=now+.72;sensoryTone(130,65,.16,.36*duck,0,'triangle');sensoryTone(110,55,.14,.30*duck,0,'triangle',.17);}
+ if(now>=sensoryEnv){sensoryEnv=now+1.5+Math.random()*2.4;if(m==='jungle'){sensoryTone(1800,2800,.13,.045*duck,.7);sensoryTone(2400,1600,.11,.04*duck,-.5,'sine',.15);}else if(m==='lava')sensoryHiss(430,.38,.12*duck);else if(m==='chaos')sensoryTone(65,29,.8,.12*duck,.45,'triangle');else sensoryHiss(1250,.65,.085*duck,-.3);}
+}
+function arcadeHit(t,lives,remote){
+ if(!t||t.arcadeDead)return;var left=clamp(lives===undefined?t.arcadeLives-1:lives,0,3);if(left>=t.arcadeLives)return;
+ t.arcadeLives=left;t.arcadeHits=3-left;t.arcadeStreak=0;t.hazardHitStart=G.tick;t.hazardHitUntil=G.tick+Math.ceil(750/G.lv.tickMs);
+ var p=t.hazardPoint||G.headXY||{x:160,y:100};
+ G.arcadeBursts.push({x:p.x,y:p.y+(isShortTrader(t)?16:-16),born:G.tick,fatal:left===0});
+ if(G.obstacle){if(!G.obstacle.broken)G.obstacle.broken={};G.obstacle.broken[t===G.you?0:1]=true;}
+ if(G.lava)t.lavaHitPending=true;
+ impactVisual(left===0);sensoryImpact(t,left===0);if(!remote&&(t===G.you||G.mode==='duel'))impactHardware(left===0);
+ var hitEl=$(t===G.you?'rider':'rider2');if(hitEl){hitEl.classList.remove('arcade-damaged');void hitEl.offsetWidth;hitEl.classList.add('arcade-damaged');var hitGame=G;setTimeout(function(){if(G===hitGame)hitEl.classList.remove('arcade-damaged');},750);}
+ if(left===0){showDeadFace(t,false);t.arcadeDead=true;t.cash=0;t.shares=0;t.shortShares=0;t.shortStake=0;t.holdStart=-1;t.hazardPoint=null;if(t===G.you)hideRider();else hideRider2();if(G.arcadeEndAt===null)G.arcadeEndAt=G.tick+Math.ceil(1700/G.lv.tickMs);}
+ if(t===G.you)flagFeed(left?'HIT! '+left+' lives left':'GAME OVER — all three lives lost!');
+ if(!remote&&G.mode==='live'&&t===G.you&&LIVE&&LIVE.conn){var m={t:'arcadehit',lives:left,who:isShortTrader(t)?'short':'bull'};try{LIVE.conn.send(m);if(LIVE.isHost)liveToWatchers(m);}catch(e){}}
+ updateArcadeLives();
+}
+function drawArcadeBursts(ctx){var tk=smoothTick();(G.arcadeBursts||[]).forEach(function(b){var age=(tk-b.born)*G.lv.tickMs/1000,d=b.fatal?1.6:.85;if(age<0||age>=d)return;var p=age/d,R=b.fatal?105:65;ctx.save();ctx.translate(b.x,b.y);ctx.globalAlpha=1-p;ctx.strokeStyle='#ffd36a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,8+p*R,0,7);ctx.stroke();for(var j=0;j<(b.fatal?36:24);j++){var a=j*2.39996,z=(.25+(j%7)/9)*R*p;ctx.fillStyle=j%3===0?'#fff3ab':j%3===1?'#ff9b32':'#ff573b';ctx.beginPath();ctx.arc(Math.cos(a)*z,Math.sin(a)*z+24*p*p,Math.max(1,6*(1-p)),0,7);ctx.fill();}ctx.restore();});}
+function sharedObstacleThink(){
+ if(!G||!G.arcade)return;G.arcadeBursts=G.arcadeBursts.filter(function(b){return (G.tick-b.born)*G.lv.tickMs<1700;});
+ var dt=G.lv.tickMs,o=G.obstacle,map=G.lv.id;
+ if(!o&&G.tick>=G.hazardNext&&G.tick<G.totalTicks-Math.ceil(7500/dt)){
+ var kinds=map==='jungle'?['LOG','BOULDER','STUMP']:map==='lava'?['MAGMA BLOCK']:map==='chaos'?['ROCK','LOG']:['SNOWBALL','ICE'];
+ var duration=Math.ceil((map==='easy'?5200:map==='jungle'?4800:4300)/dt);
+ G.obstacle={kind:kinds[Math.floor(G.hazardRand()*kinds.length)],born:G.tick,end:G.tick+duration,checked:{},lastX:null};
+ flagFeed('Obstacle approaching — jump over it!');return;
+ }
+ if(o){
+ var W=G.hazardWidth||($('chart').clientWidth||300),x=obstacleX(o,G.tick,W),old=obstacleX(o,G.tick-1,W);
+ var seats=G.duelMode?[G.you,otherTrader()]:[G.you];
+ seats.forEach(function(t,i){
+ if(!t||t.arcadeDead||o.checked[i]||riderTickFor(t)===null||!t.hazardPoint||(G.mode==='live'&&t!==G.you)||G.mode==='spectate')return;
+ var rx=t.hazardPoint.x,previous=o.lastRiderX&&o.lastRiderX[i]!==undefined?o.lastRiderX[i]:rx;
+ if(!o.lastRiderX)o.lastRiderX={};o.lastRiderX[i]=rx;
+ if(!o.contact)o.contact={};var contact=o.contact[i]||(o.contact[i]={entered:false,cleared:false,hit:false});
+ var reach=Math.max(22,Math.min(38,W*.055)), before=old-previous, after=x-rx;
+ if(Math.min(before,after)<=reach&&Math.max(before,after)>=-reach){
+ contact.entered=true;
+ /* Check the board's actual height at closest horizontal contact, not just the jump button. */
+ var denom=before-after,near=denom?clamp(before/denom,0,1):1,closest=before+(after-before)*near;
+ var radius=Math.max(15,Math.min(23,W*.037)),half=radius+8;
+ if(Math.abs(closest)<=half){
+ var clearance=jumpHeight(t,G.tick-1+near),needed=radius*2+3;
+ if(clearance>=needed)contact.cleared=true;else contact.hit=true;
+ }
+ }
+ if(contact.entered&&after< -reach){
+ o.checked[i]=true;
+ if(contact.cleared&&!contact.hit){t.arcadeCoins=(t.arcadeCoins||0)+1;t.arcadeStreak=(t.arcadeStreak||0)+1;sensoryClear(t);if(t===G.you)flagFeed('CLEAR! +1 treasure');}
+ else arcadeHit(t);
+ }
+ });
+ if(G.tick>=o.end){G.obstacle=null;G.hazardNext=G.tick+Math.ceil((map==='easy'?5:3+G.hazardRand()*3)*1000/dt);}
+ }
+ updateArcadeLives();
+}
+function drawSharedObstacle(ctx,W,H){
+ if(!G.obstacle)return;
+ G.hazardWidth=W;var o=G.obstacle,tk=smoothTick(),x=obstacleX(o,tk,W),r=Math.max(15,Math.min(23,W*.037));
+ function rock(y,side){
+ ctx.save();ctx.translate(x,y+side*r);ctx.rotate(-obstacleProgress(o,tk)*Math.PI*7);
+ var wood=o.kind==='LOG'||o.kind==='STUMP',ice=o.kind==='SNOWBALL'||o.kind==='ICE',lava=o.kind==='MAGMA BLOCK';
+ ctx.fillStyle=wood?'#92542b':lava?'#ff5b24':ice?'#d6efff':'#929991';ctx.strokeStyle=wood?'#e5b677':lava?'#ffd36b':ice?'#f6fdff':'#d0d6d1';ctx.lineWidth=2;
+ ctx.beginPath();if(wood){ctx.moveTo(-19,-10);ctx.lineTo(14,-10);ctx.quadraticCurveTo(21,-10,21,0);ctx.quadraticCurveTo(21,10,14,10);ctx.lineTo(-19,10);ctx.quadraticCurveTo(-24,0,-19,-10);ctx.closePath();}else if(ice){ctx.arc(0,0,r,0,7);}else{for(var j=0;j<7;j++){var ang=j*6.283/7,rr=r*(j%2?.82:1.12);if(j===0)ctx.moveTo(Math.cos(ang)*rr,Math.sin(ang)*rr);else ctx.lineTo(Math.cos(ang)*rr,Math.sin(ang)*rr);}ctx.closePath();}ctx.fill();ctx.stroke();
+ ctx.strokeStyle=wood?'#61361f':lava?'#ffe373':ice?'#9bc4df':'#555e58';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-7,-5);ctx.lineTo(1,2);ctx.lineTo(8,-4);ctx.stroke();ctx.restore();
+ }
+ var a=G.you.hazardPoint,b=G.duelMode&&otherTrader()?otherTrader().hazardPoint:null,fallback=G.headXY?G.headXY.y:H*.5;
+ var ay=clamp(a?a.y:fallback,35,H-35),by=clamp(b?b.y:fallback,35,H-35);
+ /* Travel in each rider's actual lane, not in a separate chart-head lane.
+    Continue past the rider, then fade out instead of disappearing on contact. */
+ function laneAlpha(point){return point?clamp((x-point.x+110)/45,0,1):1;}
+ ctx.save();ctx.globalAlpha=o.broken&&o.broken[0]?0:laneAlpha(a);rock(ay,isShortTrader(G.you)?1:-1);
+ ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(o.kind,x,Math.max(14,ay-38));ctx.restore();
+ if(G.duelMode){ctx.save();ctx.globalAlpha=o.broken&&o.broken[1]?0:laneAlpha(b);rock(by,isShortTrader(otherTrader())?1:-1);ctx.restore();}
+}
 function drawOneRide(ctx,t,other,ptFn){
   var rt=riderTickFor(t);
-  if(rt===null){ if(other)hideRider2(); else hideRider(); return; }
+  if(rt===null){ t.hazardPoint=null; if(other)hideRider2(); else hideRider(); return; }
   var pt=ptFn(rt,t);
+  if(pt){if(!visualFrameOnly)t.hazardPrevX=t.hazardPoint?t.hazardPoint.x:pt.x;t.hazardPoint={x:pt.x,y:pt.y};}
+  if(pt){pt.y+=(isShortTrader(t)?1:-1)*jumpHeight(t,smoothTick());if(t.hazardHitUntil>smoothTick()){var k=clamp((smoothTick()-t.hazardHitStart)/(t.hazardHitUntil-t.hazardHitStart),0,1);pt.x-=28*Math.sin(Math.PI*k);pt.deg-=35*Math.sin(Math.PI*k);}}
   if(!pt){ if(other)hideRider2(); else hideRider(); return; }
-  drawBuyFlag(ctx,pt.x,pt.y,isShortTrader(t)?'SHORT':'BUY',other?'#ff6b5e':'#f5c542');
+  if(isShortTrader(t)){var gain=(t.shortPrice-G.price)*t.shortShares; ctx.save();ctx.font='800 10px sans-serif';ctx.textAlign='center';ctx.fillStyle=gain>=0?'#ffe08a':'#ff9a91';ctx.fillText('SHORT '+(gain>=0?'+':'')+money(gain),pt.x,Math.min(ctx.canvas.height/(window.devicePixelRatio||1)-8,pt.y+68));ctx.restore();}
   if(other)placeRider2(pt.x,pt.y,pt.deg); else placeRider(pt.x,pt.y,pt.deg);
+  var riderEl=$(other?'rider2':'rider');if(riderEl){riderEl.style.opacity='1';riderEl.classList.toggle('arcade-damaged',t.hazardHitUntil>smoothTick());}
 }
 /* the Bear's faint mirrored line: the price path reflected at his entry price.
    Quiet on purpose (dashed, low alpha) -- the gold line stays the star. */
@@ -2664,8 +3163,8 @@ function drawAvaSnow(ctx,W,H){
   var count=Math.round(26+Math.min(60,Math.abs(vel)*1100));
   ctx.save(); ctx.strokeStyle='rgba(255,255,255,0.65)'; ctx.lineCap='round';
   for(var i=0;i<count&&i<AVA_FLAKES.length;i++){var f=AVA_FLAKES[i];
-    var y=((f.y+G.tick*0.0016*f.sp)%1)*H;
-    var x=((f.x+G.tick*vel*0.004*f.sp)%1+1)%1*W;
+    var y=((f.y+smoothTick()*0.0016*f.sp)%1)*H;
+    var x=((f.x+smoothTick()*vel*0.004*f.sp)%1+1)%1*W;
     ctx.lineWidth=f.s;
     ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+vel*320*f.sp,y+3+Math.abs(vel)*36); ctx.stroke();
   }
@@ -2713,11 +3212,64 @@ var SKY_STARS=(function(){
 })();
 var SKY_FAR=[[0,300],[90,225],[180,285],[270,195],[360,268],[450,215],[540,282],[630,205],[720,272],[810,222],[900,286]];
 var SKY_NEAR=[[0,372],[110,300],[220,356],[330,288],[440,350],[560,296],[680,358],[790,306],[900,362]];
+
+var LAVA_VEHICLES={
+ rocket:{name:'Hype Rocket',icon:'🚀',seconds:8,profile:'No earned profit • viral hype • unproven demand',lesson:'A hot story without profits has little protection.'},
+ buggy:{name:'Growth Buggy',icon:'🏎️',seconds:14,profile:'Profitable • growing sales • 40× earned profits',lesson:'Even a good business can be risky at a very high price.'},
+ shield:{name:'Moat Crawler',icon:'🛡️',seconds:22,profile:'Consistent profit • repeat customers • 12× earned profits',lesson:'Proven earnings, loyal customers and a reasonable price can provide a margin of safety. Still check debt and business risks.'}
+};
+var LAVA_ZONES={lava:{veh:'shield',label:'LAVA',tint:'rgba(222,65,12,.34)'}};
+function renderLavaVehicles(){
+ var root=$('lava-choices');root.innerHTML='';$('btn-start').disabled=true;$('lava-choice-note').textContent='Choose a ride to reveal its protection.';
+ Object.keys(LAVA_VEHICLES).forEach(function(k){var v=LAVA_VEHICLES[k],b=document.createElement('button');b.className='lava-choice';b.innerHTML='<b>'+v.icon+' '+v.name+'</b><span>'+v.profile+'</span>';b.onclick=function(){sel.lavaVehicle=k;Array.from(root.children).forEach(function(x){x.classList.toggle('sel',x===b);});$('lava-choice-note').textContent=v.lesson+' Heat capacity: '+v.seconds+' seconds from cold (without eruptions).';$('btn-start').disabled=false;};root.appendChild(b);});
+}
+function lavaFace(m){
+ var eyes=m==='burn'?'<path d="M20 29l7 7m0-7l-7 7m17-7l7 7m0-7l-7 7" stroke="#302820" stroke-width="2.5"/>':m==='panic'?'<ellipse cx="23" cy="33" rx="5" ry="7" fill="white"/><ellipse cx="41" cy="33" rx="5" ry="7" fill="white"/><circle cx="23" cy="34" r="2"/><circle cx="41" cy="34" r="2"/>':'<circle cx="23" cy="33" r="2.8"/><circle cx="41" cy="33" r="2.8"/>';
+ var mouth=m==='cool'?'<path d="M22 42Q32 54 42 42" fill="white" stroke="#633724" stroke-width="2"/>':m==='warm'?'<path d="M25 46Q32 39 39 46" fill="none" stroke="#633724" stroke-width="2.5"/>':m==='panic'?'<ellipse cx="32" cy="46" rx="6" ry="8" fill="#59281e"/>':'<path d="M23 46q9-4 18 0" stroke="#302820" stroke-width="3" fill="none"/>';
+ return '<svg viewBox="0 0 64 64"><circle cx="32" cy="33" r="27" fill="'+(m==='burn'?'#78706a':m==='panic'?'#ff9e78':'#f2c79b')+'"/><path d="M8 23Q16 0 49 5L57 24Z" fill="#143f68"/><path d="M8 23H56" stroke="#d8b24a" stroke-width="5"/>'+eyes+mouth+(m==='burn'?'<circle cx="13" cy="40" r="5" fill="#423a36"/><circle cx="48" cy="48" r="6" fill="#423a36"/>':m==='warm'?'<path d="M49 26q8 9 0 13q-8-4 0-13" fill="#7edfff"/>':'')+'</svg>';
+}
+function duelLavaThink(){
+ var dt=G.lv.tickMs/1000,v=LAVA_VEHICLES[G.lavaVehicle],eruption=false;
+ if(!G.lavaWarn&&G.tick>=G.lavaNext){G.lavaWarn=G.tick+Math.ceil(2500/G.lv.tickMs);$('g-news').textContent='⚠ ERUPTION INCOMING — both players can shelter in cash!';}
+ if(G.lavaWarn&&G.tick>=G.lavaWarn){G.lavaWarn=0;G.lavaEruptions++;eruption=true;G.lavaBlast=G.tick+Math.ceil(2000/G.lv.tickMs);G.lavaNext=G.tick+Math.ceil((9+G.duelHeatRand()*5)*1000/G.lv.tickMs);$('g-news').textContent='🌋 ERUPTION — invested riders take heat damage!';}
+ var seats=[G.you,otherTrader()];
+ seats.forEach(function(t){if(!t||t.heatBurned)return;var active=t.shares>0||t.shortShares>0;t.heat=lavaHeatStep(t.heat||0,active,lavaAirborne(t,G.tick),dt,v.seconds,eruption,t.lavaHitPending);t.lavaHitPending=false;
+ if(t.heat>=100){showDeadFace(t,true);t.heatBurned=true;t.cash=0;t.shares=0;t.shortShares=0;t.shortStake=0;t.shortPrice=0;t.holdStart=-1;riderExitHop(t);}});
+ $('scr-game').classList.toggle('lava-erupt',G.lavaBlast>G.tick);
+ var a=G.you,b=otherTrader(),hot=a.heat||0,mood=a.heatBurned?'burn':G.lavaWarn||hot>=75?'panic':hot>=40?'warm':'cool';
+ $('lava-status').textContent=(G.lavaWarn?'ERUPTION WARNING · ':'')+(isShortTrader(a)?'SHORT':'BULL')+' '+Math.round(hot)+'%'+(a.heatBurned?' OUT':lavaAirborne(a,G.tick)?' · AIR COOLING':' · JUMP TO COOL');
+ $('lava-heat').style.width=hot+'%';
+ $('lava-seconds').textContent=(isShortTrader(b)?'SHORT':'BULL')+' '+Math.round(b.heat||0)+'%'+(b.heatBurned?' OUT':'')+' · '+v.name;
+ $('lava-face').innerHTML=lavaFace(mood);
+}
+function lavaThink(){
+ var dt=G.lv.tickMs/1000,v=LAVA_VEHICLES[G.lavaVehicle],inStock=G.you.shares>0;
+ G.lavaHeat=lavaHeatStep(G.lavaHeat,inStock,lavaAirborne(G.you,G.tick),dt,v.seconds,false,G.you.lavaHitPending);G.you.lavaHitPending=false;
+ if(!G.lavaWarn&&G.tick>=G.lavaNext){G.lavaWarn=G.tick+Math.round(2500/G.lv.tickMs);$('g-news').textContent='⚠ ERUPTION INCOMING — take shelter in cash!';}
+ if(G.lavaWarn&&G.tick>=G.lavaWarn){G.lavaWarn=0;G.lavaEruptions++;G.lavaBlast=G.tick+Math.round(2000/G.lv.tickMs);G.lavaNext=G.tick+Math.round((9+G.visRand()*5)*1000/G.lv.tickMs);if(inStock)G.lavaHeat=clamp(G.lavaHeat+(lavaAirborne(G.you,G.tick)?5:24),0,100);$('g-news').textContent='🌋 ERUPTION! '+(inStock?'Your vehicle took a heat hit.':'Safe in cash!');}
+ var hot=G.lavaHeat, mood=hot>=100?'burn':G.lavaWarn||hot>=75?'panic':hot>=40?'warm':'cool';
+ $('scr-game').classList.toggle('lava-erupt',G.lavaBlast>G.tick);
+ $('lava-heat').style.width=hot+'%';
+ $('lava-status').textContent=(G.lavaWarn?'ERUPTION WARNING':hot>=75?'CRITICAL HEAT':inStock?(lavaAirborne(G.you,G.tick)?'AIR COOLING':'RIDING · JUMP TO COOL'):'COOLING IN CASH')+' · '+Math.round(hot)+'%';
+ $('lava-seconds').textContent=v.name+' · '+Math.max(0,(100-hot)*v.seconds/100).toFixed(1)+'s heat reserve';
+ if(G.lavaFace!==mood){G.lavaFace=mood;$('lava-face').innerHTML=lavaFace(mood);$('rider-face').innerHTML=lavaFace(mood);}
+ if(hot>=100){G.lavaBurned=true;G.you.cash=0;G.you.shares=0;G.you.holdStart=-1;showDeadFace(G.you,true);}
+}
+function drawLavaBackdrop(ctx,W,H){
+ var t=smoothTick(), g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#230d20');g.addColorStop(.5,'#541c1a');g.addColorStop(1,'#ff4b0d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#291821';ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(W*.19,H*.43);ctx.lineTo(W*.33,H*.58);ctx.lineTo(W*.64,H*.12);ctx.lineTo(W*.73,H*.12);ctx.lineTo(W,H*.72);ctx.lineTo(W,H);ctx.fill();
+ ctx.strokeStyle='#ff7a19';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(W*.69,H*.13);ctx.lineTo(W*.65,H*.35);ctx.lineTo(W*.74,H*.51);ctx.lineTo(W*.6,H);ctx.stroke();
+ for(var i=0;i<35;i++){var x=((i*97+t*(1+i%3))%Math.max(1,W)),y=H-((i*53+t*(1+i%4))%Math.max(1,H));ctx.fillStyle=i%2?'#ffd36b':'#ff6328';ctx.globalAlpha=.35+.3*Math.sin(i+t*.1);ctx.beginPath();ctx.arc(x,y,1+i%3,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
+ if(G.lavaBlast>t){var age=1-(G.lavaBlast-t)*G.lv.tickMs/2000;for(var j=0;j<28;j++){var a=(j/28)*Math.PI*2,rad=age*(60+j%6*25);var px=W*.69+Math.cos(a)*rad,py=H*.18+Math.sin(a)*rad+age*age*H*.45;ctx.fillStyle=j%3===0?'#fff1a0':'#ff591b';ctx.beginPath();ctx.arc(px,py,2+j%4,0,Math.PI*2);ctx.fill();}}
+}
+
 function drawBackdrop(ctx,W,H){
+  if(G&&G.lava){drawLavaBackdrop(ctx,W,H);return;}
+  if(G&&G.lv.id==='jungle'){var jg=ctx.createLinearGradient(0,0,0,H);jg.addColorStop(0,'#103e37');jg.addColorStop(1,'#071c18');ctx.fillStyle=jg;ctx.fillRect(0,0,W,H);for(var j=0;j<18;j++){var xx=((j*97-smoothTick()*.7)%(W+100)+W+100)%(W+100)-50;ctx.fillStyle=j%2?'#174c36':'#216044';ctx.fillRect(xx,H*.2,12,H);ctx.beginPath();ctx.ellipse(xx,H*.24,48,35,0,0,7);ctx.fill();}return;}
   var g=ctx.createLinearGradient(0,0,0,H);
   g.addColorStop(0,'#0a1c33'); g.addColorStop(0.6,'#0d2440'); g.addColorStop(1,'#0a1a2e');
   ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-  var tk=G?G.tick:0, i, sx, sy;
+  var tk=smoothTick(), i, sx, sy;
   for(i=0;i<SKY_STARS.length;i++){var st=SKY_STARS[i];
     ctx.globalAlpha=0.25+0.45*(0.5+0.5*Math.sin(tk*0.08+st.ph));
     ctx.fillStyle='#dfeaf8'; ctx.fillRect(st.x*W,st.y*H,st.s,st.s);}
@@ -2741,6 +3293,7 @@ function drawBackdrop(ctx,W,H){
   }
 }
 function drawZoneChip(ctx){
+  if(G.lava)return;
   var z=zoneTable()[G.zone], label=z.label;
   var zy=chartStripOn()?44:8; /* in landscape the chip drops below the standings strip */
   ctx.save();
@@ -2812,7 +3365,7 @@ function updateHUD(){
   var btn=$('g-btn');
   if(isShortTrader(G.you)){
     if(G.you.shortShares>0){btn.textContent='COVER — '+money(traderValue(G.you,G.price)); btn.className='tradebtn sell shortbtn';}
-    else{btn.textContent='SHORT IN — '+money(G.you.cash); btn.className='tradebtn buy shortbtn';}
+    else{btn.textContent='SHORT IN — '+money(G.you.cash); btn.className='tradebtn sell shortbtn';}
   }
   else if(G.you.shares>0){btn.textContent='SELL OUT — '+money(G.you.shares*G.price); btn.className='tradebtn sell';}
   else{btn.textContent='BUY IN — '+money(G.you.cash); btn.className='tradebtn buy';}
@@ -2822,13 +3375,17 @@ function updateHUD(){
     $('p2-st').textContent=G.p2.shortShares>0?('SHORT at '+money(G.p2.shortPrice)):(G.p2.shares>0?('IN at '+money(G.p2.buyPrice)):'holding cash');
     var b2=$('p2-btn');
     if(G.p2.shortShares>0){b2.textContent='COVER — '+money(traderValue(G.p2,G.price)); b2.className='tradebtn sell small shortbtn';}
-    else{b2.textContent='SHORT IN — '+money(G.p2.cash); b2.className='tradebtn buy small shortbtn';}
+    else{b2.textContent='SHORT IN — '+money(G.p2.cash); b2.className='tradebtn sell small shortbtn';}
   }else if(G.mode==='live'||G.mode==='spectate'){setCell('you',G.you); setCell('opp',G.opp);}else{setCell('you',G.you); setCell('eddie',G.eddie); setCell('tina',G.tina);}
   updPips();
 }
 function setupCanvas(){
-  var cv=$('chart'); var dpr=window.devicePixelRatio||1;
+  var cv=$('chart');
+  var j1=$('jump-one'),j2=$('jump-two'),right=cv.offsetLeft+cv.clientWidth-10,bottom=cv.offsetTop+cv.clientHeight-12; if(j1){j1.style.left=Math.max(cv.offsetLeft,right-j1.offsetWidth)+'px';j1.style.top=Math.max(cv.offsetTop,bottom-j1.offsetHeight)+'px';}if(j2&&G&&G.mode==='duel'){j2.style.left=Math.max(cv.offsetLeft,right-j2.offsetWidth)+'px';j2.style.top=Math.max(cv.offsetTop+8,bottom-(j1?j1.offsetHeight:48)-10-j2.offsetHeight)+'px';} var dpr=Math.min(2,window.devicePixelRatio||1);
   var w=cv.clientWidth||520, h=cv.clientHeight||230;
+  dpr=Math.min(dpr,Math.sqrt(3200000/Math.max(1,w*h)));
+  var uiScale=Math.max(.9,Math.min(1.7,Math.min(w/720,h/330)));
+  if(cv._uiScale!==uiScale){cv._uiScale=uiScale;$('scr-game').style.setProperty('--ride-scale',uiScale.toFixed(3));}
   if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);}
   var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
   return {ctx:ctx,w:w,h:h};
@@ -2850,12 +3407,17 @@ function drawZoneBands(ctx,W,top,bot){
   ctx.fillStyle='rgba(255,150,140,0.8)'; ctx.fillText('GREED ZONE',W-8,top+bh-4);
   ctx.fillStyle='rgba(130,230,160,0.8)'; ctx.fillText('FEAR ZONE',W-8,bot-bh+11);
 }
+var visualFrameOnly=false,visualTick=0,visualLastGame=null,visualLastTick=-1,visualTickAt=0;
+var candleCamera=null;
+function candleDisplay(targetMid,targetRad,targetIndex){var now=performance.now();if(!candleCamera||candleCamera.game!==G){candleCamera={game:G,mid:targetMid,rad:targetRad,index:targetIndex,time:now};}var c=candleCamera,dt=Math.max(0,Math.min(100,now-c.time));c.time=now;var k=1-Math.exp(-dt/190);c.mid+=(targetMid-c.mid)*k;c.rad+=(targetRad-c.rad)*k;c.index+=(targetIndex-c.index)*(1-Math.exp(-dt/130));return c;}
+function smoothTick(){return visualFrameOnly?visualTick:(G?G.tick:0);}
 function drawChart(){
   if(!G)return;
+  if(!visualFrameOnly&&(visualLastGame!==G||visualLastTick!==G.tick)){visualLastGame=G;visualLastTick=G.tick;visualTickAt=performance.now();}
   var s=setupCanvas(), ctx=s.ctx, W=s.w, H=s.h;
   ctx.clearRect(0,0,W,H);
   drawBackdrop(ctx,W,H); /* night mountainside behind EVERY run chart (Chaos adds its terrain on top) */
-  var pad=6, top=chartStripOn()?42:10, bot=H-16; /* landscape: the plot starts below the standings chip strip that overlays the chart's top edge */
+  var pad=6, top=chartStripOn()?42:10, bot=Math.max(top+1,H-(G.mode==='solo'?83:(G.mode==='duel'||G.mode==='live')?58:16)); /* landscape: the plot starts below the standings chip strip that overlays the chart's top edge */
   var i, mn=Infinity, mx=-Infinity;
   var flags=[];
   function collectFlags(t,letter,color,who){
@@ -2873,8 +3435,8 @@ function drawChart(){
     if(data.length<2){if(!G.ride)hideRider(); return;}
     for(i=0;i<data.length;i++){if(data[i]<mn)mn=data[i]; if(data[i]>mx)mx=data[i];}
     if(mx-mn<1){mx+=0.5; mn-=0.5;}
-    var rg=mx-mn; mn-=rg*0.08; mx+=rg*0.08;
-    var X=function(idx){return pad+idx*(W-2*pad)/(149);};
+    var mid=G.price,rad=Math.max(mid-mn,mx-mid,0.5)*(G.duelMode?1.65:1.23); mn=mid-rad; mx=mid+rad;
+    var X=function(idx){return pad+idx*(W*.65-2*pad)/Math.max(1,data.length-1);};
     var startTick=G.prices.length-data.length;
     var Y=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
     drawZoneBands(ctx,W,top,bot);
@@ -2922,7 +3484,7 @@ function drawChart(){
       ctx.closePath(); ctx.fill();
       ctx.font='900 9px sans-serif'; ctx.textAlign='center'; ctx.fillText(f.letter,x,f.type==='buy'?y-16:y+24);
     });
-    if(G.ava)drawAvaSnow(ctx,W,H);
+    if(G.ava||(G.duelMode&&G.lv.id==='hard')||(G.mode==='duel'&&G.ride&&!G.chaos))drawAvaSnow(ctx,W,H);
     if(G.ride){
       G.headXY={x:X(data.length-1),y:Y(data[data.length-1])};
       drawZoneChip(ctx);
@@ -2930,12 +3492,12 @@ function drawChart(){
          reflected at his entry price */
       var invPts=[];
       for(var ii2=0;ii2<data.length;ii2++){var btk2=startTick+ii2; var bv2=riderValue(bearRiderTrader(),btk2); if(bv2!==null)invPts.push({tick:btk2,x:X(ii2),y:Y(bv2)});}
-      drawInverseLine(ctx,invPts);
+      /* Both riders now share the real market slope. */
       var ptLine=function(tk,t){
         var idx=tk-startTick; if(idx<0||idx>=data.length)return null;
-        var v=riderValue(t,tk); if(v===null)return null;
+        var v=G.prices[tk]; if(v===undefined)return null;
         var aI=Math.max(0,idx-3), bI=Math.min(data.length-1,idx+3);
-        var va=riderValue(t,startTick+aI), vb=riderValue(t,startTick+bI);
+        var va=G.prices[startTick+aI], vb=G.prices[startTick+bI];
         var dg=Math.atan2(Y(vb)-Y(va),X(bI)-X(aI))*180/Math.PI;
         return {x:X(idx),y:Y(v),deg:Math.max(-46,Math.min(46,dg))};
       };
@@ -2944,60 +3506,64 @@ function drawChart(){
       if(G.ava){var ptAvaLine=function(tk){var idxA=tk-startTick; if(idxA<0||idxA>=data.length)return null; var vA=G.prices[tk]; if(vA===undefined)return null; return {x:X(idxA),y:Y(vA)};}; drawAvaLayer(ctx,top,bot,ptAvaLine);}
     }
     ctx.fillStyle='#f2f5f8'; ctx.beginPath(); ctx.arc(X(data.length-1),Y(data[data.length-1]),3.5,0,7); ctx.fill();
+    drawSharedObstacle(ctx,W,H);drawArcadeBursts(ctx);
   }else{
     var all=G.candles.slice(); if(G.curCandle)all.push(G.curCandle);
-    var show=all.slice(-42);
+    var candleWidth=Math.max(15,Math.min(29,W*.036)),visibleCount=Math.max(5,Math.floor((W*.65-2*pad)/candleWidth)),show=all.slice(-(visibleCount+3));
     if(show.length===0){if(!G.ride)hideRider(); return;}
-    show.forEach(function(c){if(c.l<mn)mn=c.l; if(c.h>mx)mx=c.h;});
+    show.slice(-Math.max(5,visibleCount)).forEach(function(c){if(c.l<mn)mn=c.l; if(c.h>mx)mx=c.h;});
     if(mx-mn<1){mx+=0.5; mn-=0.5;}
-    var rg2=mx-mn; mn-=rg2*0.08; mx+=rg2*0.08;
+    var mid=(mn+mx)*.5,rad=Math.max((mx-mn)*.5,G.price*.003,.18)*(G.duelMode?1.35:1.18); mn=mid-rad; mx=mid+rad;
+    var cameraC=candleDisplay(mid,rad,all.length-1); mn=cameraC.mid-cameraC.rad;mx=cameraC.mid+cameraC.rad;
     var Y2=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
     drawZoneBands(ctx,W,top,bot);
-    var cw=(W-2*pad)/42;
+    var cw=candleWidth, candleLeft=W*.65-cw/2-(cameraC.index-(all.length-show.length))*cw-cw/2;
+    function CX(i){return candleLeft+i*cw+cw/2;}
     show.forEach(function(c,idx){
-      var cx=pad+idx*cw+cw/2, up=c.c>=c.o;
-      ctx.strokeStyle=up?'#3ecf6f':'#ff6b5e'; ctx.fillStyle=up?'#3ecf6f':'#ff6b5e'; ctx.lineWidth=1.4;
+      var cx=CX(idx), up=c.c>=c.o;
+      ctx.strokeStyle=up?'#3ecf6f':'#ff6b5e'; ctx.fillStyle=up?'#3ecf6f':'#ff6b5e'; ctx.lineWidth=1.8;
       ctx.beginPath(); ctx.moveTo(cx,Y2(c.h)); ctx.lineTo(cx,Y2(c.l)); ctx.stroke();
       var yO=Y2(c.o), yC=Y2(c.c);
-      var bh=Math.max(2,Math.abs(yC-yO));
-      ctx.fillRect(cx-cw*0.32,Math.min(yO,yC),cw*0.64,bh);
+      var bh=Math.max(3,Math.abs(yC-yO));
+      ctx.fillRect(cx-cw*0.36,Math.min(yO,yC),cw*0.72,bh);
+      var signal=wickSignal(c);if(signal&&idx>=show.length-7){var lower=signal==='lower',wy=lower?Y2(c.l):Y2(c.h),base=lower?Math.max(yO,yC):Math.min(yO,yC);ctx.strokeStyle=lower?'#6af5aa':'#ff7e86';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(cx,base);ctx.lineTo(cx,wy);ctx.stroke();wickFlame(ctx,cx,wy,lower?-1:1,Math.min(24,Math.max(9,Math.abs(wy-base)*.75)),idx);}
     });
     if(G.ava)drawAvaWall(ctx,W,H,top,bot);
     /* price pulse (candle view): same breathing ring, on the forming candle's close --
        drawn before the markers so it never covers them */
-    var lc=show[show.length-1], lcx=pad+(show.length-1)*cw+cw/2, ph2=(G.tick%7)/7;
+    var lc=show[show.length-1], lcx=CX(show.length-1), ph2=(G.tick%7)/7;
     ctx.strokeStyle='rgba(242,245,248,'+(0.55*(1-ph2)).toFixed(3)+')'; ctx.lineWidth=1.6;
     ctx.beginPath(); ctx.arc(lcx,Y2(lc.c),4+ph2*9,0,7); ctx.stroke();
     if(G.ride){
       G.headXY={x:lcx,y:Y2(lc.c)};
       /* a faint golden thread through the closes keeps the slope readable in candle view */
       ctx.beginPath();
-      show.forEach(function(c,idx){var xx=pad+idx*cw+cw/2, yy=Y2(c.c); if(idx===0)ctx.moveTo(xx,yy); else ctx.lineTo(xx,yy);});
+      show.forEach(function(c,idx){var xx=CX(idx), yy=Y2(c.c); if(idx===0)ctx.moveTo(xx,yy); else ctx.lineTo(xx,yy);});
       ctx.strokeStyle='rgba(245,197,66,0.55)'; ctx.lineWidth=1.6; ctx.stroke();
       drawZoneChip(ctx);
       /* the Bear's mirrored thread through the closes, dashed and quiet */
       var invPtsC=[];
-      show.forEach(function(c,idx){var gtk=(all.length-show.length+idx)*6; var bvC=riderValue(bearRiderTrader(),Math.min(gtk,G.prices.length-1)); if(bvC!==null)invPtsC.push({tick:gtk,x:pad+idx*cw+cw/2,y:Y2(bvC)});});
-      drawInverseLine(ctx,invPtsC);
+      show.forEach(function(c,idx){var gtk=(all.length-show.length+idx)*6; var bvC=riderValue(bearRiderTrader(),Math.min(gtk,G.prices.length-1)); if(bvC!==null)invPtsC.push({tick:gtk,x:CX(idx),y:Y2(bvC)});});
+      /* Both riders now share the real market slope. */
       var ptCandle=function(tk,t){
-        var ci2=Math.floor(tk/6)-(all.length-show.length); if(ci2<0||ci2>=show.length)return null;
-        var v=riderValue(t,tk); if(v===null)return null;
+        var ci2=Math.min(all.length-1,Math.floor(Math.max(0,tk-1)/(G.real?5:6)))-(all.length-show.length); if(ci2<0||ci2>=show.length)return null;
+        var v=G.prices[tk]; if(v===undefined)return null;
         var pa=Math.max(0,tk-12), pb=Math.min(G.prices.length-1,tk+12);
-        var va=riderValue(t,pa), vb=riderValue(t,pb);
-        var dg=Math.atan2(Y2(vb)-Y2(va),(pb-pa)/6*cw)*180/Math.PI;
-        return {x:pad+ci2*cw+cw/2,y:Y2(v),deg:Math.max(-46,Math.min(46,dg))};
+        var va=G.prices[pa], vb=G.prices[pb];
+        var dg=Math.atan2(Y2(vb)-Y2(va),(pb-pa)/(G.real?5:6)*cw)*180/Math.PI;
+        var fractional=(Math.max(0,tk-1)/(G.real?5:6))-(all.length-show.length);return {x:CX(clamp(fractional,0,show.length-1)),y:Y2(v),deg:Math.max(-46,Math.min(46,dg))};
       };
       drawOneRide(ctx,G.you,false,ptCandle);
       if(G.mode!=='solo')drawOneRide(ctx,otherTrader(),true,ptCandle);
-      if(G.ava){var ptAvaC=function(tk){var ciA=Math.floor(tk/6)-(all.length-show.length); if(ciA<0||ciA>=show.length)return null; var vC=G.prices[tk]; if(vC===undefined)return null; return {x:pad+ciA*cw+cw/2,y:Y2(vC)};}; drawAvaLayer(ctx,top,bot,ptAvaC);}
+      if(G.ava){var ptAvaC=function(tk){var ciA=Math.floor(tk/6)-(all.length-show.length); if(ciA<0||ciA>=show.length)return null; var vC=G.prices[tk]; if(vC===undefined)return null; return {x:CX(ciA),y:Y2(vC)};}; drawAvaLayer(ctx,top,bot,ptAvaC);}
     }
-    if(G.ava)drawAvaSnow(ctx,W,H);
+    if(G.ava||(G.duelMode&&G.lv.id==='hard')||(G.mode==='duel'&&G.ride&&!G.chaos))drawAvaSnow(ctx,W,H);
     var baseTick=G.tick-show.length*6+ (G.curCandle?0:0);
     flags.forEach(function(f){
       var ci=Math.floor((f.tick-(G.tick-all.length*6))/6)+show.length- (all.length-show.length) ;
-      var candleIdx=Math.floor(f.tick/6)-(all.length-show.length);
+      var candleIdx=Math.floor(Math.max(0,f.tick-1)/(G.real?5:6))-(all.length-show.length);
       if(candleIdx<0||candleIdx>=show.length)return;
-      var c=show[candleIdx]; var cx=pad+candleIdx*cw+cw/2;
+      var c=show[candleIdx]; var cx=CX(candleIdx);
       var fim=(f.marker==='bull'||f.marker==='short')?faceImg(f.marker):null;
       if(fim){
         var fs2=20, fx2=clamp(cx-fs2/2,1,W-fs2-1), fy2=(f.type==='buy')?Y2(c.h)-fs2-3:Y2(c.l)+3;
@@ -3012,6 +3578,7 @@ function drawChart(){
       var y=f.type==='buy'?Y2(c.h)-6:Y2(c.l)+14;
       ctx.fillStyle=f.color; ctx.font='900 9px sans-serif'; ctx.textAlign='center'; ctx.fillText(f.letter,cx,y);
     });
+    drawSharedObstacle(ctx,W,H);drawArcadeBursts(ctx);
   }
 }
 
@@ -3130,7 +3697,7 @@ function gemLine(res){
 }
 function endRun(){
   if(!G||G.endDone)return; /* the harness (and a stray timer) can re-fire the final tick; the end screen -- and gem awards -- must happen exactly once */
-  G.endDone=true;
+  G.endDone=true;impactRelease();sensoryStop();var fallen=[G.you,G.duelMode?otherTrader():null].filter(function(t){return t&&(t.arcadeDead||t.heatBurned||(t===G.you&&G.lavaBurned));});var df=$('end-dead-face');df.innerHTML=fallen.map(deadFace).join('');df.classList.toggle('hidden',!fallen.length);
   var pz0=$('g-paused'); if(pz0)pz0.classList.remove('show');
   var rm0=$('e-rematch'); if(rm0)rm0.style.display=(G.mode==='live'&&typeof LIVE!=='undefined'&&LIVE&&LIVE.isHost)?'block':'none'; /* rematch belongs to the host alone */
   unlockLandscape(); /* the run is over: hand the screen back */
@@ -3203,11 +3770,13 @@ function endRun(){
   }
   var edV=traderValue(G.eddie,price), tiV=traderValue(G.tina,price);
   cardFisherCheck(); /* BOTTOM FISHER is judged now, on the run's final low */
-  var cleared=youV>1000;
+  var cleared=youV>1000&&!G.you.arcadeDead;
   title=cleared?'YOU CLEARED IT!':'SO CLOSE — RUN IT AGAIN';
-  lines.push('<p class="storyline">\u23F3 Hold bonuses: <b>+$'+G.you.holdBonus+'</b> \u2014 you completed '+G.you.holdQuarters+' full quarter'+(G.you.holdQuarters===1?'':'s')+' of holding this run. Every full quarter of the run you hold pays +$10, up to 4 per hold \u2014 patience is a paycheck.</p>');
+  if(!G.lava)lines.push('<p class="storyline">\u23F3 Hold bonuses: <b>+$'+G.you.holdBonus+'</b> \u2014 you completed '+G.you.holdQuarters+' full quarter'+(G.you.holdQuarters===1?'':'s')+' of holding this run. Every full quarter of the run you hold pays +$10, up to 4 per hold \u2014 patience is a paycheck.</p>');
   if(G.you.perfects>0)lines.push('<p class="storyline">\u2B50 Perfect sells: <b>'+G.you.perfects+'</b> — you sold right at the top. That\u2019s the skill.</p>');
   if(G.you.fearWins>0)lines.push('<p class="storyline">\uD83D\uDE0E Bought the fear: <b>'+G.you.fearWins+'</b> \u2014 you bought when everyone was scared and sold for a profit. That is the habit this whole game exists to build.</p>');
+  if(G.lava){title=G.lavaBurned?'BURNED OUT — GAME OVER':(youV>1000?'LAVA SURVIVOR!':'BACK TO SOLID GROUND');lines.push('<p class="storyline">🌋 Eruptions: '+G.lavaEruptions+' · warning exits: '+G.lavaEscapes+' · vehicle: '+LAVA_VEHICLES[G.lavaVehicle].name+'. This is a fictional hazard, not a real holding-period rule. A sound business can be worth holding for years.</p>');}
+  if(G.you.arcadeDead){title='GAME OVER — THREE LIVES LOST';lines.push('<p>All three lives lost. Jump over obstacles to survive.</p>');}
   if(G.ava)G.avaComposure=!!(G.avaHit&&(G.avaRecovered||G.avaCoins>0));
   if(G.avaOutruns>0)lines.push('<p class="storyline">\uD83C\uDFC2 <b>Outran the avalanche: '+G.avaOutruns+'</b> \u2014 you sold before the wall arrived, +$15 each time.</p>');
   if(G.ava&&G.avaCoins>0)lines.push('<p class="storyline">\uD83E\uDE99 <b>\u00D7'+G.avaCoins+' banked</b> \u2014 coins your sled collected on the mountain. No cash value \u2014 pure composure points.</p>');
@@ -3519,7 +4088,7 @@ function hostRematch(){
   if(typeof LIVE==='undefined'||!LIVE||!LIVE.isHost||!LIVE.conn)return;
   var seed=(Date.now()%2000000000)+Math.floor(Math.random()*99991)+7;
   var startAt=Date.now()+5000;
-  var msg={t:'start',co:sel.co,lv:sel.lv,chart:sel.chart,seed:seed,startAt:startAt};
+  var msg={t:'start',co:sel.co,lv:sel.lv,chart:sel.chart,vehicle:sel.lavaVehicle||'shield',seed:seed,startAt:startAt};
   try{ LIVE.conn.send(msg); }catch(e){}
   liveToWatchers(msg);
   liveStartAt(seed,sel.co,sel.lv,sel.chart,startAt);
@@ -3532,6 +4101,7 @@ function liveTeardown(notifyHostLeft){
     liveToWatchers({t:'hostleft'});
   }
   var c=LIVE.conn, pr=LIVE.peer;
+  if(LIVE.endTimer)clearTimeout(LIVE.endTimer);
   LIVE=null; guestLock(false);
   try{ if(c&&c.close)c.close(); }catch(e){}
   try{ if(pr&&pr.destroy)pr.destroy(); }catch(e){}
@@ -3550,6 +4120,7 @@ function guestLock(on){
 function hostLive(){
   if(!liveAvailable()){liveStatus('Live link is not available right now \u2014 check your connection and try again.'); return;}
   if(LIVE&&LIVE.isHost&&LIVE.conn&&LIVE.conn.open){ hostRematch(); liveStatus('\uD83D\uDD01 Rematch sent on the same connection \u2014 your guest is carried in with your picks.'); return; } /* the host owns rematch: same players, host's choices */
+  liveTeardown(true);
   var code=liveCode();
   var peer=new Peer(LIVE_PREFIX+code);
   LIVE={peer:peer,conn:null,isHost:true,code:code,oppFinal:null,endWait:false,endTimer:null,role:'bull',watchers:[],started:false};
@@ -3560,10 +4131,11 @@ function hostLive(){
     /* a SPECTATE screen carries role:'watch' metadata; a second connection arriving
        while the player slot is taken can only be a watcher too -- neither may ever
        overwrite the player's connection */
-    if((conn.metadata&&conn.metadata.role==='watch')||(LIVE.conn&&LIVE.conn.open)){liveAddWatcher(conn); return;}
+    if(!LIVE||LIVE.peer!==peer){conn.close(); return;}
+    if((conn.metadata&&conn.metadata.role==='watch')||LIVE.conn){liveAddWatcher(conn); return;}
     liveAttach(conn);
   });
-  peer.on('error',function(err){hideHostQR(); liveStatus('Live link hiccup ('+(err&&err.type||'error')+'). Try hosting again.');});
+  peer.on('error',function(err){if(!LIVE||LIVE.peer!==peer)return; liveTeardown(false); $('btn-host').textContent='HOST A LIVE GAME'; liveStatus('Live link hiccup ('+(err&&err.type||'error')+'). Try hosting again.');});
 }
 /* ---------- spectate plumbing (host side): extra read-only connections that the
    host feeds with everything the players see -- start, both players' trades, both
@@ -3598,32 +4170,36 @@ function joinLiveCode(raw,fromLink){
   if(!liveAvailable()){liveStatus('Live link is not available right now \u2014 check your connection and try again.'); return;}
   var code=(''+(raw||'')).toUpperCase().replace(/[^A-Z]/g,'');
   if(code.length!==4){liveStatus(fromLink?'That join link doesn\u2019t look right \u2014 type the 4-letter code from Player 1\u2019s phone below and tap JOIN.':'Type the 4-letter code from Player 1\u2019s phone.'); return;}
+  liveTeardown(true);
   guestLock(true); /* the guest's setup controls are gone from this moment on */
   var peer=new Peer();
   LIVE={peer:peer,conn:null,isHost:false,code:code,oppFinal:null,endWait:false,endTimer:null,role:'short'};
   liveStatus('Connecting to '+code+'\u2026');
   peer.on('open',function(){
+    if(!LIVE||LIVE.peer!==peer)return;
     var conn=peer.connect(LIVE_PREFIX+code,{reliable:true});
     liveAttach(conn);
   });
-  peer.on('error',function(err){guestLock(false); liveStatus('Could not reach that game ('+(err&&err.type||'error')+'). Check the code and try again.');});
+  peer.on('error',function(err){if(!LIVE||LIVE.peer!==peer)return; liveTeardown(false); liveStatus('Could not reach that game ('+(err&&err.type||'error')+'). Check the code and try again.');});
 }
 function joinLive(){joinLiveCode($('live-input').value,false);}
 function liveAttach(conn){
   if(!LIVE)return;
   LIVE.conn=conn;
+  var session=LIVE;
+  function current(){return LIVE===session&&LIVE.conn===conn;}
   conn.on('open',function(){
-    if(!LIVE)return;
+    if(!current())return;
     if(LIVE.isHost)liveStatus('Player 2 connected! Starting the game\u2026');
     else{guestLock(true); liveStatus('Connected! Waiting for Player 1 to start the game\u2026'); conn.send({t:'hello'});}
   });
-  conn.on('data',function(m){liveOnData(m,conn);});
-  conn.on('close',function(){ if(LIVE&&!LIVE.isHost){ hostLeft(); return; } if(G&&G.mode==='live')flagFeed('\uD83D\uDCE1 Player 2 disconnected.'); liveStatus('Player 2 disconnected.');});
+  conn.on('data',function(m){if(current())liveOnData(m,conn);});
+  conn.on('close',function(){ if(!current())return; if(!LIVE.isHost){ hostLeft(); return; } LIVE.conn=null; if(G&&G.mode==='live')flagFeed('\uD83D\uDCE1 Player 2 disconnected.'); liveStatus('Player 2 disconnected.');});
 }
 /* apply a trade made on another screen to a local mirror trader, at the sender's
    price and tick. Shared by the player phones (opponent's trades) and by spectator
    screens (both players' trades). name is the feed label for whoever traded. */
-function applyRemoteTrade(o,act,price,tick,name){
+function applyRemoteTrade(o,act,price,tick,name){if(o.arcadeDead)return false;
   var applied=false;
   if(act==='buy'&&o.shares<=0){o.shares=o.cash/price; o.cash=0; o.buyPrice=price; o.holdStart=tick; o.holdPaid=0; o.trades.push({type:'buy',price:price,tick:tick,why:''}); riderEntryCancel(o); flagFeed('\uD83D\uDCE1 '+name+' BOUGHT IN at '+money(price)+'!'); applied=true;}
   else if(act==='sell'&&o.shares>0){var sellProfit=o.shares*(price-o.buyPrice); o.cash+=o.shares*price; o.shares=0; o.holdStart=-1; o.holdPaid=0; o.trades.push({type:'sell',price:price,tick:tick,why:'',profit:sellProfit}); riderExitHop(o); flagFeed('\uD83D\uDCE1 '+name+' SOLD OUT at '+money(price)+'!'); applied=true;}
@@ -3643,14 +4219,16 @@ function liveOnData(m,fromConn){
   if(m.t==='hello'&&LIVE.isHost){
     var seed=(Date.now()%2000000000)+Math.floor(Math.random()*99991)+7;
     var startAt=Date.now()+5000;
-    LIVE.conn.send({t:'start',co:sel.co,lv:sel.lv,chart:sel.chart,seed:seed,startAt:startAt});
+    LIVE.conn.send({t:'start',co:sel.co,lv:sel.lv,chart:sel.chart,vehicle:sel.lavaVehicle||'shield',seed:seed,startAt:startAt});
     LIVE.started=true;
-    liveToWatchers({t:'start',co:sel.co,lv:sel.lv,chart:sel.chart,seed:seed,startAt:startAt});
+    liveToWatchers({t:'start',co:sel.co,lv:sel.lv,chart:sel.chart,vehicle:sel.lavaVehicle||'shield',seed:seed,startAt:startAt});
     liveStartAt(seed,sel.co,sel.lv,sel.chart,startAt);
   }
   else if(m.t==='start'&&!LIVE.isHost){
-    liveStartAt(m.seed,m.co,m.lv,m.chart,m.startAt);
+    sel.lavaVehicle=m.vehicle||'shield'; liveStartAt(m.seed,m.co,m.lv,m.chart,m.startAt);
   }
+  else if(m.t==='arcadehit'&&G&&G.mode==='live'){arcadeHit(G.opp,m.lives,true);if(LIVE.isHost)liveToWatchers(m);}
+  else if(m.t==='jump'&&G&&G.mode==='live'){applyJump(G.opp,m.tick);if(LIVE.isHost)liveToWatchers(m);}
   else if(m.t==='trade'&&G&&G.mode==='live'){
     applyRemoteTrade(G.opp,m.act,m.price,(typeof m.tick==='number'?m.tick:G.tick),'Player 2 \u00B7 '+((m.act==='buy'||m.act==='sell')?'THE BULL':'THE SHORT'));
     if(LIVE.isHost)liveToWatchers({t:'trade',who:'short',act:m.act,price:m.price,tick:m.tick}); /* the host relays the Short's trades to TV screens */
@@ -3750,12 +4328,14 @@ function specOnData(m){
   if(!m||!SPEC)return;
   if(m.t==='watchok'){SPEC.acked=true; specStatus('\uD83D\uDCFA You\u2019re in! This screen will watch the duel live when the players start.');}
   else if(m.t==='started'){SPEC.failed=true; specStatus('That duel already started \u2014 join the next one. (Spectating has to connect before the game begins.)');}
-  else if(m.t==='start'){SPEC.started=true; specStartAt(m.seed,m.co,m.lv,m.chart,m.startAt);}
+  else if(m.t==='start'){SPEC.started=true; sel.lavaVehicle=m.vehicle||'shield'; specStartAt(m.seed,m.co,m.lv,m.chart,m.startAt);}
   else if(m.t==='pause'){ applyPauseMsg(m); } /* the TV freezes with the duel */
   else if(m.t==='resume'){ applyResumeMsg(m); }
   else if(m.t==='hostleft'){
     if(G&&G.mode==='spectate'&&!G.endDone){ G.hostLeft=true; SPEC.bullFinal=traderValue(G.you,G.price); SPEC.shortFinal=traderValue(G.opp,G.price); SPEC.endWait=false; if(SPEC.endTimer)clearTimeout(SPEC.endTimer); endRun(); }
   }
+  else if(m.t==='arcadehit'&&G&&G.mode==='spectate'){arcadeHit(m.who==='bull'?G.you:G.opp,m.lives,true);}
+  else if(m.t==='jump'&&G&&G.mode==='spectate'){applyJump(m.who==='bull'?G.you:G.opp,m.tick);}
   else if(m.t==='trade'&&G&&G.mode==='spectate'){
     var tk=(typeof m.tick==='number'?m.tick:G.tick);
     if(m.who==='bull')applyRemoteTrade(G.you,m.act,m.price,tk,'Player 1 \u00B7 THE BULL');
@@ -3798,6 +4378,7 @@ function specFinish(){
 
 /* ---------- wiring ---------- */
 function renderBrief(mode){
+  var lavaBrief=LEVELS[sel.lv].id==='lava';
   if(LEVELS[sel.lv]&&LEVELS[sel.lv].retired)sel.lv=1; /* a stale selection of the retired Extreme presents as Hard */
   var co=COMPANIES[sel.co];
   var lesson=LESSONS[co.id];
@@ -3812,7 +4393,7 @@ function renderBrief(mode){
   if(mode!=='solo')$('br-watch').innerHTML='<b>Watch out:</b> in a duel, every trap in this company\u2019s story is aimed at BOTH players \u2014 the chart does not care which side of the phone you are on.';
   var bhR=$('br-howto-rivals'); if(bhR)bhR.textContent=(mode==='solo')?'Every sale has a buyer. Watch Eddie and Tina trade the same chart \u2014 their mistakes are your chances.':'Every sale has a buyer. In a duel, the other side of every trade is the human across from you \u2014 their mistakes are your chances.';
   $('br-hint').textContent='\uD83D\uDD0E Warren\u2019s hint: '+HINTS[co.id];
-  $('br-mode').textContent=(mode==='duel'?'2-player duel · Avalanche pace · ':'Level: '+LEVELS[sel.lv].name+' · ')+'Chart: '+(sel.chart==='line'?'Line':'Candlesticks');
+  $('br-mode').textContent=(mode==='duel'?'2-player duel · '+LEVELS[sel.lv].name+' · slower pace · 5 minutes · ':'Level: '+LEVELS[sel.lv].name+' · ')+'Chart: '+(sel.chart==='line'?'Line':'Candlesticks');
   $('btn-start').textContent=mode==='duel'?'START THE DUEL':'START — $1,000 ON THE LINE';
   var brR=$('br-roles');
   if(brR){
@@ -3820,7 +4401,7 @@ function renderBrief(mode){
     else brR.style.display='none';
   }
   $('btn-start').onclick=function(){startRun(mode);};
-  var rd=(mode==='solo'&&sel.lv===1&&typeof REAL!=='undefined')?REAL[co.realKey]:null;
+  var rd=(sel.lv===1&&typeof REAL!=='undefined')?REAL[co.realKey]:null;
   if(rd){
     $('br-title').textContent='\uD83D\uDCC8 '+rd.name+' ('+rd.ticker+') \u2014 '+rd.era;
     $('br-what').textContent=rd.story+' '+(HISTORY[co.realKey]||'');
@@ -3830,22 +4411,17 @@ function renderBrief(mode){
     $('br-real-note').style.display='';
     $('spk-lesson').onclick=function(){playSeq(dlgFor(co,true));};
   }else{$('br-real-note').style.display='none';}
+  
   if(mode==='solo'&&(sel.lv===1||(LEVELS[sel.lv]&&LEVELS[sel.lv].id==='chaos'))){
     $('br-watch').innerHTML+='<br/><b>\uD83C\uDFC6 THE BAR \u2014 TINA:</b> Tina trades this same chart, doing almost nothing. Beat Tina and you\u2019ve learned the game. She does almost nothing \u2014 that\u2019s the hard part.';
   }
+  $('lava-select').classList.toggle('hidden',!lavaBrief); $('btn-start').disabled=false;
+  if(lavaBrief){sel.lavaVehicle=null;renderLavaVehicles(); $('br-watch').innerHTML='<b>🌋 Lava challenge:</b> While invested, heat rises. Eruptions add heat after a warning. At 100% your entire imaginary balance burns up. Cash cools your ride. Choose a business profile first.'; $('br-hint').textContent='Warren: look for earned profits, a moat and a fair price — not a promise of future growth.';}
   show('scr-brief');
 }
 $('btn-brief').onclick=function(){renderBrief('solo');};
 $('ue-audio').onended=function(){if(SEQ)seqNext(); else setSpeaker(null);};
 $('spk-welcome').onclick=function(){playSeq(DIALOGS.welcome);};
-/* JUMP (Caleb, 2026-12-13): pure cosmetic hop on the rider overlay. Touches
-   no RNG, price, trade or timer state; a hidden rider (flat / spectate)
-   simply does not hop. */
-function riderJump(id){ var el=$(id); if(!el||el.classList.contains('hidden'))return;
-  el.classList.remove('jumping'); void el.offsetWidth; el.classList.add('jumping');
-  setTimeout(function(){ el.classList.remove('jumping'); },600); }
-$('g-jump').onclick=function(ev){ if(ev){ev.stopPropagation(); ev.preventDefault();} riderJump('rider'); };
-$('p2-jump').onclick=function(ev){ if(ev){ev.stopPropagation(); ev.preventDefault();} riderJump('rider2'); };
 $('btn-duel').onclick=function(){renderBrief('duel');};
 /* SLASHED 2P BUTTON (Caleb, 2026-12-06): the right half is the door to the
    separate-phone flow -- it routes straight to the live card, where HOST
@@ -3859,11 +4435,20 @@ $('btn-2p-live').onclick=function(){
   var h=$('btn-host'); if(h&&h.focus)h.focus();
 };
 $('btn-back').onclick=function(){show('scr-pick'); renderPick();};
+$('impact-toggle').onclick=function(){impactEnabled=!impactEnabled;try{localStorage.setItem('gc-impact-effects',impactEnabled?'on':'off');}catch(e){}if(!impactEnabled){impactRelease();try{if(navigator.vibrate)navigator.vibrate(0);}catch(e){}}else impactDenied=false;impactStatus();};
+$('impact-test').onclick=async function(){if(!impactEnabled){impactStatus('Turn impact effects ON first.');return;}impactDenied=false;var t=await impactPrepare(true);if(t){await impactHardware(false,true);var gen=impactGeneration;setTimeout(function(){if(gen===impactGeneration&&$('scr-game').classList.contains('hidden'))impactRelease();},1900);}};
+impactStatus();
+document.addEventListener('visibilitychange',function(){if(document.hidden){impactRelease();sensoryStop();}else if(G&&!G.endDone&&!$('scr-game').classList.contains('hidden'))sensoryStart();});
+window.addEventListener('pagehide',impactRelease);
+document.addEventListener('pointerdown',function(){if(G&&G.mode!=='spectate'&&!G.endDone&&!$('scr-game').classList.contains('hidden'))impactPrepare();},{passive:true});
+document.addEventListener('keydown',function(e){if(!G||G.endDone||G.mode==='spectate'||$('scr-game').classList.contains('hidden')||e.repeat||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))return;var k=e.code;if(k==='Space'||k==='KeyW'){e.preventDefault();jumpRider(G.you);}else if(k==='KeyE'){e.preventDefault();playerTrade();}else if(G.mode==='duel'&&k==='ArrowUp'){e.preventDefault();jumpRider(G.p2);}else if(G.mode==='duel'&&k==='Enter'){e.preventDefault();p2Trade();}});
+$('sensory-toggle').textContent='Game sound: '+(sensoryOn?'ON':'OFF');$('sensory-toggle').setAttribute('aria-pressed',String(sensoryOn));$('sensory-toggle').onclick=function(){sensoryOn=!sensoryOn;try{localStorage.setItem('gc-sensory-sound',sensoryOn?'on':'off');}catch(e){}this.textContent='Game sound: '+(sensoryOn?'ON':'OFF');this.setAttribute('aria-pressed',String(sensoryOn));if(sensoryBus)sensoryBus.gain.value=sensoryOn?.75:0;if(!sensoryOn)sensoryStop();else sensoryInit();};document.addEventListener('pointerdown',function(){if(sensoryOn)sensoryInit();},{passive:true});document.addEventListener('click',function(){if(sensoryOn&&(!sensoryAC||sensoryAC.state!=='running'))sensoryInit();},true);$('sensory-test').onclick=async function(){if(!sensoryOn){sensoryStatus('Turn game sound ON first.');return;}if(!sensoryInit())return;try{await sensoryAC.resume();sensoryTone(700,1100,.23,.42,0,'triangle');sensoryTone(1100,1450,.24,.36,0,'triangle',.29);sensoryHiss(3800,.3,.5,0,.62);sensoryStatus('Test playing: two notes and impact · '+sensoryAC.state);}catch(e){sensoryStatus('Audio test failed: '+e.message);}};
 $('g-btn').onclick=playerTrade;
 $('pred-b0').onclick=function(){answerPrompt(0);};
 $('pred-b1').onclick=function(){answerPrompt(1);};
 $('pred-b2').onclick=function(){answerPrompt(2);};
 $('p2-btn').onclick=p2Trade;
+$('jump-one').onclick=function(){jumpRider(G&&G.you);}; $('jump-two').onclick=function(){jumpRider(G&&G.p2);};
 $('g-switch').onclick=function(){if(!G)return; G.chart=G.chart==='line'?'candle':'line'; updateCaption(); drawChart();};
 /* CHAOS: the rotate hint is dismissible, once per session is plenty */
 var chaosHintDismissed=false;
@@ -3988,8 +4573,23 @@ renderPick();
 injectAvatars();
 show('scr-pick');
 refreshInstallHint();
-window.addEventListener('resize',function(){applyRotView(); if(G)drawChart();});
+function redrawVisibleChart(){if(G&&!$('scr-game').classList.contains('hidden'))drawChart();}
+window.addEventListener('resize',function(){applyRotView(); redrawVisibleChart();});
+if(typeof ResizeObserver!=='undefined'){var chartResizeObserver=new ResizeObserver(redrawVisibleChart); chartResizeObserver.observe($('chart'));}
 window.addEventListener('orientationchange',function(){applyRotView(); if(G)drawChart();});
+/* Independent display clock: no RNG, trading state or timer changes. */
+var lastVisualFrame=0;
+function animationFrame(now){
+  requestAnimationFrame(animationFrame);try{sensoryFrame();}catch(e){sensoryStatus('Sound engine error: '+e.message);}
+  if(!G||!G.timer||G.tapPaused||G.endDone||document.hidden||$('scr-game').classList.contains('hidden'))return;
+  if(now-lastVisualFrame<1000/(G.chart==='candle'?60:30)-1)return;
+  lastVisualFrame=now;
+  if(visualLastGame!==G||visualLastTick!==G.tick){visualLastGame=G;visualLastTick=G.tick;visualTickAt=now;}
+  visualTick=G.tick+Math.max(0,Math.min(.99,(now-visualTickAt)/G.lv.tickMs));
+  visualFrameOnly=true;
+  try{drawChart();}finally{visualFrameOnly=false;}
+}
+if(typeof requestAnimationFrame==='function')requestAnimationFrame(animationFrame);
 
 </script>
 </body>
