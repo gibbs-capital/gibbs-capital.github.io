@@ -1226,8 +1226,8 @@ var HISTORY={ko:'The history: Coke traded near $60 in February 2020. The crash t
  aapl:'The history: Apple fell from $232 to $142 between October 2018 and January 2019 \u2014 about 39% \u2014 while remaining one of the most profitable companies on Earth. Within a year it passed its old high. Fear set the price; the business set the recovery.',
  luckin:'The history: Luckin claimed sales that never happened \u2014 about $310 million faked. From $51 in January 2020 to about $1 by June, a 98% loss. Selling the day the story broke saved most of your money. Buying the dip bought a lie.'};
 var LEVELS=[
- {id:'easy',name:'🏔️ Snow Peak',sub:'Easy • gentle slopes',tickMs:170,secs:105,volMult:0.7,warn:true,fake:0},
- {id:'hard',name:'❄️ Avalanche',sub:'Hard • snowballs and avalanches',tickMs:120,secs:90,volMult:1.0,warn:false,fake:0},
+ {id:'easy',name:'🏔️ Snow Peak',sub:'Easy • gentle slopes',tickMs:210,secs:115,volMult:0.7,warn:true,fake:0},
+ {id:'hard',name:'❄️ Avalanche',sub:'Hard • snowballs and avalanches',tickMs:190,secs:115,volMult:1.0,warn:false,fake:0},
  /* EXTREME RETIRED (Caleb, 2026-12-06): Chaos took its seat as the wild mode, so
     Extreme no longer plays a role and is not offered anywhere. The entry stays in
     the array ONLY to keep indices stable -- startRun refuses to start a
@@ -1238,9 +1238,9 @@ var LEVELS=[
     engine numbers (same tick, length, volatility, fake-headline rate) wearing the
     mountainside skin with the trailing rider and slide events. Solo only; always
     open (it is not part of the easy->hard unlock chain). */
- {id:'chaos',name:'\uD83C\uDF0B Chaos',sub:'Expert • mudslides and fake news',tickMs:110,secs:95,volMult:1.45,warn:false,fake:0.25,alwaysOpen:true},
- {id:'lava',name:'🌋 Lava',sub:'Extreme • escape the heat',tickMs:120,secs:85,volMult:1.25,warn:false,fake:0.12,alwaysOpen:true},
- {id:'jungle',name:'🌴 Jungle',sub:'Moderate • jump logs and rocks',tickMs:145,secs:100,volMult:0.9,warn:true,fake:0.05,alwaysOpen:true}
+ {id:'chaos',name:'\uD83C\uDF0B Chaos',sub:'Expert • mudslides and fake news',tickMs:170,secs:120,volMult:1.45,warn:false,fake:0.25,alwaysOpen:true},
+ {id:'lava',name:'🌋 Lava',sub:'Extreme • escape the heat',tickMs:180,secs:110,volMult:1.25,warn:false,fake:0.12,alwaysOpen:true},
+ {id:'jungle',name:'🌴 Jungle',sub:'Moderate • jump logs and rocks',tickMs:185,secs:115,volMult:0.9,warn:true,fake:0.05,alwaysOpen:true}
 ];
 /* v8 duel fairness (DUEL MODES ONLY; solo keeps each company's real character):
    drift is neutralized at the source (fair-coin news, Lemonade's wave centered,
@@ -1820,7 +1820,7 @@ function startRun(mode){
   var multi=mode!=='solo';
   var historical=lvIdx===1&&typeof REAL!=='undefined'&&REAL[co.realKey];
   var baseTicks=Math.round(lv.secs*1000/lv.tickMs);
-  if(multi){lv.tickMs=historical?300000/(historical.days.length*5):Math.max(240,lv.tickMs*2); lv.secs=300;}
+  if(multi){lv.tickMs=historical?300000/(historical.days.length*5):({easy:420,hard:380,chaos:340,lava:360,jungle:370}[lv.id]||380); lv.secs=300;}
   var isChaos=lv.id==='chaos';
   var isAva=(mode==='solo'&&lv.id==='hard');
   var isLava=lv.id==='lava';
@@ -2897,9 +2897,9 @@ function drawArcadeBursts(ctx){var tk=smoothTick();(G.arcadeBursts||[]).forEach(
 function sharedObstacleThink(){
  if(!G||!G.arcade)return;G.arcadeBursts=G.arcadeBursts.filter(function(b){return (G.tick-b.born)*G.lv.tickMs<1700;});
  var dt=G.lv.tickMs,o=G.obstacle,map=G.lv.id;
- if(!o&&G.tick>=G.hazardNext&&G.tick<G.totalTicks-Math.ceil(7500/dt)){
+ if(!o&&G.tick>=G.hazardNext&&G.tick<G.totalTicks-Math.ceil(8500/dt)){
  var kinds=map==='jungle'?['LOG','BOULDER','STUMP']:map==='lava'?['MAGMA BLOCK']:map==='chaos'?['ROCK','LOG']:['SNOWBALL','ICE'];
- var duration=Math.ceil((map==='easy'?5200:map==='jungle'?4800:4300)/dt);
+ var duration=Math.ceil(({easy:8000,hard:6600,chaos:6000,lava:6800,jungle:7300}[map]||7000)/dt);
  G.obstacle={kind:kinds[Math.floor(G.hazardRand()*kinds.length)],born:G.tick,end:G.tick+duration,checked:{},lastX:null};
  flagFeed('Obstacle approaching — jump over it!');return;
  }
@@ -2928,7 +2928,7 @@ function sharedObstacleThink(){
  else arcadeHit(t);
  }
  });
- if(G.tick>=o.end){G.obstacle=null;G.hazardNext=G.tick+Math.ceil((map==='easy'?5:3+G.hazardRand()*3)*1000/dt);}
+ if(G.tick>=o.end){G.obstacle=null;G.hazardNext=G.tick+Math.ceil((map==='easy'?7:5+G.hazardRand()*3)*1000/dt);}
  }
  updateArcadeLives();
 }
