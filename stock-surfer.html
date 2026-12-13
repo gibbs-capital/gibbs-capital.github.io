@@ -1892,7 +1892,7 @@ function startRun(mode){
      the same-phone duel gets its own left/right split class. Portrait is untouched. */
   $('scr-game').classList.toggle('rail',mode==='solo'||mode==='live');
   $('scr-game').classList.toggle('samephone',mode==='duel');
-  setupRider(rideOn); $('arcade-stats').textContent='🪙 0 · hits 0'; hidePred(); updateCaption(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
+  setupRider(rideOn); $('jump-one').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP';$('jump-two').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP'; $('arcade-stats').textContent='🪙 0 · hits 0'; hidePred(); updateCaption(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
   var cfl=$('g-cardflip'); if(cfl){cfl.classList.remove('show'); cfl.classList.remove('flip');}
   var rh=$('g-rotate-hint'); if(rh)rh.classList.toggle('showhint',isChaos&&!chaosHintDismissed);
   $('p2panel').classList.toggle('hidden',mode!=='duel');
@@ -2738,8 +2738,11 @@ function riderExitHop(t){
 }
 /* draw one trader's flag + rider through a branch's point function ptFn(tick, trader)
    -> {x, y, deg} (null when the lagged point is off the visible window) */
-function applyJump(t,tk){if(!t)return; t.jumpSpan=Math.max(3,Math.ceil(1000/G.lv.tickMs));t.jumpStart=tk;t.jumpUntil=tk+t.jumpSpan;}
-function jumpRider(t){if(!G||G.tapPaused||!t||riderTickFor(t)===null||t.jumpUntil>G.tick)return;applyJump(t,G.tick);if(G.mode==='live'&&t===G.you&&LIVE&&LIVE.conn){var msg={t:'jump',tick:G.tick,who:isShortTrader(t)?'short':'bull'};try{LIVE.conn.send(msg);if(LIVE.isHost)liveToWatchers(msg);}catch(e){}}drawChart();}
+function jumpHeight(t,tk){if(!t||!t.jumpSpan||tk<t.jumpStart||tk>=t.jumpUntil)return 0;return 64*Math.sin(Math.PI*clamp((tk-t.jumpStart)/t.jumpSpan,0,1));}
+function lavaAirborne(t,tk){return jumpHeight(t,tk)>7;}
+function lavaHeatStep(heat,active,air,dt,reserve,eruption,hit){return clamp(heat+(active?(air?-24*dt:100*dt/reserve):-18*dt)+(active&&eruption?(air?5:24):0)+(active&&hit?15:0),0,100);}
+function applyJump(t,tk){if(!t||t.heatBurned||t.jumpUntil>tk)return; t.jumpSpan=Math.max(4,Math.ceil(1350/G.lv.tickMs));t.jumpStart=tk;t.jumpUntil=tk+t.jumpSpan;}
+function jumpRider(t){if(!G||G.tapPaused||!t||t.heatBurned||riderTickFor(t)===null||t.jumpUntil>G.tick||G.tick<(t.jumpUntil||0)+Math.ceil(180/G.lv.tickMs))return;applyJump(t,G.tick);if(G.mode==='live'&&t===G.you&&LIVE&&LIVE.conn){var msg={t:'jump',tick:G.tick,who:isShortTrader(t)?'short':'bull'};try{LIVE.conn.send(msg);if(LIVE.isHost)liveToWatchers(msg);}catch(e){}}drawChart();}
 /* Shared obstacle clock runs independently of chart animation. */
 function obstacleProgress(o,tk){return clamp((tk-o.born)/(o.end-o.born),0,1);}
 function obstacleX(o,tk,W){return W+48-(W+96)*obstacleProgress(o,tk);}
@@ -2759,16 +2762,22 @@ function sharedObstacleThink(){
  if(!t||o.checked[i]||riderTickFor(t)===null||!t.hazardPoint)return;
  var rx=t.hazardPoint.x,previous=o.lastRiderX&&o.lastRiderX[i]!==undefined?o.lastRiderX[i]:rx;
  if(!o.lastRiderX)o.lastRiderX={};o.lastRiderX[i]=rx;
- if(!o.contact)o.contact={};var contact=o.contact[i]||(o.contact[i]={entered:false,cleared:false});
+ if(!o.contact)o.contact={};var contact=o.contact[i]||(o.contact[i]={entered:false,cleared:false,hit:false});
  var reach=Math.max(22,Math.min(38,W*.055)), before=old-previous, after=x-rx;
  if(Math.min(before,after)<=reach&&Math.max(before,after)>=-reach){
  contact.entered=true;
- if(t.jumpUntil>=G.tick||t.jumpUntil>=G.tick-1&&t.jumpStart>=o.born)contact.cleared=true;
+ /* Check the board's actual height at closest horizontal contact, not just the jump button. */
+ var denom=before-after,near=denom?clamp(before/denom,0,1):1,closest=before+(after-before)*near;
+ var radius=Math.max(15,Math.min(23,W*.037)),half=radius+8;
+ if(Math.abs(closest)<=half){
+ var clearance=jumpHeight(t,G.tick-1+near),needed=radius*2+3;
+ if(clearance>=needed)contact.cleared=true;else contact.hit=true;
+ }
  }
  if(contact.entered&&after< -reach){
  o.checked[i]=true;
- if(contact.cleared){t.arcadeCoins=(t.arcadeCoins||0)+1;t.arcadeStreak=(t.arcadeStreak||0)+1;if(t===G.you)flagFeed('CLEAR! +1 treasure');}
- else{t.arcadeHits=(t.arcadeHits||0)+1;t.arcadeStreak=0;t.hazardHitUntil=G.tick+Math.ceil(650/dt);if(t===G.you)flagFeed('HIT! Jump over approaching obstacles.');}
+ if(contact.cleared&&!contact.hit){t.arcadeCoins=(t.arcadeCoins||0)+1;t.arcadeStreak=(t.arcadeStreak||0)+1;if(t===G.you)flagFeed('CLEAR! +1 treasure');}
+ else{t.arcadeHits=(t.arcadeHits||0)+1;t.arcadeStreak=0;t.hazardHitUntil=G.tick+Math.ceil(650/dt);if(G.lava)t.lavaHitPending=true;if(t===G.you)flagFeed(G.lava?'HIT! +15% heat':'HIT! Jump higher over the obstacle.');}
  }
  });
  if(G.tick>=o.end){G.obstacle=null;G.hazardNext=G.tick+Math.ceil((map==='easy'?5:3+G.hazardRand()*3)*1000/dt);}
@@ -2799,7 +2808,7 @@ function drawOneRide(ctx,t,other,ptFn){
   if(rt===null){ t.hazardPoint=null; if(other)hideRider2(); else hideRider(); return; }
   var pt=ptFn(rt,t);
   if(pt){if(!visualFrameOnly)t.hazardPrevX=t.hazardPoint?t.hazardPoint.x:pt.x;t.hazardPoint={x:pt.x,y:pt.y};}
-  if(pt&&t.jumpUntil>smoothTick())pt.y+=(isShortTrader(t)?1:-1)*Math.sin(Math.PI*clamp(1-(t.jumpUntil-smoothTick())/t.jumpSpan,0,1))*38;
+  if(pt)pt.y+=(isShortTrader(t)?1:-1)*jumpHeight(t,smoothTick());
   if(!pt){ if(other)hideRider2(); else hideRider(); return; }
   if(isShortTrader(t)){var gain=(t.shortPrice-G.price)*t.shortShares; ctx.save();ctx.font='800 10px sans-serif';ctx.textAlign='center';ctx.fillStyle=gain>=0?'#ffe08a':'#ff9a91';ctx.fillText('SHORT '+(gain>=0?'+':'')+money(gain),pt.x,Math.min(ctx.canvas.height/(window.devicePixelRatio||1)-8,pt.y+68));ctx.restore();}
   if(other)placeRider2(pt.x,pt.y,pt.deg); else placeRider(pt.x,pt.y,pt.deg);
@@ -3076,24 +3085,24 @@ function duelLavaThink(){
  if(!G.lavaWarn&&G.tick>=G.lavaNext){G.lavaWarn=G.tick+Math.ceil(2500/G.lv.tickMs);$('g-news').textContent='⚠ ERUPTION INCOMING — both players can shelter in cash!';}
  if(G.lavaWarn&&G.tick>=G.lavaWarn){G.lavaWarn=0;G.lavaEruptions++;eruption=true;G.lavaBlast=G.tick+Math.ceil(2000/G.lv.tickMs);G.lavaNext=G.tick+Math.ceil((9+G.duelHeatRand()*5)*1000/G.lv.tickMs);$('g-news').textContent='🌋 ERUPTION — invested riders take heat damage!';}
  var seats=[G.you,otherTrader()];
- seats.forEach(function(t){if(!t||t.heatBurned)return;var active=t.shares>0||t.shortShares>0;t.heat=clamp((t.heat||0)+(active?100*dt/v.seconds:-18*dt)+(active&&eruption?24:0),0,100);
+ seats.forEach(function(t){if(!t||t.heatBurned)return;var active=t.shares>0||t.shortShares>0;t.heat=lavaHeatStep(t.heat||0,active,lavaAirborne(t,G.tick),dt,v.seconds,eruption,t.lavaHitPending);t.lavaHitPending=false;
  if(t.heat>=100){t.heatBurned=true;t.cash=0;t.shares=0;t.shortShares=0;t.shortStake=0;t.shortPrice=0;t.holdStart=-1;riderExitHop(t);}});
  $('scr-game').classList.toggle('lava-erupt',G.lavaBlast>G.tick);
  var a=G.you,b=otherTrader(),hot=a.heat||0,mood=a.heatBurned?'burn':G.lavaWarn||hot>=75?'panic':hot>=40?'warm':'cool';
- $('lava-status').textContent=(G.lavaWarn?'ERUPTION WARNING · ':'')+(isShortTrader(a)?'SHORT':'BULL')+' '+Math.round(hot)+'%'+(a.heatBurned?' OUT':'');
+ $('lava-status').textContent=(G.lavaWarn?'ERUPTION WARNING · ':'')+(isShortTrader(a)?'SHORT':'BULL')+' '+Math.round(hot)+'%'+(a.heatBurned?' OUT':lavaAirborne(a,G.tick)?' · AIR COOLING':' · JUMP TO COOL');
  $('lava-heat').style.width=hot+'%';
  $('lava-seconds').textContent=(isShortTrader(b)?'SHORT':'BULL')+' '+Math.round(b.heat||0)+'%'+(b.heatBurned?' OUT':'')+' · '+v.name;
  $('lava-face').innerHTML=lavaFace(mood);
 }
 function lavaThink(){
  var dt=G.lv.tickMs/1000,v=LAVA_VEHICLES[G.lavaVehicle],inStock=G.you.shares>0;
- G.lavaHeat=clamp(G.lavaHeat+(inStock?100*dt/v.seconds:-18*dt),0,100);
+ G.lavaHeat=lavaHeatStep(G.lavaHeat,inStock,lavaAirborne(G.you,G.tick),dt,v.seconds,false,G.you.lavaHitPending);G.you.lavaHitPending=false;
  if(!G.lavaWarn&&G.tick>=G.lavaNext){G.lavaWarn=G.tick+Math.round(2500/G.lv.tickMs);$('g-news').textContent='⚠ ERUPTION INCOMING — take shelter in cash!';}
- if(G.lavaWarn&&G.tick>=G.lavaWarn){G.lavaWarn=0;G.lavaEruptions++;G.lavaBlast=G.tick+Math.round(2000/G.lv.tickMs);G.lavaNext=G.tick+Math.round((9+G.visRand()*5)*1000/G.lv.tickMs);if(inStock)G.lavaHeat=clamp(G.lavaHeat+24,0,100);$('g-news').textContent='🌋 ERUPTION! '+(inStock?'Your vehicle took a heat hit.':'Safe in cash!');}
+ if(G.lavaWarn&&G.tick>=G.lavaWarn){G.lavaWarn=0;G.lavaEruptions++;G.lavaBlast=G.tick+Math.round(2000/G.lv.tickMs);G.lavaNext=G.tick+Math.round((9+G.visRand()*5)*1000/G.lv.tickMs);if(inStock)G.lavaHeat=clamp(G.lavaHeat+(lavaAirborne(G.you,G.tick)?5:24),0,100);$('g-news').textContent='🌋 ERUPTION! '+(inStock?'Your vehicle took a heat hit.':'Safe in cash!');}
  var hot=G.lavaHeat, mood=hot>=100?'burn':G.lavaWarn||hot>=75?'panic':hot>=40?'warm':'cool';
  $('scr-game').classList.toggle('lava-erupt',G.lavaBlast>G.tick);
  $('lava-heat').style.width=hot+'%';
- $('lava-status').textContent=(G.lavaWarn?'ERUPTION WARNING':hot>=75?'CRITICAL HEAT':inStock?'RIDING':'COOLING IN CASH')+' · '+Math.round(hot)+'%';
+ $('lava-status').textContent=(G.lavaWarn?'ERUPTION WARNING':hot>=75?'CRITICAL HEAT':inStock?(lavaAirborne(G.you,G.tick)?'AIR COOLING':'RIDING · JUMP TO COOL'):'COOLING IN CASH')+' · '+Math.round(hot)+'%';
  $('lava-seconds').textContent=v.name+' · '+Math.max(0,(100-hot)*v.seconds/100).toFixed(1)+'s heat reserve';
  if(G.lavaFace!==mood){G.lavaFace=mood;$('lava-face').innerHTML=lavaFace(mood);$('rider-face').innerHTML=lavaFace(mood);}
  if(hot>=100){G.lavaBurned=true;G.you.cash=0;G.you.shares=0;G.you.holdStart=-1;$('lava-crash-face').innerHTML=lavaFace('burn');$('lava-crash').classList.remove('hidden');}
