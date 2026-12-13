@@ -1632,6 +1632,7 @@ var SEED_OVERRIDE=null;
 
 /* ---------- selection state ---------- */
 var sel={co:0,lv:0,chart:'line',lavaVehicle:null};
+try{var requestedMap=new URLSearchParams(location.search).get('map');var mapIndex=LEVELS.findIndex(function(l){return l.id===requestedMap&&!l.retired;});if(mapIndex>=0)sel.lv=mapIndex;}catch(e){}
 var pickEnter=true; /* arms the company cards' staggered entrance for the next renderPick (once per pick-screen show) */
 
 function show(id){
