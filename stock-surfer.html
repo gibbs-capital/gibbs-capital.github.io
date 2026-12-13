@@ -2812,7 +2812,7 @@ async function setImpactTorch(t,on){
 }
 function impactHardware(fatal,test){
  if(!impactEnabled)return Promise.resolve(false);
- try{if(typeof navigator.vibrate==='function')navigator.vibrate(fatal?[180,70,250]:[120,45,80]);}catch(e){}
+ try{if(typeof navigator.vibrate==='function')navigator.vibrate([110,140,110]);}catch(e){}
  var t=impactTrack;if(!t||t.readyState!=='live'||document.hidden){if(!test&&!document.hidden)impactPrepare();return Promise.resolve(false);}
  var id=++impactPulseId;if(impactTimer)clearTimeout(impactTimer);
  function current(){return id===impactPulseId&&impactTrack===t&&impactEnabled&&!document.hidden;}
