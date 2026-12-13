@@ -963,7 +963,7 @@
     </div>
     <div class="rowlabel" style="margin-top:0">1 &middot; Pick your company</div>
     <div class="co-grid" id="co-grid"></div>
-    <div class="rowlabel">2 &middot; Pick your level</div>
+    <div class="rowlabel">2 &middot; Choose your map</div>
     <div class="seg" id="lv-seg"></div>
     <div class="rowlabel">3 &middot; Pick your chart</div>
     <div class="seg" id="ch-seg">
@@ -1051,7 +1051,7 @@
     </div>
     <div class="hud">
       <span class="price" id="g-price">$0.00</span>
-      <span id="g-clock" style="color:var(--muted);font-weight:700"></span><span class="pips" id="pips-you"></span><span id="g-coins" class="coinchip hidden">&#x1FA99; &times;0</span>
+      <span id="arcade-stats" style="font-size:10px;color:#ffe0a0"></span><span id="g-clock" style="color:var(--muted);font-weight:700"></span><span class="pips" id="pips-you"></span><span id="g-coins" class="coinchip hidden">&#x1FA99; &times;0</span>
     </div>
     <div class="timerwrap"><div class="timerbar" id="g-timer"></div></div>
     <div class="news" id="g-news">Get ready&hellip;</div>
@@ -1213,8 +1213,8 @@ var HISTORY={ko:'The history: Coke traded near $60 in February 2020. The crash t
  aapl:'The history: Apple fell from $232 to $142 between October 2018 and January 2019 \u2014 about 39% \u2014 while remaining one of the most profitable companies on Earth. Within a year it passed its old high. Fear set the price; the business set the recovery.',
  luckin:'The history: Luckin claimed sales that never happened \u2014 about $310 million faked. From $51 in January 2020 to about $1 by June, a 98% loss. Selling the day the story broke saved most of your money. Buying the dip bought a lie.'};
 var LEVELS=[
- {id:'easy',name:'Easy',sub:'slow + rumor warnings',tickMs:170,secs:105,volMult:0.7,warn:true,fake:0},
- {id:'hard',name:'❄️ Avalanche',sub:'the snow mountain ride',tickMs:120,secs:90,volMult:1.0,warn:false,fake:0},
+ {id:'easy',name:'🏔️ Snow Peak',sub:'Easy • gentle slopes',tickMs:170,secs:105,volMult:0.7,warn:true,fake:0},
+ {id:'hard',name:'❄️ Avalanche',sub:'Hard • snowballs and avalanches',tickMs:120,secs:90,volMult:1.0,warn:false,fake:0},
  /* EXTREME RETIRED (Caleb, 2026-12-06): Chaos took its seat as the wild mode, so
     Extreme no longer plays a role and is not offered anywhere. The entry stays in
     the array ONLY to keep indices stable -- startRun refuses to start a
@@ -1225,8 +1225,9 @@ var LEVELS=[
     engine numbers (same tick, length, volatility, fake-headline rate) wearing the
     mountainside skin with the trailing rider and slide events. Solo only; always
     open (it is not part of the easy->hard unlock chain). */
- {id:'chaos',name:'\uD83C\uDF0B Chaos',sub:'wild ride + the mountain',tickMs:110,secs:95,volMult:1.45,warn:false,fake:0.25,alwaysOpen:true},
- {id:'lava',name:'🌋 Lava',sub:'choose your ride • escape the heat',tickMs:120,secs:85,volMult:1.25,warn:false,fake:0.12,alwaysOpen:true}
+ {id:'chaos',name:'\uD83C\uDF0B Chaos',sub:'Expert • mudslides and fake news',tickMs:110,secs:95,volMult:1.45,warn:false,fake:0.25,alwaysOpen:true},
+ {id:'lava',name:'🌋 Lava',sub:'Extreme • escape the heat',tickMs:120,secs:85,volMult:1.25,warn:false,fake:0.12,alwaysOpen:true},
+ {id:'jungle',name:'🌴 Jungle',sub:'Moderate • jump logs and rocks',tickMs:145,secs:100,volMult:0.9,warn:true,fake:0.05,alwaysOpen:true}
 ];
 /* v8 duel fairness (DUEL MODES ONLY; solo keeps each company's real character):
    drift is neutralized at the source (fair-coin news, Lemonade's wave centered,
@@ -1810,7 +1811,7 @@ function startRun(mode){
   var isAva=(mode==='solo'&&lv.id==='hard');
   var isLava=lv.id==='lava';
   if(isLava&&!LAVA_VEHICLES[sel.lavaVehicle]){if(multi)sel.lavaVehicle='shield';else{renderBrief(mode);return;}}
-  var rideOn=['chaos','easy','hard','lava'].indexOf(lv.id)>=0;
+  var rideOn=['chaos','easy','hard','lava','jungle'].indexOf(lv.id)>=0;
   var totalTicks=multi?Math.round(300000/lv.tickMs):baseTicks;
   var randFn=mulberry32(seed);
   var startPrice=60+randFn()*50;
@@ -1834,8 +1835,8 @@ function startRun(mode){
      predAsked:0, predGreed:false, predFear:false, predShowing:false, predKind:null, predPending:null, predReact:null, predLastTick:-1000000, predPrevRsi:null, predRot:0,
      slideKind:null, slideUntil:0, slideCoolUntil:0, slideCount:0, headXY:null,
      newCards:[], skepticUntil:0, tinaBeat:false, tinaBoss:(mode==='solo'&&(lvIdx===1||lv.id==='chaos'))};
-  G.lava=isLava; G.lavaVehicle=isLava?sel.lavaVehicle:null; G.lavaHeat=0; G.lavaBurned=false; G.lavaNext=Math.round(9000/lv.tickMs); G.lavaWarn=0; G.lavaBlast=0; G.lavaEscapes=0; G.lavaEruptions=0; G.lavaFace=''; if(isLava)G.zone='lava';
-  G.duelLava=multi&&isLava; G.duelHeatRand=mulberry32((seed^0x713c9a5d)>>>0);
+  G.lava=isLava; G.lavaVehicle=isLava?sel.lavaVehicle:null; G.lavaHeat=0; G.lavaBurned=false; G.lavaNext=Math.round(9000/lv.tickMs); G.lavaWarn=0; G.lavaBlast=0; G.lavaEscapes=0; G.lavaEruptions=0; G.lavaFace=''; if(isLava)G.zone='lava'; if(lv.id==='jungle')G.zone='jungle';
+  G.arcade=true; G.hazardRand=mulberry32((seed^0x424a9163)>>>0); G.hazardNext=Math.ceil(7*1000/lv.tickMs); G.obstacle=null; G.duelLava=multi&&isLava; G.duelHeatRand=mulberry32((seed^0x713c9a5d)>>>0);
   G.visRand=mulberry32(((seed||1)^0x5f3759df)>>>0); /* AVALANCHE cosmetic stream: coin/snow timing never touches G.rand */
   G.prices.push(G.price);
   if(mode==='duel'){G.p2.side='short'; G.p2.name='Player 2 \u00B7 THE SHORT';}
@@ -1886,7 +1887,7 @@ function startRun(mode){
      the same-phone duel gets its own left/right split class. Portrait is untouched. */
   $('scr-game').classList.toggle('rail',mode==='solo'||mode==='live');
   $('scr-game').classList.toggle('samephone',mode==='duel');
-  setupRider(rideOn); hidePred(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
+  setupRider(rideOn); $('arcade-stats').textContent='🪙 0 · hits 0'; hidePred(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
   var cfl=$('g-cardflip'); if(cfl){cfl.classList.remove('show'); cfl.classList.remove('flip');}
   var rh=$('g-rotate-hint'); if(rh)rh.classList.toggle('showhint',isChaos&&!chaosHintDismissed);
   $('p2panel').classList.toggle('hidden',mode!=='duel');
@@ -2008,7 +2009,8 @@ function tick(){
   if(G.critQueued&&!G.critShowing&&!G.predShowing&&Date.now()>=(G.critFreeUntil||0)){var qc=G.critQueued; G.critQueued=null; fireCrit(qc);}
   raidThink(); tauntThink(); if(!G.lava)holdThink();
   if(G.mode==='solo')cardThink();
-  if(G.lava){if(G.duelLava)duelLavaThink();else lavaThink(); if(!G.duelLava&&G.lavaBurned){updateHUD(); drawChart(); stopTimer(); var dead=G; setTimeout(function(){if(G===dead&&!G.endDone)endRun();},1800);return;}} else if(G.ride){chaosZoneThink(); if(G.ava){avaSlideThink(); avaThink();} else chaosSlideThink();}
+  if(G.lava){if(G.duelLava)duelLavaThink();else lavaThink(); if(!G.duelLava&&G.lavaBurned){updateHUD(); drawChart(); stopTimer(); var dead=G; setTimeout(function(){if(G===dead&&!G.endDone)endRun();},1800);return;}} else if(G.ride){chaosZoneThink(); if(G.ava){avaSlideThink(); avaThink();} else if(G.lv.id!=='jungle')chaosSlideThink();}
+  sharedObstacleThink();
   coachThink(); carreyThink();
   updateHUD();
   drawChart();
@@ -2591,9 +2593,11 @@ function chaosZone(){
   var p=G.tick/G.totalTicks;
   return p<0.4?'snow':(p<0.7?'mud':'water');
 }
-function zoneTable(){return (G&&G.lava)?LAVA_ZONES:(G&&G.ava)?AVA_ZONES:CHAOS_ZONES;}
+var JUNGLE_ZONES={jungle:{veh:'sled',label:'🌴 JUNGLE TRAIL',cap:'',col:'#9de8a5',tint:'rgba(49,125,72,.48)'}};
+function zoneTable(){return (G&&G.lv.id==='jungle')?JUNGLE_ZONES:(G&&G.lava)?LAVA_ZONES:(G&&G.ava)?AVA_ZONES:CHAOS_ZONES;}
 function zoneKey(){
   if(!G)return 'snow';
+  if(G.lv.id==='jungle')return 'jungle';
   if(G.ava){var p=G.totalTicks>0?G.tick/G.totalTicks:0; return p<0.4?'frost':(p<0.7?'blizzard':'whiteout');}
   return chaosZone();
 }
@@ -2703,7 +2707,28 @@ function riderExitHop(t){
 }
 /* draw one trader's flag + rider through a branch's point function ptFn(tick, trader)
    -> {x, y, deg} (null when the lagged point is off the visible window) */
-function jumpRider(t){if(!G||G.tapPaused||!t||riderTickFor(t)===null||t.jumpUntil>G.tick)return; t.jumpSpan=Math.max(3,Math.ceil(900/G.lv.tickMs));t.jumpUntil=G.tick+t.jumpSpan;drawChart();}
+function applyJump(t,tk){if(!t)return; t.jumpSpan=Math.max(3,Math.ceil(1000/G.lv.tickMs));t.jumpStart=tk;t.jumpUntil=tk+t.jumpSpan;}
+function jumpRider(t){if(!G||G.tapPaused||!t||riderTickFor(t)===null||t.jumpUntil>G.tick)return;applyJump(t,G.tick);if(G.mode==='live'&&t===G.you&&LIVE&&LIVE.conn){var msg={t:'jump',tick:G.tick,who:isShortTrader(t)?'short':'bull'};try{LIVE.conn.send(msg);if(LIVE.isHost)liveToWatchers(msg);}catch(e){}}drawChart();}
+function sharedObstacleThink(){
+ if(!G||!G.arcade)return;
+ var dt=G.lv.tickMs, o=G.obstacle, map=G.lv.id;
+ if(!o&&G.tick>=G.hazardNext&&G.tick<G.totalTicks-Math.ceil(5e3/dt)){
+ var kinds=map==='jungle'?['LOG','BOULDER','STUMP']:map==='lava'?['MAGMA BLOCK']:map==='chaos'?['ROCK','LOG']:['SNOWBALL','ICE'];
+ G.obstacle={kind:kinds[Math.floor(G.hazardRand()*kinds.length)],born:G.tick,at:G.tick+Math.ceil(2500/dt)};
+ flagFeed('Obstacle ahead — jump when it reaches your rider!'); return;
+ }
+ if(o&&G.tick>=o.at){
+ var seats=G.duelMode?[G.you,otherTrader()]:[G.you];
+ seats.forEach(function(t){if(!t||riderTickFor(t)===null)return;var p=(G.tick-(t.jumpStart===undefined?-1e9:t.jumpStart))/(t.jumpSpan||1);if(p>=0&&p<=1){t.arcadeCoins=(t.arcadeCoins||0)+1;t.arcadeStreak=(t.arcadeStreak||0)+1;}else{t.arcadeHits=(t.arcadeHits||0)+1;t.arcadeStreak=0;}});
+ var local=G.you; flagFeed('Treasure '+(local.arcadeCoins||0)+' · obstacle hits '+(local.arcadeHits||0)+' — physical hazards are not business losses.');
+ G.obstacle=null;G.hazardNext=G.tick+Math.ceil((map==='easy'?10:5+G.hazardRand()*3)*1000/dt);
+ }
+ var chip=$('arcade-stats');if(chip)chip.textContent='🪙 '+(G.you.arcadeCoins||0)+' · hits '+(G.you.arcadeHits||0)+(G.duelMode?' | rival 🪙 '+(otherTrader().arcadeCoins||0)+' · hits '+(otherTrader().arcadeHits||0):'');
+}
+function drawSharedObstacle(ctx,W,H){
+ if(!G.obstacle||!G.headXY)return;var o=G.obstacle,p=clamp((smoothTick()-o.born)/(o.at-o.born),0,1),x=G.headXY.x+(W*.94-G.headXY.x)*(1-p),y=G.headXY.y,r=13;
+ ctx.save();ctx.translate(x,y);ctx.fillStyle=o.kind==='LOG'||o.kind==='STUMP'?'#9b6037':o.kind==='MAGMA BLOCK'?'#ff632e':o.kind==='SNOWBALL'||o.kind==='ICE'?'#c9ebff':'#8d928b';ctx.strokeStyle='#fff2ba';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,-r,r,0,7);ctx.fill();ctx.stroke();if(G.duelMode){ctx.beginPath();ctx.arc(0,r,r,0,7);ctx.fill();ctx.stroke();}ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(o.kind,0,-30);ctx.restore();
+}
 function drawOneRide(ctx,t,other,ptFn){
   var rt=riderTickFor(t);
   if(rt===null){ if(other)hideRider2(); else hideRider(); return; }
@@ -3016,6 +3041,7 @@ function drawLavaBackdrop(ctx,W,H){
 
 function drawBackdrop(ctx,W,H){
   if(G&&G.lava){drawLavaBackdrop(ctx,W,H);return;}
+  if(G&&G.lv.id==='jungle'){var jg=ctx.createLinearGradient(0,0,0,H);jg.addColorStop(0,'#103e37');jg.addColorStop(1,'#071c18');ctx.fillStyle=jg;ctx.fillRect(0,0,W,H);for(var j=0;j<18;j++){var xx=((j*97-smoothTick()*.7)%(W+100)+W+100)%(W+100)-50;ctx.fillStyle=j%2?'#174c36':'#216044';ctx.fillRect(xx,H*.2,12,H);ctx.beginPath();ctx.ellipse(xx,H*.24,48,35,0,0,7);ctx.fill();}return;}
   var g=ctx.createLinearGradient(0,0,0,H);
   g.addColorStop(0,'#0a1c33'); g.addColorStop(0.6,'#0d2440'); g.addColorStop(1,'#0a1a2e');
   ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
@@ -3248,7 +3274,7 @@ function drawChart(){
         var dg=Math.atan2(Y(vb)-Y(va),X(bI)-X(aI))*180/Math.PI;
         return {x:X(idx),y:Y(v),deg:Math.max(-46,Math.min(46,dg))};
       };
-      drawOneRide(ctx,G.you,false,ptLine);
+      drawSharedObstacle(ctx,W,H); drawOneRide(ctx,G.you,false,ptLine);
       if(G.mode!=='solo')drawOneRide(ctx,otherTrader(),true,ptLine);
       if(G.ava){var ptAvaLine=function(tk){var idxA=tk-startTick; if(idxA<0||idxA>=data.length)return null; var vA=G.prices[tk]; if(vA===undefined)return null; return {x:X(idxA),y:Y(vA)};}; drawAvaLayer(ctx,top,bot,ptAvaLine);}
     }
@@ -3296,7 +3322,7 @@ function drawChart(){
         var dg=Math.atan2(Y2(vb)-Y2(va),(pb-pa)/(G.real?5:6)*cw)*180/Math.PI;
         return {x:pad+ci2*cw+cw/2,y:Y2(v),deg:Math.max(-46,Math.min(46,dg))};
       };
-      drawOneRide(ctx,G.you,false,ptCandle);
+      drawSharedObstacle(ctx,W,H); drawOneRide(ctx,G.you,false,ptCandle);
       if(G.mode!=='solo')drawOneRide(ctx,otherTrader(),true,ptCandle);
       if(G.ava){var ptAvaC=function(tk){var ciA=Math.floor(tk/6)-(all.length-show.length); if(ciA<0||ciA>=show.length)return null; var vC=G.prices[tk]; if(vC===undefined)return null; return {x:pad+ciA*cw+cw/2,y:Y2(vC)};}; drawAvaLayer(ctx,top,bot,ptAvaC);}
     }
@@ -3968,6 +3994,7 @@ function liveOnData(m,fromConn){
   else if(m.t==='start'&&!LIVE.isHost){
     sel.lavaVehicle=m.vehicle||'shield'; liveStartAt(m.seed,m.co,m.lv,m.chart,m.startAt);
   }
+  else if(m.t==='jump'&&G&&G.mode==='live'){applyJump(G.opp,m.tick);if(LIVE.isHost)liveToWatchers(m);}
   else if(m.t==='trade'&&G&&G.mode==='live'){
     applyRemoteTrade(G.opp,m.act,m.price,(typeof m.tick==='number'?m.tick:G.tick),'Player 2 \u00B7 '+((m.act==='buy'||m.act==='sell')?'THE BULL':'THE SHORT'));
     if(LIVE.isHost)liveToWatchers({t:'trade',who:'short',act:m.act,price:m.price,tick:m.tick}); /* the host relays the Short's trades to TV screens */
@@ -4073,6 +4100,7 @@ function specOnData(m){
   else if(m.t==='hostleft'){
     if(G&&G.mode==='spectate'&&!G.endDone){ G.hostLeft=true; SPEC.bullFinal=traderValue(G.you,G.price); SPEC.shortFinal=traderValue(G.opp,G.price); SPEC.endWait=false; if(SPEC.endTimer)clearTimeout(SPEC.endTimer); endRun(); }
   }
+  else if(m.t==='jump'&&G&&G.mode==='spectate'){applyJump(m.who==='bull'?G.you:G.opp,m.tick);}
   else if(m.t==='trade'&&G&&G.mode==='spectate'){
     var tk=(typeof m.tick==='number'?m.tick:G.tick);
     if(m.who==='bull')applyRemoteTrade(G.you,m.act,m.price,tk,'Player 1 \u00B7 THE BULL');
