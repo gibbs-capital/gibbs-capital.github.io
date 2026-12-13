@@ -2693,7 +2693,7 @@ function placeRiderOn(el,vehId,vehKey,t,x,y,deg){
   if(!el||!G||!t)return;
   var cv=$('chart');
   var ox=(cv&&cv.offsetLeft)||0, oy=(cv&&cv.offsetTop)||0;
-  if(visualFrameOnly&&G.chart!=='candle')return; /* candle camera is interpolated on visual frames */
+  /* Rider positions follow the interpolated visual clock in both chart modes. */
   var veh=G.lava?G.lavaVehicle:zoneTable()[G.zone].veh;
   var artKey=veh+':'+(isShortTrader(t)?'short':'bull'); if(artKey!==G[vehKey]){G[vehKey]=artKey; var ve=$(vehId); if(ve)ve.innerHTML=rivalArt(isShortTrader(t),true,veh);}
   /* rattle while HIS slope is falling away under him (for the Bear: his inverse slope) */
@@ -2742,13 +2742,13 @@ function applyJump(t,tk){if(!t)return; t.jumpSpan=Math.max(3,Math.ceil(1000/G.lv
 function jumpRider(t){if(!G||G.tapPaused||!t||riderTickFor(t)===null||t.jumpUntil>G.tick)return;applyJump(t,G.tick);if(G.mode==='live'&&t===G.you&&LIVE&&LIVE.conn){var msg={t:'jump',tick:G.tick,who:isShortTrader(t)?'short':'bull'};try{LIVE.conn.send(msg);if(LIVE.isHost)liveToWatchers(msg);}catch(e){}}drawChart();}
 /* Shared obstacle clock runs independently of chart animation. */
 function obstacleProgress(o,tk){return clamp((tk-o.born)/(o.end-o.born),0,1);}
-function obstacleX(o,tk,W){return W+32-(W+64)*obstacleProgress(o,tk);}
+function obstacleX(o,tk,W){return W+48-(W+96)*obstacleProgress(o,tk);}
 function sharedObstacleThink(){
  if(!G||!G.arcade)return;
  var dt=G.lv.tickMs,o=G.obstacle,map=G.lv.id;
  if(!o&&G.tick>=G.hazardNext&&G.tick<G.totalTicks-Math.ceil(7500/dt)){
  var kinds=map==='jungle'?['LOG','BOULDER','STUMP']:map==='lava'?['MAGMA BLOCK']:map==='chaos'?['ROCK','LOG']:['SNOWBALL','ICE'];
- var duration=Math.ceil((map==='easy'?6800:map==='jungle'?6200:5400)/dt);
+ var duration=Math.ceil((map==='easy'?5200:map==='jungle'?4800:4300)/dt);
  G.obstacle={kind:kinds[Math.floor(G.hazardRand()*kinds.length)],born:G.tick,end:G.tick+duration,checked:{},lastX:null};
  flagFeed('Obstacle approaching — jump as it reaches your rider!');return;
  }
@@ -2757,8 +2757,9 @@ function sharedObstacleThink(){
  var seats=G.duelMode?[G.you,otherTrader()]:[G.you];
  seats.forEach(function(t,i){
  if(!t||o.checked[i]||riderTickFor(t)===null||!t.hazardPoint)return;
- var rx=t.hazardPoint.x,previous=t.hazardPrevX===undefined?rx:t.hazardPrevX;
- if(old-previous>=-14&&x-rx<=14){
+ var rx=t.hazardPoint.x,previous=o.lastRiderX&&o.lastRiderX[i]!==undefined?o.lastRiderX[i]:rx;
+ if(!o.lastRiderX)o.lastRiderX={};o.lastRiderX[i]=rx;
+ if((old-previous>=0&&x-rx<=0)||Math.abs(x-rx)<=Math.max(13,(old-x)*.55)){
  o.checked[i]=true;
  var p=(G.tick-(t.jumpStart===undefined?-1e9:t.jumpStart))/(t.jumpSpan||1);
  if(p>=.03&&p<=.97){t.arcadeCoins=(t.arcadeCoins||0)+1;t.arcadeStreak=(t.arcadeStreak||0)+1;if(t===G.you)flagFeed('CLEAR! +1 treasure');}
@@ -2770,26 +2771,28 @@ function sharedObstacleThink(){
  var chip=$('arcade-stats');if(chip)chip.textContent='🪙 '+(G.you.arcadeCoins||0)+' · hits '+(G.you.arcadeHits||0)+(G.duelMode?' | rival 🪙 '+(otherTrader().arcadeCoins||0)+' · hits '+(otherTrader().arcadeHits||0):'');
 }
 function drawSharedObstacle(ctx,W,H){
- if(!G.obstacle||!G.headXY)return;
- G.hazardWidth=W;var o=G.obstacle,tk=smoothTick(),x=obstacleX(o,tk,W),r=14;
+ if(!G.obstacle)return;
+ G.hazardWidth=W;var o=G.obstacle,tk=smoothTick(),x=obstacleX(o,tk,W),r=Math.max(15,Math.min(23,W*.037));
  function rock(y,side){
  ctx.save();ctx.translate(x,y+side*r);ctx.rotate(-obstacleProgress(o,tk)*Math.PI*7);
  var wood=o.kind==='LOG'||o.kind==='STUMP',ice=o.kind==='SNOWBALL'||o.kind==='ICE',lava=o.kind==='MAGMA BLOCK';
  ctx.fillStyle=wood?'#92542b':lava?'#ff5b24':ice?'#d6efff':'#929991';ctx.strokeStyle=wood?'#e5b677':lava?'#ffd36b':ice?'#f6fdff':'#d0d6d1';ctx.lineWidth=2;
- ctx.beginPath();if(wood){ctx.roundRect(-17,-11,34,22,5);}else if(ice){ctx.arc(0,0,r,0,7);}else{for(var j=0;j<7;j++){var ang=j*6.283/7,rr=r*(j%2?.82:1.12);if(j===0)ctx.moveTo(Math.cos(ang)*rr,Math.sin(ang)*rr);else ctx.lineTo(Math.cos(ang)*rr,Math.sin(ang)*rr);}ctx.closePath();}ctx.fill();ctx.stroke();
+ ctx.beginPath();if(wood){ctx.moveTo(-19,-10);ctx.lineTo(14,-10);ctx.quadraticCurveTo(21,-10,21,0);ctx.quadraticCurveTo(21,10,14,10);ctx.lineTo(-19,10);ctx.quadraticCurveTo(-24,0,-19,-10);ctx.closePath();}else if(ice){ctx.arc(0,0,r,0,7);}else{for(var j=0;j<7;j++){var ang=j*6.283/7,rr=r*(j%2?.82:1.12);if(j===0)ctx.moveTo(Math.cos(ang)*rr,Math.sin(ang)*rr);else ctx.lineTo(Math.cos(ang)*rr,Math.sin(ang)*rr);}ctx.closePath();}ctx.fill();ctx.stroke();
  ctx.strokeStyle=wood?'#61361f':lava?'#ffe373':ice?'#9bc4df':'#555e58';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-7,-5);ctx.lineTo(1,2);ctx.lineTo(8,-4);ctx.stroke();ctx.restore();
  }
- var a=G.you.hazardPoint,b=G.duelMode&&otherTrader()?otherTrader().hazardPoint:null;
- rock(a?a.y:G.headXY.y,isShortTrader(G.you)?1:-1);
- if(G.duelMode)rock(b?b.y:G.headXY.y,isShortTrader(otherTrader())?1:-1);
- ctx.save();ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(o.kind,x,Math.max(12,(a?a.y:G.headXY.y)-35));ctx.restore();
+ var a=G.you.hazardPoint,b=G.duelMode&&otherTrader()?otherTrader().hazardPoint:null,fallback=G.headXY?G.headXY.y:H*.5;
+ var ay=clamp(a?a.y:fallback,35,H-35),by=clamp(b?b.y:fallback,35,H-35);
+ if(!o.drawY)o.drawY=[ay,by];o.drawY[0]+=(ay-o.drawY[0])*.24;o.drawY[1]+=(by-o.drawY[1])*.24;
+ rock(o.drawY[0],isShortTrader(G.you)?1:-1);
+ if(G.duelMode)rock(o.drawY[1],isShortTrader(otherTrader())?1:-1);
+ ctx.save();ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(o.kind,x,Math.max(14,o.drawY[0]-38));ctx.restore();
 }
 function drawOneRide(ctx,t,other,ptFn){
   var rt=riderTickFor(t);
   if(rt===null){ t.hazardPoint=null; if(other)hideRider2(); else hideRider(); return; }
   var pt=ptFn(rt,t);
   if(pt){if(!visualFrameOnly)t.hazardPrevX=t.hazardPoint?t.hazardPoint.x:pt.x;t.hazardPoint={x:pt.x,y:pt.y};}
-  if(pt&&t.jumpUntil>G.tick)pt.y+=(isShortTrader(t)?1:-1)*Math.sin(Math.PI*clamp(1-(t.jumpUntil-G.tick)/t.jumpSpan,0,1))*30;
+  if(pt&&t.jumpUntil>smoothTick())pt.y+=(isShortTrader(t)?1:-1)*Math.sin(Math.PI*clamp(1-(t.jumpUntil-smoothTick())/t.jumpSpan,0,1))*38;
   if(!pt){ if(other)hideRider2(); else hideRider(); return; }
   if(isShortTrader(t)){var gain=(t.shortPrice-G.price)*t.shortShares; ctx.save();ctx.font='800 10px sans-serif';ctx.textAlign='center';ctx.fillStyle=gain>=0?'#ffe08a':'#ff9a91';ctx.fillText('SHORT '+(gain>=0?'+':'')+money(gain),pt.x,Math.min(ctx.canvas.height/(window.devicePixelRatio||1)-8,pt.y+68));ctx.restore();}
   if(other)placeRider2(pt.x,pt.y,pt.deg); else placeRider(pt.x,pt.y,pt.deg);
@@ -3334,29 +3337,30 @@ function drawChart(){
         return {x:X(idx),y:Y(v),deg:Math.max(-46,Math.min(46,dg))};
       };
       drawOneRide(ctx,G.you,false,ptLine);
-      if(G.mode!=='solo')drawOneRide(ctx,otherTrader(),true,ptLine); drawSharedObstacle(ctx,W,H);
+      if(G.mode!=='solo')drawOneRide(ctx,otherTrader(),true,ptLine);
       if(G.ava){var ptAvaLine=function(tk){var idxA=tk-startTick; if(idxA<0||idxA>=data.length)return null; var vA=G.prices[tk]; if(vA===undefined)return null; return {x:X(idxA),y:Y(vA)};}; drawAvaLayer(ctx,top,bot,ptAvaLine);}
     }
     ctx.fillStyle='#f2f5f8'; ctx.beginPath(); ctx.arc(X(data.length-1),Y(data[data.length-1]),3.5,0,7); ctx.fill();
+    drawSharedObstacle(ctx,W,H);
   }else{
     var all=G.candles.slice(); if(G.curCandle)all.push(G.curCandle);
-    var show=all.slice(-32);
+    var candleWidth=Math.max(15,Math.min(29,W*.036)),visibleCount=Math.max(5,Math.floor((W*.65-2*pad)/candleWidth)),show=all.slice(-(visibleCount+3));
     if(show.length===0){if(!G.ride)hideRider(); return;}
-    show.forEach(function(c){if(c.l<mn)mn=c.l; if(c.h>mx)mx=c.h;});
+    show.slice(-Math.max(5,visibleCount)).forEach(function(c){if(c.l<mn)mn=c.l; if(c.h>mx)mx=c.h;});
     if(mx-mn<1){mx+=0.5; mn-=0.5;}
-    var mid=G.price,rad=Math.max(mid-mn,mx-mid,0.5)*(G.duelMode?1.65:1.23); mn=mid-rad; mx=mid+rad;
+    var mid=(mn+mx)*.5,rad=Math.max((mx-mn)*.5,G.price*.003,.18)*(G.duelMode?1.35:1.18); mn=mid-rad; mx=mid+rad;
     var cameraC=candleDisplay(mid,rad,all.length-1); mn=cameraC.mid-cameraC.rad;mx=cameraC.mid+cameraC.rad;
     var Y2=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
     drawZoneBands(ctx,W,top,bot);
-    var cw=Math.max(9,(W*.65-2*pad)/30), candleLeft=W*.65-cw/2-(cameraC.index-(all.length-show.length))*cw-cw/2;
+    var cw=candleWidth, candleLeft=W*.65-cw/2-(cameraC.index-(all.length-show.length))*cw-cw/2;
     function CX(i){return candleLeft+i*cw+cw/2;}
     show.forEach(function(c,idx){
       var cx=CX(idx), up=c.c>=c.o;
       ctx.strokeStyle=up?'#3ecf6f':'#ff6b5e'; ctx.fillStyle=up?'#3ecf6f':'#ff6b5e'; ctx.lineWidth=1.8;
       ctx.beginPath(); ctx.moveTo(cx,Y2(c.h)); ctx.lineTo(cx,Y2(c.l)); ctx.stroke();
       var yO=Y2(c.o), yC=Y2(c.c);
-      var bh=Math.max(2,Math.abs(yC-yO));
-      ctx.fillRect(cx-cw*0.32,Math.min(yO,yC),cw*0.64,bh);
+      var bh=Math.max(3,Math.abs(yC-yO));
+      ctx.fillRect(cx-cw*0.36,Math.min(yO,yC),cw*0.72,bh);
       var signal=wickSignal(c);if(signal&&idx>=show.length-7){var lower=signal==='lower',wy=lower?Y2(c.l):Y2(c.h),base=lower?Math.max(yO,yC):Math.min(yO,yC);ctx.strokeStyle=lower?'#6af5aa':'#ff7e86';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(cx,base);ctx.lineTo(cx,wy);ctx.stroke();wickFlame(ctx,cx,wy,lower?-1:1,Math.min(24,Math.max(9,Math.abs(wy-base)*.75)),idx);}
     });
     if(G.ava)drawAvaWall(ctx,W,H,top,bot);
@@ -3385,7 +3389,7 @@ function drawChart(){
         var fractional=(Math.max(0,tk-1)/(G.real?5:6))-(all.length-show.length);return {x:CX(clamp(fractional,0,show.length-1)),y:Y2(v),deg:Math.max(-46,Math.min(46,dg))};
       };
       drawOneRide(ctx,G.you,false,ptCandle);
-      if(G.mode!=='solo')drawOneRide(ctx,otherTrader(),true,ptCandle); drawSharedObstacle(ctx,W,H);
+      if(G.mode!=='solo')drawOneRide(ctx,otherTrader(),true,ptCandle);
       if(G.ava){var ptAvaC=function(tk){var ciA=Math.floor(tk/6)-(all.length-show.length); if(ciA<0||ciA>=show.length)return null; var vC=G.prices[tk]; if(vC===undefined)return null; return {x:CX(ciA),y:Y2(vC)};}; drawAvaLayer(ctx,top,bot,ptAvaC);}
     }
     if(G.ava||(G.duelMode&&G.lv.id==='hard')||(G.mode==='duel'&&G.ride&&!G.chaos))drawAvaSnow(ctx,W,H);
@@ -3409,6 +3413,7 @@ function drawChart(){
       var y=f.type==='buy'?Y2(c.h)-6:Y2(c.l)+14;
       ctx.fillStyle=f.color; ctx.font='900 9px sans-serif'; ctx.textAlign='center'; ctx.fillText(f.letter,cx,y);
     });
+    drawSharedObstacle(ctx,W,H);
   }
 }
 
