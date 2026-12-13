@@ -56,7 +56,7 @@
   @keyframes coIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
   .co.co-in{animation:coIn .38s ease-out both;}
   .rowlabel{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--muted);margin:14px 0 6px;text-transform:uppercase;}
-  .seg{display:flex;gap:8px;}
+  .seg{display:flex;gap:8px;} #scr-pick #lv-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;} #scr-pick #lv-seg button{min-width:0;min-height:69px;text-align:left;padding:12px 11px;white-space:normal;overflow-wrap:anywhere;} #scr-pick #lv-seg button:last-child:nth-child(odd){grid-column:1/-1;} @media(min-width:800px){#scr-pick #lv-seg{grid-template-columns:repeat(3,minmax(0,1fr));}#scr-pick #lv-seg button:last-child:nth-child(odd){grid-column:auto;}}
   .seg button{flex:1;padding:11px 6px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;}
   .seg button.sel{background:var(--gold);color:#0a1a29;border-color:var(--gold);}
   .seg button:disabled{opacity:.45;cursor:default;}
@@ -1684,7 +1684,7 @@ function renderPick(){
     if(l.retired)return; /* retired levels (Extreme) are never offered -- the pick screen shows Easy / Hard / Chaos */
     var b=document.createElement('button');
     var locked=false; /* all published levels are available for practice and duels */
-    b.innerHTML=l.name+'<span class="sub">'+(locked?'clear the level before to unlock':l.sub)+'</span>';
+    b.setAttribute('data-map',l.id);b.innerHTML=l.name+'<span class="sub">'+l.sub+'</span>';
     if(i===sel.lv)b.className='sel';
     if(l.id==='chaos')b.classList.add('chaosbtn');
     b.disabled=locked;
