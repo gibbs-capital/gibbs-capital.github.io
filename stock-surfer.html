@@ -900,7 +900,11 @@
   #jump-two{justify-self:end;margin:0 88px 6px 0}
   #scr-game:not(.rail):not(.samephone) .ridejump{margin:4px}
   #scr-game .ridejump.hidden{display:none!important}
-  /* Shared-phone RSI is an in-chart overlay, not an extra grid row. */
+  #wick-coach{font-size:11px;color:#ffdfa0;background:#101d31ee;border:1px solid #a87936;border-radius:8px;padding:4px 6px;pointer-events:none;max-width:100%;z-index:10}
+ #wick-coach.hidden{display:none!important}
+ .wick-example{display:flex;align-items:center;gap:3px;line-height:1.1}.wick-example svg{width:52px;height:49px;flex:none}.wick-example small,.wick-note{display:block;font-size:9px;color:#c5d0df}.wick-note{text-align:center;margin-top:2px}
+ #scr-game.rail #wick-coach,#scr-game.samephone #wick-coach,#scr-game.spectate #wick-coach{grid-area:chart;align-self:start;justify-self:end;width:min(182px,32%);margin:4px 4px 0 0;}
+ /* Shared-phone RSI is an in-chart overlay, not an extra grid row. */
   #scr-game.samephone #g-rsiwrap,#scr-game.rot90.samephone #g-rsiwrap{grid-area:chart;align-self:end;justify-self:center;width:min(170px,42%);margin:0 0 56px;padding:3px 6px;background:rgba(8,20,38,.92);border-radius:7px;z-index:8;pointer-events:none;}
   #scr-game.samephone #g-rsiwrap .rsilab{font-size:9px;line-height:1.1;} #scr-game.samephone #g-rsiwrap .rsihint{display:none;}
   /* Couch duel: pin both trading controls to the actual chart grid cell. */
@@ -1058,7 +1062,7 @@
     <div class="thread" id="g-thread"></div>
     <canvas id="chart" width="520" height="230"></canvas>
     <div id="g-paused"><div class="pz-big">&#9208; PAUSED</div><div class="pz-sub">Tap the chart to resume</div></div>
-    <p class="caption" id="g-caption"></p>
+    <p class="caption" id="g-caption"></p><div id="wick-coach" class="hidden" role="status" aria-live="polite"></div>
     <div class="rsiwrap" id="g-rsiwrap"><div class="rsilab"><span>FEAR &harr; GREED METER (RSI)</span><span id="g-mood"></span><span id="g-rsi-val"></span></div><div class="rsibar"><div class="rsimark" id="g-rsi-mark"></div></div><div class="rsihint" id="g-rsi-hint">Warren&rsquo;s rule: buy fear, be careful with greed.</div></div>
     <div class="board" id="g-board"></div>
     <button class="tradebtn buy" id="g-btn">BUY IN</button><button id="jump-one" class="ridejump" aria-label="Jump">↑ JUMP</button><button id="jump-two" class="ridejump hidden" aria-label="Player 2 jump">↑ JUMP</button>
@@ -1888,7 +1892,7 @@ function startRun(mode){
      the same-phone duel gets its own left/right split class. Portrait is untouched. */
   $('scr-game').classList.toggle('rail',mode==='solo'||mode==='live');
   $('scr-game').classList.toggle('samephone',mode==='duel');
-  setupRider(rideOn); $('arcade-stats').textContent='🪙 0 · hits 0'; hidePred(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
+  setupRider(rideOn); $('arcade-stats').textContent='🪙 0 · hits 0'; hidePred(); updateCaption(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
   var cfl=$('g-cardflip'); if(cfl){cfl.classList.remove('show'); cfl.classList.remove('flip');}
   var rh=$('g-rotate-hint'); if(rh)rh.classList.toggle('showhint',isChaos&&!chaosHintDismissed);
   $('p2panel').classList.toggle('hidden',mode!=='duel');
@@ -2024,6 +2028,7 @@ function tick(){
   }
   predThink();
   updateRSI();
+  if(G.chart==='candle'&&$('wick-coach')&&G.tick>=Math.ceil(9000/G.lv.tickMs)&&!(G.wickLessonUntil>=G.tick))$('wick-coach').classList.add('hidden');
   if(G.tick>=G.totalTicks){stopTimer(); liveFinish();}
 }
 function feedCandle(openP,closeP,pct){
@@ -2042,6 +2047,27 @@ function feedCandle(openP,closeP,pct){
   c.h=Math.max(c.h,openP,closeP); c.l=Math.min(c.l,openP,closeP); c.c=closeP; c.n++;
   if(c.n>=(G.real?5:6)){G.candles.push(c); G.curCandle=null; updateCaption();}
 }
+function wickSignal(c){
+ if(!c)return '';var range=c.h-c.l,body=Math.abs(c.c-c.o),upper=c.h-Math.max(c.o,c.c),lower=Math.min(c.o,c.c)-c.l;
+ if(range<=0)return '';
+ if(lower>range*.5&&lower>2*body&&lower>1.6*upper)return 'lower';
+ if(upper>range*.5&&upper>2*body&&upper>1.6*lower)return 'upper';
+ return '';
+}
+function wickPicture(signal){
+ function example(lower){
+ var color=lower?'#55e3a6':'#ff7880',body=lower?'#e85864':'#37bd85',y=lower?20:48,fire=lower?73:19,dir=lower?1:-1;
+ return '<div class="wick-example"><svg viewBox="0 0 92 88" aria-hidden="true"><path d="M24 8V79" stroke="'+body+'" stroke-width="2"/><rect x="16" y="'+y+'" width="16" height="21" rx="2" fill="'+body+'"/><g transform="translate(24 '+fire+') scale(1 '+dir+')"><path d="M0 0C-13 -7 -7 -18 -5 -21C-1 -14 2 -29 5 -29C3 -17 14 -9 0 0Z" fill="#ff842b"/><path d="M0 -1Q-8 -9 0 -16Q9 -8 0 -1" fill="#ffe7a0"/></g><path d="M42 48L73 '+(lower?18:76)+'M63 '+(lower?18:76)+'H73V'+(lower?28:66)+'" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><div><b style="color:'+color+'">'+(lower?'Buyers fight back':'Sellers fight back')+'</b><small>'+(lower?'Lower wick · possible rise':'Upper wick · possible fall')+'</small></div></div>';
+ }
+ return (signal?example(signal==='lower'):example(true)+example(false))+'<small class="wick-note">Wait for confirmation.</small>';
+}
+function wickFlame(ctx,x,y,dir,size,phase){
+ var t=performance.now()/1000,h=size*(1+.12*Math.sin(t*14+phase)),sway=Math.sin(t*10+phase)*size*.14;
+ ctx.save();ctx.translate(x,y);ctx.scale(1,dir);
+ var glow=ctx.createRadialGradient(0,-h*.35,0,0,-h*.35,h);glow.addColorStop(0,'rgba(255,161,44,.28)');glow.addColorStop(1,'rgba(255,110,0,0)');ctx.fillStyle=glow;ctx.fillRect(-h,-h*1.5,h*2,h*2);
+ ctx.fillStyle='#ff812d';ctx.beginPath();ctx.moveTo(-h*.25,0);ctx.bezierCurveTo(-h*.55,-h*.42,sway,-h*.55,sway,-h);ctx.bezierCurveTo(h*.42,-h*.52,h*.45,-h*.2,h*.25,0);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#ffe49a';ctx.beginPath();ctx.moveTo(-h*.13,0);ctx.quadraticCurveTo(-h*.25,-h*.28,sway*.5,-h*.58);ctx.quadraticCurveTo(h*.26,-h*.25,h*.13,0);ctx.fill();ctx.restore();
+}
 function candleRead(c){
   var range=c.h-c.l; if(range<=0)return 'a flat line — nobody won that round.';
   var body=Math.abs(c.c-c.o), up=c.c>=c.o;
@@ -2053,9 +2079,13 @@ function candleRead(c){
   return up?'a green candle — buyers won, but not by a mile.':'a red candle — sellers won, but not by a mile.';
 }
 function updateCaption(){
-  if(!G||G.chart!=='candle'||G.candles.length===0){$('g-caption').textContent=''; return;}
-  var c=G.candles[G.candles.length-1];
-  $('g-caption').textContent='Last candle: '+candleRead(c);
+  var tip=$('wick-coach');
+  if(!G||G.chart!=='candle'){ $('g-caption').textContent='';if(tip)tip.classList.add('hidden');return;}
+  var c=G.candles[G.candles.length-1],signal=wickSignal(c);
+  $('g-caption').textContent='';
+  if(signal){G.wickLesson=signal;G.wickLessonUntil=G.tick+Math.ceil(6500/G.lv.tickMs);}
+  if(tip){var active=G.wickLessonUntil>=G.tick?G.wickLesson:'';var show=!!active||G.tick<Math.ceil(9000/G.lv.tickMs);tip.classList.toggle('hidden',!show);if(tip.dataset.signal!==active||!tip.innerHTML){tip.innerHTML=wickPicture(active);tip.dataset.signal=active;}}
+
 }
 
 function eddieThink(){
@@ -3301,6 +3331,7 @@ function drawChart(){
       var yO=Y2(c.o), yC=Y2(c.c);
       var bh=Math.max(2,Math.abs(yC-yO));
       ctx.fillRect(cx-cw*0.32,Math.min(yO,yC),cw*0.64,bh);
+      var signal=wickSignal(c);if(signal&&idx>=show.length-7){var lower=signal==='lower',wy=lower?Y2(c.l):Y2(c.h),base=lower?Math.max(yO,yC):Math.min(yO,yC);ctx.strokeStyle='#ffcb75';ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(cx,base);ctx.lineTo(cx,wy);ctx.stroke();wickFlame(ctx,cx,wy,lower?-1:1,Math.min(17,Math.max(7,Math.abs(wy-base)*.5)),idx);}
     });
     if(G.ava)drawAvaWall(ctx,W,H,top,bot);
     /* price pulse (candle view): same breathing ring, on the forming candle's close --
