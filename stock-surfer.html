@@ -2750,7 +2750,7 @@ function sharedObstacleThink(){
  var kinds=map==='jungle'?['LOG','BOULDER','STUMP']:map==='lava'?['MAGMA BLOCK']:map==='chaos'?['ROCK','LOG']:['SNOWBALL','ICE'];
  var duration=Math.ceil((map==='easy'?5200:map==='jungle'?4800:4300)/dt);
  G.obstacle={kind:kinds[Math.floor(G.hazardRand()*kinds.length)],born:G.tick,end:G.tick+duration,checked:{},lastX:null};
- flagFeed('Obstacle approaching — jump as it reaches your rider!');return;
+ flagFeed('Obstacle approaching — jump over it!');return;
  }
  if(o){
  var W=G.hazardWidth||($('chart').clientWidth||300),x=obstacleX(o,G.tick,W),old=obstacleX(o,G.tick-1,W);
@@ -2759,11 +2759,16 @@ function sharedObstacleThink(){
  if(!t||o.checked[i]||riderTickFor(t)===null||!t.hazardPoint)return;
  var rx=t.hazardPoint.x,previous=o.lastRiderX&&o.lastRiderX[i]!==undefined?o.lastRiderX[i]:rx;
  if(!o.lastRiderX)o.lastRiderX={};o.lastRiderX[i]=rx;
- if((old-previous>=0&&x-rx<=0)||Math.abs(x-rx)<=Math.max(13,(old-x)*.55)){
+ if(!o.contact)o.contact={};var contact=o.contact[i]||(o.contact[i]={entered:false,cleared:false});
+ var reach=Math.max(22,Math.min(38,W*.055)), before=old-previous, after=x-rx;
+ if(Math.min(before,after)<=reach&&Math.max(before,after)>=-reach){
+ contact.entered=true;
+ if(t.jumpUntil>=G.tick||t.jumpUntil>=G.tick-1&&t.jumpStart>=o.born)contact.cleared=true;
+ }
+ if(contact.entered&&after< -reach){
  o.checked[i]=true;
- var p=(G.tick-(t.jumpStart===undefined?-1e9:t.jumpStart))/(t.jumpSpan||1);
- if(p>=.03&&p<=.97){t.arcadeCoins=(t.arcadeCoins||0)+1;t.arcadeStreak=(t.arcadeStreak||0)+1;if(t===G.you)flagFeed('CLEAR! +1 treasure');}
- else{t.arcadeHits=(t.arcadeHits||0)+1;t.arcadeStreak=0;t.hazardHitUntil=G.tick+Math.ceil(650/dt);if(t===G.you)flagFeed('HIT! Jump just before the obstacle reaches you.');}
+ if(contact.cleared){t.arcadeCoins=(t.arcadeCoins||0)+1;t.arcadeStreak=(t.arcadeStreak||0)+1;if(t===G.you)flagFeed('CLEAR! +1 treasure');}
+ else{t.arcadeHits=(t.arcadeHits||0)+1;t.arcadeStreak=0;t.hazardHitUntil=G.tick+Math.ceil(650/dt);if(t===G.you)flagFeed('HIT! Jump over approaching obstacles.');}
  }
  });
  if(G.tick>=o.end){G.obstacle=null;G.hazardNext=G.tick+Math.ceil((map==='easy'?5:3+G.hazardRand()*3)*1000/dt);}
@@ -2782,10 +2787,12 @@ function drawSharedObstacle(ctx,W,H){
  }
  var a=G.you.hazardPoint,b=G.duelMode&&otherTrader()?otherTrader().hazardPoint:null,fallback=G.headXY?G.headXY.y:H*.5;
  var ay=clamp(a?a.y:fallback,35,H-35),by=clamp(b?b.y:fallback,35,H-35);
- if(!o.drawY)o.drawY=[ay,by];o.drawY[0]+=(ay-o.drawY[0])*.24;o.drawY[1]+=(by-o.drawY[1])*.24;
- rock(o.drawY[0],isShortTrader(G.you)?1:-1);
- if(G.duelMode)rock(o.drawY[1],isShortTrader(otherTrader())?1:-1);
- ctx.save();ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(o.kind,x,Math.max(14,o.drawY[0]-38));ctx.restore();
+ /* Travel in each rider's actual lane, not in a separate chart-head lane.
+    Continue past the rider, then fade out instead of disappearing on contact. */
+ function laneAlpha(point){return point?clamp((x-point.x+110)/45,0,1):1;}
+ ctx.save();ctx.globalAlpha=laneAlpha(a);rock(ay,isShortTrader(G.you)?1:-1);
+ ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(o.kind,x,Math.max(14,ay-38));ctx.restore();
+ if(G.duelMode){ctx.save();ctx.globalAlpha=laneAlpha(b);rock(by,isShortTrader(otherTrader())?1:-1);ctx.restore();}
 }
 function drawOneRide(ctx,t,other,ptFn){
   var rt=riderTickFor(t);
