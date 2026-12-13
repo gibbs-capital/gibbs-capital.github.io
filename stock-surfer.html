@@ -339,7 +339,7 @@
      Same vehicle as yours -- it is the same mountain -- but tinted, with the other
      side's face, so two riders on one chart never blur together. */
   #rider2{z-index:7;}
-  #rider2 .rider-veh{filter:hue-rotate(-38deg) saturate(1.45) drop-shadow(0 2px 3px rgba(0,0,0,.45));}
+  #rider2 .rider-veh{filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));} #rider .rider-face,#rider2 .rider-face{display:none;} #rider .rider-veh,#rider2 .rider-veh{filter:drop-shadow(0 2px 2px #0009);}
   .rider-bob{animation:riderBob 1.6s ease-in-out infinite;}
   @keyframes riderBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
   #rider.rattle .rider-bob{animation:riderRattle .18s linear infinite;}
@@ -930,7 +930,7 @@
 @media(prefers-reduced-motion:reduce){#scr-game.lava-erupt #chart,#scr-game.lava-erupt #lava-face,#lava-crash-face{animation:none}}
 
 /* Use chart-relative sprite sizing instead of a fixed phone-sized sprite on desktop. */
-#rider,#rider2{width:calc(64px * var(--ride-scale,1));transition:left .12s linear,top .12s linear,transform .12s linear;will-change:transform;}
+#rider,#rider2{width:calc(57px * var(--ride-scale,1));transition:left .12s linear,top .12s linear,transform .12s linear;will-change:transform;}
 .rider-face{width:calc(34px * var(--ride-scale,1));height:calc(34px * var(--ride-scale,1));margin-bottom:calc(-7px * var(--ride-scale,1));}
 .rider-veh svg{width:100%;}
 #lava-face{width:calc(38px * var(--ride-scale,1));}
@@ -1364,6 +1364,19 @@ function renderCardRow(){
   var det=$('card-detail');
   if(det&&!det.textContent)det.textContent=cardCount()?('You hold '+cardCount()+' of '+CARD_DEFS.length+' rule cards. Tap one to read its rule.'):'Do the rule in a game, earn the card forever. Tap a card to see how.';
 }
+
+/* Character identity shared across the picker, markers and actual riders. */
+function rivalArt(short,full,vehicle){
+ var a=short?'#ff4a51':'#ffc83d', b=short?'#8e172b':'#a96912', hair=short?'#392324':'#f4bb32', id=short?'bear':'bull';
+ var emblem=short?'<path d="M-8 -4Q-13 -10 -8 -12L-4 -9Q0 -11 4 -9L8 -12Q13 -10 8 -4L9 1Q0 8 -9 1Z" fill="'+a+'"/>':'<path d="M-3 -5Q-11 -4 -12 -11Q-6 -7 0 -7Q6 -7 12 -11Q11 -4 3 -5L5 1L0 6L-5 1Z" fill="'+a+'"/>';
+ var head='<g stroke-linejoin="round"><path d="M20 42Q12 29 18 16Q32 1 48 16Q56 25 50 42Z" fill="'+hair+'" stroke="#281e25" stroke-width="2"/><ellipse cx="17" cy="33" rx="5" ry="7" fill="#e5a273"/><ellipse cx="49" cy="33" rx="5" ry="7" fill="#e5a273"/><path d="M19 24Q19 15 34 15Q48 16 49 29L47 42Q41 53 33 53Q23 52 18 40Z" fill="#ffcda0" stroke="#9b583e" stroke-width="1.3"/><path d="M20 28Q24 23 30 27M36 27Q42 23 46 28" stroke="#563521" stroke-width="2.7" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="34" rx="4.4" ry="5.6" fill="white"/><ellipse cx="42" cy="34" rx="4.4" ry="5.6" fill="white"/><ellipse cx="28" cy="34" rx="2.5" ry="3.8" fill="#142239"/><ellipse cx="43" cy="34" rx="2.5" ry="3.8" fill="#142239"/><circle cx="28.7" cy="32" r=".9" fill="white"/><circle cx="43.7" cy="32" r=".9" fill="white"/><path d="M33 36l-2 4 4 1" fill="none" stroke="#c67b54" stroke-width="1.6"/><path d="'+(short?'M26 45Q33 40 42 43L40 47Q33 46 27 48Z':'M25 43Q34 47 43 41Q41 51 33 50Q28 49 25 43Z')+'" fill="#fff" stroke="#783d32" stroke-width="1.4"/>'+(short?'<path d="M16 24Q12 7 34 5Q51 5 53 22L61 26L46 27L42 20Q29 16 16 24Z" fill="#e63043" stroke="#72152b" stroke-width="2"/><path d="M24 8Q41 6 48 15" fill="none" stroke="#ff8180" stroke-width="2"/><path d="M17 27Q20 19 31 21L25 28Z" fill="#392324"/>':'<path d="M15 25L11 16L23 18L19 7L32 13L39 3L41 13L52 9L48 24Q34 16 15 25Z" fill="#f9c83f" stroke="#a96c13" stroke-width="1.5"/><path d="M16 19Q31 12 49 17" stroke="#14243d" stroke-width="6" fill="none"/><rect x="22" y="12" width="14" height="10" rx="4" fill="#8ee6ff" stroke="#e6f6ff" stroke-width="2"/><rect x="37" y="12" width="13" height="10" rx="4" fill="#356b93" stroke="#e6f6ff" stroke-width="2"/>')+'</g>';
+ if(!full)return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="'+(short?'#3d1420':'#17334f')+'" stroke="'+a+'" stroke-width="2"/><path d="M10 64Q15 48 33 48Q51 48 56 64Z" fill="#15243e"/><path d="M17 58L28 52H40L51 58" stroke="'+a+'" stroke-width="5" fill="none"/>'+head+'<g transform="translate(33 59) scale(.52)">'+emblem+'</g></svg>';
+ var body='<path d="M33 46Q22 47 18 63L26 75L45 75L54 61L46 46Z" fill="#15243e" stroke="#080f20" stroke-width="2"/><path d="M22 51L9 60L5 48M47 51L61 42L67 46" fill="none" stroke="'+a+'" stroke-width="10" stroke-linecap="round"/><circle cx="5" cy="46" r="5" fill="#ffcda0"/><circle cx="68" cy="46" r="5" fill="#ffcda0"/><path d="M29 72L17 84L25 91M42 72L54 81L61 88" stroke="#17253b" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M15 89L29 89M53 90L67 90" stroke="'+a+'" stroke-width="7" stroke-linecap="round"/><path d="M23 48Q12 47 3 36L0 43Q9 56 24 55Z" fill="'+a+'" stroke="'+b+'"/><g transform="translate(35 61) scale(.78)">'+emblem+'</g>';
+ var board='<path d="M2 92Q5 101 23 101H65Q79 99 82 85L65 91Z" fill="'+b+'" stroke="#101722" stroke-width="2"/><path d="M3 91Q12 87 24 90L65 89L81 84Q78 94 65 96H18Z" fill="'+a+'" stroke="#fff0c9" stroke-width="1.6"/><g transform="translate(46 92) scale(.44)">'+emblem+'</g>';
+ if(vehicle&&vehicle!=='sled'&&typeof VEH!=='undefined'&&VEH[vehicle])board='<svg x="0" y="75" width="84" height="40" viewBox="0 0 84 48">'+VEH[vehicle].replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 112"><g transform="translate(6 2)">'+body+'<g transform="translate(2 0)">'+head+'</g></g>'+board+'</svg>';
+}
+GIBBLET_SVG=rivalArt(false,false); SHORT_SVG=rivalArt(true,false);
 
 function goldFace(svg,bg){
   return svg.split('fill="'+bg+'"').join('fill="#caa20a"')
@@ -2647,7 +2660,7 @@ function placeRiderOn(el,vehId,vehKey,t,x,y,deg){
   var ox=(cv&&cv.offsetLeft)||0, oy=(cv&&cv.offsetTop)||0;
   if(visualFrameOnly)return; /* animation redraws must not restart rider position transitions */
   var veh=G.lava?G.lavaVehicle:zoneTable()[G.zone].veh;
-  if(veh!==G[vehKey]){G[vehKey]=veh; var ve=$(vehId); if(ve)ve.innerHTML=VEH[veh];}
+  var artKey=veh+':'+(isShortTrader(t)?'short':'bull'); if(artKey!==G[vehKey]){G[vehKey]=artKey; var ve=$(vehId); if(ve)ve.innerHTML=rivalArt(isShortTrader(t),true,veh);}
   /* rattle while HIS slope is falling away under him (for the Bear: his inverse slope) */
   var rt=riderTickFor(t);
   var falling=false;
