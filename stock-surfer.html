@@ -2749,11 +2749,11 @@ function riderExitHop(t){
 }
 /* draw one trader's flag + rider through a branch's point function ptFn(tick, trader)
    -> {x, y, deg} (null when the lagged point is off the visible window) */
-function jumpHeight(t,tk){if(!t||!t.jumpSpan||tk<t.jumpStart||tk>=t.jumpUntil)return 0;return 64*Math.sin(Math.PI*clamp((tk-t.jumpStart)/t.jumpSpan,0,1));}
+function jumpHeight(t,tk){if(!t||!t.jumpSpan||tk<t.jumpStart||tk>=t.jumpUntil)return 0;return 76*Math.pow(Math.sin(Math.PI*clamp((tk-t.jumpStart)/t.jumpSpan,0,1)),.75);}
 function lavaAirborne(t,tk){return jumpHeight(t,tk)>1;}
 function lavaHeatStep(heat,active,air,dt,reserve,eruption,hit){return clamp(heat+(active?(air?-48*dt:100*dt/reserve):-18*dt)+(active&&eruption?(air?5:24):0)+(active&&hit?15:0),0,100);}
-function applyJump(t,tk){if(!t||t.heatBurned||t.jumpUntil>tk)return; t.jumpSpan=Math.max(4,Math.ceil((G.lava?1650:1350)/G.lv.tickMs));t.jumpStart=tk;t.jumpUntil=tk+t.jumpSpan;sensoryJump(t);if(G.lava){if(G.duelLava)t.heat=clamp((t.heat||0)-10,0,100);else if(t===G.you)G.lavaHeat=clamp(G.lavaHeat-10,0,100);}}
-function jumpRider(t){if(!G||G.tapPaused||G.endDone||G.arcadeEndAt!==null||!t||t.arcadeDead||t.heatBurned||riderTickFor(t)===null||t.jumpUntil>G.tick||G.tick<(t.jumpUntil||0)+Math.ceil(180/G.lv.tickMs))return;applyJump(t,G.tick);if(G.mode==='live'&&t===G.you&&LIVE&&LIVE.conn){var msg={t:'jump',tick:G.tick,who:isShortTrader(t)?'short':'bull'};try{LIVE.conn.send(msg);if(LIVE.isHost)liveToWatchers(msg);}catch(e){}}drawChart();}
+function applyJump(t,tk){if(!t||t.heatBurned||t.jumpUntil>tk)return; t.jumpSpan=Math.max(4,Math.ceil((G.lava?1850:1750)/G.lv.tickMs));t.jumpStart=tk;t.jumpUntil=tk+t.jumpSpan;sensoryJump(t);if(G.lava){if(G.duelLava)t.heat=clamp((t.heat||0)-10,0,100);else if(t===G.you)G.lavaHeat=clamp(G.lavaHeat-10,0,100);}}
+function jumpRider(t){if(!G||G.tapPaused||G.endDone||G.arcadeEndAt!==null||!t||t.arcadeDead||t.heatBurned||riderTickFor(t)===null||t.jumpUntil>G.tick||G.tick<(t.jumpUntil||0)+Math.ceil(90/G.lv.tickMs))return;applyJump(t,G.tick);if(G.mode==='live'&&t===G.you&&LIVE&&LIVE.conn){var msg={t:'jump',tick:G.tick,who:isShortTrader(t)?'short':'bull'};try{LIVE.conn.send(msg);if(LIVE.isHost)liveToWatchers(msg);}catch(e){}}drawChart();}
 /* Shared obstacle clock runs independently of chart animation. */
 function obstacleProgress(o,tk){return clamp((tk-o.born)/(o.end-o.born),0,1);}
 function obstacleX(o,tk,W){return W+48-(W+96)*obstacleProgress(o,tk);}
@@ -2911,20 +2911,20 @@ function sharedObstacleThink(){
  var rx=t.hazardPoint.x,previous=o.lastRiderX&&o.lastRiderX[i]!==undefined?o.lastRiderX[i]:rx;
  if(!o.lastRiderX)o.lastRiderX={};o.lastRiderX[i]=rx;
  if(!o.contact)o.contact={};var contact=o.contact[i]||(o.contact[i]={entered:false,cleared:false,hit:false});
- var reach=Math.max(22,Math.min(38,W*.055)), before=old-previous, after=x-rx;
+ var reach=Math.max(24,Math.min(42,W*.06)), before=old-previous, after=x-rx;
  if(Math.min(before,after)<=reach&&Math.max(before,after)>=-reach){
  contact.entered=true;
  /* Check the board's actual height at closest horizontal contact, not just the jump button. */
  var denom=before-after,near=denom?clamp(before/denom,0,1):1,closest=before+(after-before)*near;
- var radius=Math.max(15,Math.min(23,W*.037)),half=radius+8;
+ var radius=Math.max(15,Math.min(23,W*.037)),half=Math.max(12,radius*.7);
  if(Math.abs(closest)<=half){
- var clearance=jumpHeight(t,G.tick-1+near),needed=radius*2+3;
+ var sample=G.tick-1+near,clearance=Math.max(jumpHeight(t,sample),jumpHeight(t,sample-.10*1000/dt),jumpHeight(t,sample+.10*1000/dt)),needed=Math.max(15,radius*.95);
  if(clearance>=needed)contact.cleared=true;else contact.hit=true;
  }
  }
  if(contact.entered&&after< -reach){
  o.checked[i]=true;
- if(contact.cleared&&!contact.hit){t.arcadeCoins=(t.arcadeCoins||0)+1;t.arcadeStreak=(t.arcadeStreak||0)+1;sensoryClear(t);if(t===G.you)flagFeed('CLEAR! +1 treasure');}
+ if(contact.cleared){t.arcadeCoins=(t.arcadeCoins||0)+1;t.arcadeStreak=(t.arcadeStreak||0)+1;sensoryClear(t);if(t===G.you)flagFeed('CLEAR! +1 treasure');}
  else arcadeHit(t);
  }
  });
