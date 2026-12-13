@@ -2815,9 +2815,23 @@ function impactHardware(fatal,test){
  try{if(typeof navigator.vibrate==='function')navigator.vibrate(fatal?[180,70,250]:[120,45,80]);}catch(e){}
  var t=impactTrack;if(!t||t.readyState!=='live'||document.hidden){if(!test&&!document.hidden)impactPrepare();return Promise.resolve(false);}
  var id=++impactPulseId;if(impactTimer)clearTimeout(impactTimer);
- impactTail=impactTail.catch(function(){}).then(async function(){if(id!==impactPulseId||impactTrack!==t||!impactEnabled)return false;await setImpactTorch(t,true);if(id!==impactPulseId||impactTrack!==t)return false;
- var read=t.getSettings?t.getSettings().torch:undefined;impactStatus((test?'Test: ':'Hit: ')+(read===true?'Chrome reports flashlight ON.':'Torch command accepted; device does not report light state.'));
- impactTimer=setTimeout(function(){impactTail=impactTail.catch(function(){}).then(function(){if(impactTrack===t&&id===impactPulseId)return setImpactTorch(t,false);}).catch(function(){impactRelease();impactStatus('Flashlight disconnected for safety.');});},test?1500:fatal?450:300);return true;
+ function current(){return id===impactPulseId&&impactTrack===t&&impactEnabled&&!document.hidden;}
+ function wait(ms){return new Promise(function(resolve){setTimeout(resolve,ms);});}
+ impactTail=impactTail.catch(function(){}).then(async function(){
+ if(!current())return false;
+ try{
+ for(var i=0;i<2;i++){
+ if(!current())return false;
+ await setImpactTorch(t,true);
+ await wait(110);
+ if(impactTrack!==t)return false;
+ await setImpactTorch(t,false);
+ if(!current())return false;
+ if(i===0)await wait(140);
+ }
+ impactStatus((test?'Test: ':'Hit: ')+'Two short flashlight pulses sent.');
+ return true;
+ }finally{if(impactTrack===t){try{await setImpactTorch(t,false);}catch(e){impactRelease();}}}
  }).catch(function(e){impactRelease();impactStatus('Flashlight command failed: '+e.message);return false;});return impactTail;
 }
 function impactVisual(fatal){var cv=$('chart');if(!cv)return;cv.classList.remove('impact-glow','impact-fatal');void cv.offsetWidth;cv.classList.add(fatal?'impact-fatal':'impact-glow');setTimeout(function(){cv.classList.remove('impact-glow','impact-fatal');},500);}
