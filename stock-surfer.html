@@ -2812,8 +2812,13 @@ async function setImpactTorch(t,on){
 }
 function impactHardware(fatal,test){
  if(!impactEnabled)return Promise.resolve(false);
- try{if(typeof navigator.vibrate==='function')navigator.vibrate([110,140,110]);}catch(e){}
- var t=impactTrack;if(!t||t.readyState!=='live'||document.hidden){if(!test&&!document.hidden)impactPrepare();return Promise.resolve(false);}
+ var duration=280,gap=220;
+ var t=impactTrack;
+ if(!t||t.readyState!=='live'||document.hidden){
+ try{if(typeof navigator.vibrate==='function')navigator.vibrate([duration,gap,duration]);}catch(e){}
+ if(!document.hidden&&!test)return impactPrepare().then(function(track){return track?impactHardware(fatal,true):false;});
+ return Promise.resolve(false);
+ }
  var id=++impactPulseId;if(impactTimer)clearTimeout(impactTimer);
  function current(){return id===impactPulseId&&impactTrack===t&&impactEnabled&&!document.hidden;}
  function wait(ms){return new Promise(function(resolve){setTimeout(resolve,ms);});}
@@ -2823,11 +2828,13 @@ function impactHardware(fatal,test){
  for(var i=0;i<2;i++){
  if(!current())return false;
  await setImpactTorch(t,true);
- await wait(110);
+ if(!current())return false;
+ try{if(typeof navigator.vibrate==='function')navigator.vibrate(duration);}catch(e){}
+ await wait(duration);
  if(impactTrack!==t)return false;
  await setImpactTorch(t,false);
  if(!current())return false;
- if(i===0)await wait(140);
+ if(i===0)await wait(gap);
  }
  impactStatus((test?'Test: ':'Hit: ')+'Two short flashlight pulses sent.');
  return true;
