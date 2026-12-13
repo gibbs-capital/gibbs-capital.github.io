@@ -983,7 +983,7 @@
       <button data-ch="line" class="sel">Line chart<span class="sub">start here</span></button>
       <button data-ch="candle">Candlesticks<span class="sub">read the fight</span></button>
     </div>
-    <button class="bigbtn" id="btn-brief">SEE THE BRIEFING &#8250;</button><button id="impact-toggle" class="minibtn" type="button" aria-pressed="true">Impact effects: ON</button><button id="impact-test" class="minibtn" type="button">Test flashlight</button><button id="sensory-toggle" class="minibtn" type="button" aria-pressed="true">Game sound: ON</button><small id="impact-status" style="display:block;color:var(--muted);font-size:11px;margin:4px 0">Vibration + flashlight on supported phones.</small>
+    <button class="bigbtn" id="btn-brief">SEE THE BRIEFING &#8250;</button><button id="impact-toggle" class="minibtn" type="button" aria-pressed="true">Impact effects: ON</button><button id="impact-test" class="minibtn" type="button">Test flashlight</button><button id="sensory-toggle" class="minibtn" type="button" aria-pressed="true">Game sound: ON</button><button id="sensory-test" class="minibtn" type="button">Test sound</button><small id="sensory-status" style="display:block;color:var(--muted);font-size:11px"></small><small id="impact-status" style="display:block;color:var(--muted);font-size:11px;margin:4px 0">Vibration + flashlight on supported phones.</small>
     <div class="p2btn" id="p2-btn-row">
       <button class="p2half left" id="btn-duel"><span class="p2t">&#128101; 2P &mdash; SAME PHONE</span><span class="p2s">one phone, side by side</span></button>
       <button class="p2half right" id="btn-2p-live"><span class="p2t">&#128241; 2P &mdash; TWO PHONES</span><span class="p2s">two phones, host runs it</span></button>
@@ -1890,7 +1890,7 @@ function startRun(mode){
       if(G.rand()<0.65)G.chargeCand.push(Math.floor(totalTicks*(raidWins[rwi][0]+G.rand()*(raidWins[rwi][1]-raidWins[rwi][0]))));
     }
   }
-  show('scr-game');sensoryStart();if(mode!=='spectate')impactPrepare();
+  show('scr-game');sensoryStart();sensoryTone(440,750,.22,.32,0,'triangle');if(mode!=='spectate')impactPrepare();
   $('scr-game').classList.toggle('duel',mode==='duel'||mode==='live');
   $('scr-game').classList.toggle('spectate',mode==='spectate');
   $('scr-game').classList.toggle('chaos',isChaos);
@@ -2852,7 +2852,8 @@ function showDeadFace(t,burned){var name=G.duelMode?(isShortTrader(t)?'BEAR':'BU
    All sound uses an independent audio clock, never the seeded market RNG. */
 var sensoryOn=true,sensoryAC=null,sensoryBus=null,sensoryNoise=null,sensoryBed=null,sensoryRoll=null,sensoryRollKey=null,sensoryGame=null,sensoryBeat=0,sensoryEnv=0,sensoryShakeTimer=null,sensoryDuck=1;
 try{sensoryOn=localStorage.getItem('gc-sensory-sound')!=='off';}catch(e){}
-function sensoryInit(){try{if(!sensoryAC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return false;sensoryAC=new C();sensoryBus=sensoryAC.createGain();sensoryBus.gain.value=sensoryOn?.32:0;var limiter=sensoryAC.createDynamicsCompressor();limiter.threshold.value=-14;limiter.ratio.value=8;sensoryBus.connect(limiter);limiter.connect(sensoryAC.destination);sensoryNoise=sensoryAC.createBuffer(1,sensoryAC.sampleRate*2,sensoryAC.sampleRate);var d=sensoryNoise.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;}if(sensoryAC.state==='suspended')sensoryAC.resume().catch(function(){});return true;}catch(e){return false;}}
+function sensoryStatus(msg){var e=$('sensory-status');if(e)e.textContent=msg;}
+function sensoryInit(){try{if(!sensoryAC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return false;sensoryAC=new C();sensoryBus=sensoryAC.createGain();sensoryBus.gain.value=sensoryOn?.75:0;var limiter=sensoryAC.createDynamicsCompressor();limiter.threshold.value=-14;limiter.ratio.value=8;sensoryBus.connect(limiter);limiter.connect(sensoryAC.destination);sensoryNoise=sensoryAC.createBuffer(1,sensoryAC.sampleRate*2,sensoryAC.sampleRate);var d=sensoryNoise.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;}if(sensoryAC.state!=='running')sensoryAC.resume().then(function(){sensoryStatus('Audio running');}).catch(function(e){sensoryStatus('Audio blocked: '+e.message);});else sensoryStatus('Audio running');return true;}catch(e){sensoryStatus('Audio unavailable: '+e.message);return false;}}
 function sensoryRoute(node,pan){if(sensoryAC.createStereoPanner){var p=sensoryAC.createStereoPanner();p.pan.value=clamp(pan||0,-1,1);node.connect(p);p.connect(sensoryBus);}else node.connect(sensoryBus);}
 function sensoryTone(f,end,duration,vol,pan,type,delay){if(!sensoryOn||!sensoryAC||document.hidden)return;try{var a=sensoryAC,t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+duration);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+duration);o.connect(g);sensoryRoute(g,pan);o.start(t);o.stop(t+duration+.03);}catch(e){}}
 function sensoryHiss(freq,duration,vol,pan,delay){if(!sensoryOn||!sensoryAC||document.hidden)return;try{var a=sensoryAC,t=a.currentTime+(delay||0),o=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();o.buffer=sensoryNoise;f.type='lowpass';f.frequency.value=freq;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(vol,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+duration);o.connect(f);f.connect(g);sensoryRoute(g,pan);o.start(t);o.stop(t+duration+.03);}catch(e){}}
@@ -2861,9 +2862,9 @@ function sensoryKill(o){if(o){try{o.src.stop();o.src.disconnect();o.g.disconnect
 function sensoryStop(){sensoryKill(sensoryBed);sensoryKill(sensoryRoll);sensoryBed=sensoryRoll=null;sensoryRollKey=null;sensoryGame=null;}
 function sensoryStart(){sensoryStop();sensoryGame=G;sensoryBeat=0;sensoryEnv=0;if(sensoryOn&&sensoryInit()&&!document.hidden){try{var m=G.lv.id;sensoryBed=sensoryLoop(m==='lava'?155:m==='jungle'?1100:m==='chaos'?250:740,m==='easy'||m==='hard'?'bandpass':'lowpass');sensoryBed.g.gain.value=.085;}catch(e){}}}
 function sensoryPan(t){var w=G.hazardWidth||$('chart').clientWidth||320;return t&&t.hazardPoint?clamp((t.hazardPoint.x/w-.5)*1.5,-.8,.8):0;}
-function sensoryJump(t){sensoryTone(235,650,.17,.13,sensoryPan(t),'sine');sensoryHiss(1800,.23,.10,sensoryPan(t));}
+function sensoryJump(t){sensoryTone(350,950,.19,.27,sensoryPan(t),'sine');sensoryHiss(1800,.23,.10,sensoryPan(t));}
 function sensoryClear(t){var p=sensoryPan(t);sensoryHiss(2600,.23,.19,p);sensoryTone(620,920,.16,.13,p);sensoryTone(920,1240,.19,.12,p,'sine',.09);}
-function sensoryImpact(t,fatal){var p=sensoryPan(t);sensoryTone(fatal?105:135,38,fatal?.65:.32,.55,p,'triangle');sensoryHiss(2300,fatal?.5:.28,.42,p);sensoryTone(65,31,.24,.22,p);
+function sensoryImpact(t,fatal){var p=sensoryPan(t);sensoryTone(fatal?165:210,60,fatal?.65:.32,.65,p,'triangle');sensoryHiss(3800,fatal?.5:.28,.65,p);sensoryTone(120,48,.24,.32,p);
  var cv=$('chart');if(cv&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){cv.classList.remove('sensory-shake');void cv.offsetWidth;cv.classList.add('sensory-shake');clearTimeout(sensoryShakeTimer);sensoryShakeTimer=setTimeout(function(){cv.classList.remove('sensory-shake');},320);}
  if(impactEnabled&&(t===G.you||G.mode==='duel')){try{var pads=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<pads.length;i++){var pad=pads[i];if(pad&&pad.vibrationActuator&&pad.vibrationActuator.playEffect)pad.vibrationActuator.playEffect('dual-rumble',{duration:260,strongMagnitude:fatal?1:.7,weakMagnitude:.45}).catch(function(){});}}catch(e){}}
 }
@@ -2871,11 +2872,11 @@ function sensoryFrame(){if(!G||G.endDone||!G.timer||document.hidden||G.tapPaused
  if(sensoryGame!==G||!sensoryBed){sensoryStart();if(!sensoryBed)return;}
  var a=sensoryAC,now=a.currentTime,m=G.lv.id,o=G.obstacle,w=G.hazardWidth||$('chart').clientWidth||320;
  var seats=G.duelMode?[G.you,otherTrader()]:[G.you],live=seats.filter(function(t){return t&&!t.arcadeDead&&!t.heatBurned;}),danger=live.some(function(t){return t.arcadeLives===1;})||(G.lava&&(G.duelLava?live.some(function(t){return (t.heat||0)>65;}):G.lavaHeat>65));
- var voice=$('ue-audio'),duck=voice&&!voice.paused?.42:1;sensoryBed.g.gain.setTargetAtTime(.085*duck,now,.15);
+ var voice=$('ue-audio'),duck=voice&&!voice.paused?.7:1;sensoryBed.g.gain.setTargetAtTime(.22*duck,now,.15);
  if(o!==sensoryRollKey){sensoryKill(sensoryRoll);sensoryRoll=null;sensoryRollKey=o;if(o){try{sensoryRoll=sensoryLoop(m==='jungle'?420:m==='easy'||m==='hard'?800:260);}catch(e){}}}
  if(o&&sensoryRoll){var x=obstacleX(o,smoothTick(),w),target=G.you.hazardPoint?G.you.hazardPoint.x:w*.55;if(G.mode==='duel'||G.mode==='spectate'){var near=live.filter(function(t){return t.hazardPoint;}).sort(function(a,b){return Math.abs(a.hazardPoint.x-x)-Math.abs(b.hazardPoint.x-x);})[0];if(near)target=near.hazardPoint.x;}
- var rel=(x-target)/Math.max(1,w*.55),volume=clamp(1-Math.abs(rel)*.72,0,1)*.24*duck;sensoryRoll.g.gain.setTargetAtTime(volume,now,.055);if(sensoryRoll.p)sensoryRoll.p.pan.setTargetAtTime(clamp(rel,-1,1),now,.055);}
- if(danger&&now>=sensoryBeat){sensoryBeat=now+.72;sensoryTone(82,46,.14,.23*duck);sensoryTone(68,39,.13,.18*duck,0,'sine',.17);}
+ var rel=(x-target)/Math.max(1,w*.55),volume=clamp(1-Math.abs(rel)*.72,0,1)*.48*duck;sensoryRoll.g.gain.setTargetAtTime(volume,now,.055);if(sensoryRoll.p)sensoryRoll.p.pan.setTargetAtTime(clamp(rel,-1,1),now,.055);}
+ if(danger&&now>=sensoryBeat){sensoryBeat=now+.72;sensoryTone(130,65,.16,.36*duck,0,'triangle');sensoryTone(110,55,.14,.30*duck,0,'triangle',.17);}
  if(now>=sensoryEnv){sensoryEnv=now+1.5+Math.random()*2.4;if(m==='jungle'){sensoryTone(1800,2800,.13,.045*duck,.7);sensoryTone(2400,1600,.11,.04*duck,-.5,'sine',.15);}else if(m==='lava')sensoryHiss(430,.38,.12*duck);else if(m==='chaos')sensoryTone(65,29,.8,.12*duck,.45,'triangle');else sensoryHiss(1250,.65,.085*duck,-.3);}
 }
 function arcadeHit(t,lives,remote){
@@ -4440,7 +4441,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){impa
 window.addEventListener('pagehide',impactRelease);
 document.addEventListener('pointerdown',function(){if(G&&G.mode!=='spectate'&&!G.endDone&&!$('scr-game').classList.contains('hidden'))impactPrepare();},{passive:true});
 document.addEventListener('keydown',function(e){if(!G||G.endDone||G.mode==='spectate'||$('scr-game').classList.contains('hidden')||e.repeat||/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))return;var k=e.code;if(k==='Space'||k==='KeyW'){e.preventDefault();jumpRider(G.you);}else if(k==='KeyE'){e.preventDefault();playerTrade();}else if(G.mode==='duel'&&k==='ArrowUp'){e.preventDefault();jumpRider(G.p2);}else if(G.mode==='duel'&&k==='Enter'){e.preventDefault();p2Trade();}});
-$('sensory-toggle').textContent='Game sound: '+(sensoryOn?'ON':'OFF');$('sensory-toggle').setAttribute('aria-pressed',String(sensoryOn));$('sensory-toggle').onclick=function(){sensoryOn=!sensoryOn;try{localStorage.setItem('gc-sensory-sound',sensoryOn?'on':'off');}catch(e){}this.textContent='Game sound: '+(sensoryOn?'ON':'OFF');this.setAttribute('aria-pressed',String(sensoryOn));if(sensoryBus)sensoryBus.gain.value=sensoryOn?.32:0;if(!sensoryOn)sensoryStop();else sensoryInit();};document.addEventListener('pointerdown',function(){if(sensoryOn&&G&&!G.endDone&&!$('scr-game').classList.contains('hidden'))sensoryInit();},{passive:true});
+$('sensory-toggle').textContent='Game sound: '+(sensoryOn?'ON':'OFF');$('sensory-toggle').setAttribute('aria-pressed',String(sensoryOn));$('sensory-toggle').onclick=function(){sensoryOn=!sensoryOn;try{localStorage.setItem('gc-sensory-sound',sensoryOn?'on':'off');}catch(e){}this.textContent='Game sound: '+(sensoryOn?'ON':'OFF');this.setAttribute('aria-pressed',String(sensoryOn));if(sensoryBus)sensoryBus.gain.value=sensoryOn?.75:0;if(!sensoryOn)sensoryStop();else sensoryInit();};document.addEventListener('pointerdown',function(){if(sensoryOn)sensoryInit();},{passive:true});document.addEventListener('click',function(){if(sensoryOn&&(!sensoryAC||sensoryAC.state!=='running'))sensoryInit();},true);$('sensory-test').onclick=async function(){if(!sensoryOn){sensoryStatus('Turn game sound ON first.');return;}if(!sensoryInit())return;try{await sensoryAC.resume();sensoryTone(700,1100,.23,.42,0,'triangle');sensoryTone(1100,1450,.24,.36,0,'triangle',.29);sensoryHiss(3800,.3,.5,0,.62);sensoryStatus('Test playing: two notes and impact · '+sensoryAC.state);}catch(e){sensoryStatus('Audio test failed: '+e.message);}};
 $('g-btn').onclick=playerTrade;
 $('pred-b0').onclick=function(){answerPrompt(0);};
 $('pred-b1').onclick=function(){answerPrompt(1);};
@@ -4578,7 +4579,7 @@ window.addEventListener('orientationchange',function(){applyRotView(); if(G)draw
 /* Independent display clock: no RNG, trading state or timer changes. */
 var lastVisualFrame=0;
 function animationFrame(now){
-  requestAnimationFrame(animationFrame);sensoryFrame();
+  requestAnimationFrame(animationFrame);try{sensoryFrame();}catch(e){sensoryStatus('Sound engine error: '+e.message);}
   if(!G||!G.timer||G.tapPaused||G.endDone||document.hidden||$('scr-game').classList.contains('hidden'))return;
   if(now-lastVisualFrame<1000/(G.chart==='candle'?60:30)-1)return;
   lastVisualFrame=now;
