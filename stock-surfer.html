@@ -898,6 +898,7 @@
   /* Jump buttons and controls stay out of the live price area. */
   #scr-game .ridejump{position:absolute;z-index:24;display:flex;align-items:center;justify-content:center;margin:0!important;padding:8px 12px;color:#ffe9a8;background:#15283de8;border:1px solid #e1bd5d;border-radius:14px;font-weight:900;font-size:13px;min-width:66px;min-height:48px;touch-action:manipulation;box-shadow:0 3px 14px #0006;user-select:none;-webkit-tap-highlight-color:transparent} #scr-game #jump-two{color:#ffd1d5;border-color:#f16a7d} #scr-game .ridejump:active{background:#936c28;}
   #jump-two{justify-self:end;margin:0 88px 6px 0}
+  #scr-game .ridejump{pointer-events:auto;z-index:45;gap:5px;min-width:80px;min-height:48px;} #scr-game .ridejump .jump-face{display:block;width:32px;height:32px;flex:none;pointer-events:none;} #scr-game .ridejump .jump-face svg{width:100%;height:100%;display:block;} #scr-game .ridejump .jump-label{pointer-events:none;line-height:1.1;} #scr-game .ridejump .jump-label small{display:block;font-size:9px;} #scr-game .ridejump:disabled{opacity:.45;} #scr-game .ridejump.jump-pressed{background:#705829;} #scr-game #jump-two.jump-pressed{background:#732d40;} 
   #scr-game:not(.rail):not(.samephone) .ridejump{margin:4px}
   #scr-game .ridejump.hidden{display:none!important}
   #wick-coach{font-size:13px;color:#ffdfa0;background:#101d31ee;border:1px solid #a87936;border-radius:8px;padding:4px 6px;pointer-events:none;max-width:100%;z-index:10}
@@ -1901,7 +1902,7 @@ function startRun(mode){
      the same-phone duel gets its own left/right split class. Portrait is untouched. */
   $('scr-game').classList.toggle('rail',mode==='solo'||mode==='live');
   $('scr-game').classList.toggle('samephone',mode==='duel');
-  setupRider(rideOn); $('end-dead-face').classList.add('hidden'); $('rider').classList.remove('arcade-damaged');$('rider2').classList.remove('arcade-damaged');$('arcade-stats').dataset.key=''; $('jump-one').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP';$('jump-two').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP'; updateArcadeLives(); hidePred(); updateCaption(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
+  setupRider(rideOn); $('end-dead-face').classList.add('hidden'); $('rider').classList.remove('arcade-damaged');$('rider2').classList.remove('arcade-damaged');$('arcade-stats').dataset.key=''; configureJumpButton($('jump-one'),G.you,isLava);configureJumpButton($('jump-two'),G.p2,isLava); updateArcadeLives(); hidePred(); updateCaption(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
   var cfl=$('g-cardflip'); if(cfl){cfl.classList.remove('show'); cfl.classList.remove('flip');}
   var rh=$('g-rotate-hint'); if(rh)rh.classList.toggle('showhint',isChaos&&!chaosHintDismissed);
   $('p2panel').classList.toggle('hidden',mode!=='duel');
@@ -2715,7 +2716,7 @@ function placeRiderOn(el,vehId,vehKey,t,x,y,deg){
   el.classList.remove('hidden');
   el.style.left=(ox+x)+'px';
   el.style.top=(oy+y)+'px';
-  if(isShortTrader(t)){var h=el.offsetHeight||50; var limit=Math.max(12,(cv.clientHeight||230)-h-10);el.style.top=(oy+clamp(y+3,8,limit))+'px';el.style.transformOrigin='50% 88%';el.style.transform='translate(-50%,-88%) rotate('+deg.toFixed(1)+'deg) scaleY(-1)';}else{el.style.transformOrigin='50% 88%';el.style.transform='translate(-50%,-88%) rotate('+deg.toFixed(1)+'deg)';}
+  if(isShortTrader(t)){var limit=Math.max(12,(cv.clientHeight||230)-12);el.style.top=(oy+clamp(y+3,8,limit))+'px';el.style.transformOrigin='50% 88%';el.style.transform='translate(-50%,-88%) rotate('+deg.toFixed(1)+'deg) scaleY(-1)';}else{el.style.transformOrigin='50% 88%';el.style.transform='translate(-50%,-88%) rotate('+deg.toFixed(1)+'deg)';}
 }
 function placeRider(x,y,deg){ placeRiderOn($('rider'),'rider-veh','riderVeh',G?G.you:null,x,y,deg); }
 function placeRider2(x,y,deg){ placeRiderOn($('rider2'),'rider2-veh','riderVeh2',otherTrader(),x,y,deg); }
@@ -2753,7 +2754,8 @@ function jumpHeight(t,tk){if(!t||!t.jumpSpan||tk<t.jumpStart||tk>=t.jumpUntil)re
 function lavaAirborne(t,tk){return jumpHeight(t,tk)>1;}
 function lavaHeatStep(heat,active,air,dt,reserve,eruption,hit){return clamp(heat+(active?(air?-48*dt:100*dt/reserve):-18*dt)+(active&&eruption?(air?5:24):0)+(active&&hit?15:0),0,100);}
 function applyJump(t,tk){if(!t||t.heatBurned||t.jumpUntil>tk)return; t.jumpSpan=Math.max(4,Math.ceil((G.lava?1850:1750)/G.lv.tickMs));t.jumpStart=tk;t.jumpUntil=tk+t.jumpSpan;sensoryJump(t);if(G.lava){if(G.duelLava)t.heat=clamp((t.heat||0)-10,0,100);else if(t===G.you)G.lavaHeat=clamp(G.lavaHeat-10,0,100);}}
-function jumpRider(t){if(!G||G.tapPaused||G.endDone||G.arcadeEndAt!==null||!t||t.arcadeDead||t.heatBurned||riderTickFor(t)===null||t.jumpUntil>G.tick||G.tick<(t.jumpUntil||0)+Math.ceil(90/G.lv.tickMs))return;applyJump(t,G.tick);if(G.mode==='live'&&t===G.you&&LIVE&&LIVE.conn){var msg={t:'jump',tick:G.tick,who:isShortTrader(t)?'short':'bull'};try{LIVE.conn.send(msg);if(LIVE.isHost)liveToWatchers(msg);}catch(e){}}drawChart();}
+function configureJumpButton(el,t,lava){var short=isShortTrader(t);el.innerHTML='<span class="jump-face">'+rivalArt(short,false,'')+'</span><span class="jump-label"><small>'+(short?'BEAR':'BULL')+'</small>↑ '+(lava?'COOL':'JUMP')+'</span>';el.setAttribute('aria-label',(short?'Bear':'Bull')+' jump');el.disabled=false;}
+function jumpRider(t){if(!G||G.tapPaused||G.endDone||G.arcadeEndAt!==null||!t||t.arcadeDead||t.heatBurned||riderTickFor(t)===null||t.jumpUntil>G.tick)return false;applyJump(t,G.tick);if(G.mode==='live'&&t===G.you&&LIVE&&LIVE.conn){var msg={t:'jump',tick:G.tick,who:isShortTrader(t)?'short':'bull'};try{LIVE.conn.send(msg);if(LIVE.isHost)liveToWatchers(msg);}catch(e){}}drawChart();return true;}
 /* Shared obstacle clock runs independently of chart animation. */
 function obstacleProgress(o,tk){return clamp((tk-o.born)/(o.end-o.born),0,1);}
 function obstacleX(o,tk,W){return W+48-(W+96)*obstacleProgress(o,tk);}
@@ -3381,7 +3383,7 @@ function updateHUD(){
 }
 function setupCanvas(){
   var cv=$('chart');
-  var j1=$('jump-one'),j2=$('jump-two'),right=cv.offsetLeft+cv.clientWidth-10,bottom=cv.offsetTop+cv.clientHeight-12; if(j1){j1.style.left=Math.max(cv.offsetLeft,right-j1.offsetWidth)+'px';j1.style.top=Math.max(cv.offsetTop,bottom-j1.offsetHeight)+'px';}if(j2&&G&&G.mode==='duel'){j2.style.left=Math.max(cv.offsetLeft,right-j2.offsetWidth)+'px';j2.style.top=Math.max(cv.offsetTop+8,bottom-(j1?j1.offsetHeight:48)-10-j2.offsetHeight)+'px';} var dpr=Math.min(2,window.devicePixelRatio||1);
+  var j1=$('jump-one'),j2=$('jump-two'),right=cv.offsetLeft+cv.clientWidth-10,bottom=cv.offsetTop+cv.clientHeight-62,duel=G&&G.mode==='duel'; if(j1){j1.style.left=(duel?cv.offsetLeft+10:Math.max(cv.offsetLeft,right-j1.offsetWidth))+'px';j1.style.top=Math.max(cv.offsetTop+8,(duel?bottom:bottom+50)-j1.offsetHeight)+'px';}if(j2&&duel){j2.style.left=Math.max(cv.offsetLeft,right-j2.offsetWidth)+'px';j2.style.top=Math.max(cv.offsetTop+8,bottom-j2.offsetHeight)+'px';} var dpr=Math.min(2,window.devicePixelRatio||1);
   var w=cv.clientWidth||520, h=cv.clientHeight||230;
   dpr=Math.min(dpr,Math.sqrt(3200000/Math.max(1,w*h)));
   var uiScale=Math.max(.9,Math.min(1.7,Math.min(w/720,h/330)));
@@ -4448,7 +4450,7 @@ $('pred-b0').onclick=function(){answerPrompt(0);};
 $('pred-b1').onclick=function(){answerPrompt(1);};
 $('pred-b2').onclick=function(){answerPrompt(2);};
 $('p2-btn').onclick=p2Trade;
-$('jump-one').onclick=function(){jumpRider(G&&G.you);}; $('jump-two').onclick=function(){jumpRider(G&&G.p2);};
+function bindJumpControl(id,seat){var el=$(id);function fire(e){e.preventDefault();e.stopPropagation();if(!G)return;var t=seat===1?G.you:G.p2;if(seat===2&&G.mode!=='duel')return;if(jumpRider(t)){el.classList.add('jump-pressed');setTimeout(function(){el.classList.remove('jump-pressed');},180);}else if(t&&riderTickFor(t)===null&&!t.arcadeDead)flagFeed(seat===1?'Buy or short in to start riding.':'Bear: short in to start riding.');}el.addEventListener('pointerdown',fire);el.addEventListener('click',function(e){e.stopPropagation();if(e.detail===0)fire(e);});el.addEventListener('pointerup',function(e){e.stopPropagation();});}bindJumpControl('jump-one',1);bindJumpControl('jump-two',2);
 $('g-switch').onclick=function(){if(!G)return; G.chart=G.chart==='line'?'candle':'line'; updateCaption(); drawChart();};
 /* CHAOS: the rotate hint is dismissible, once per session is plenty */
 var chaosHintDismissed=false;
