@@ -2739,9 +2739,9 @@ function riderExitHop(t){
 /* draw one trader's flag + rider through a branch's point function ptFn(tick, trader)
    -> {x, y, deg} (null when the lagged point is off the visible window) */
 function jumpHeight(t,tk){if(!t||!t.jumpSpan||tk<t.jumpStart||tk>=t.jumpUntil)return 0;return 64*Math.sin(Math.PI*clamp((tk-t.jumpStart)/t.jumpSpan,0,1));}
-function lavaAirborne(t,tk){return jumpHeight(t,tk)>7;}
-function lavaHeatStep(heat,active,air,dt,reserve,eruption,hit){return clamp(heat+(active?(air?-24*dt:100*dt/reserve):-18*dt)+(active&&eruption?(air?5:24):0)+(active&&hit?15:0),0,100);}
-function applyJump(t,tk){if(!t||t.heatBurned||t.jumpUntil>tk)return; t.jumpSpan=Math.max(4,Math.ceil(1350/G.lv.tickMs));t.jumpStart=tk;t.jumpUntil=tk+t.jumpSpan;}
+function lavaAirborne(t,tk){return jumpHeight(t,tk)>1;}
+function lavaHeatStep(heat,active,air,dt,reserve,eruption,hit){return clamp(heat+(active?(air?-48*dt:100*dt/reserve):-18*dt)+(active&&eruption?(air?5:24):0)+(active&&hit?15:0),0,100);}
+function applyJump(t,tk){if(!t||t.heatBurned||t.jumpUntil>tk)return; t.jumpSpan=Math.max(4,Math.ceil((G.lava?1650:1350)/G.lv.tickMs));t.jumpStart=tk;t.jumpUntil=tk+t.jumpSpan;if(G.lava){if(G.duelLava)t.heat=clamp((t.heat||0)-10,0,100);else if(t===G.you)G.lavaHeat=clamp(G.lavaHeat-10,0,100);}}
 function jumpRider(t){if(!G||G.tapPaused||!t||t.heatBurned||riderTickFor(t)===null||t.jumpUntil>G.tick||G.tick<(t.jumpUntil||0)+Math.ceil(180/G.lv.tickMs))return;applyJump(t,G.tick);if(G.mode==='live'&&t===G.you&&LIVE&&LIVE.conn){var msg={t:'jump',tick:G.tick,who:isShortTrader(t)?'short':'bull'};try{LIVE.conn.send(msg);if(LIVE.isHost)liveToWatchers(msg);}catch(e){}}drawChart();}
 /* Shared obstacle clock runs independently of chart animation. */
 function obstacleProgress(o,tk){return clamp((tk-o.born)/(o.end-o.born),0,1);}
