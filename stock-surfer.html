@@ -904,6 +904,11 @@
  #wick-coach.hidden{display:none!important}
  .wick-example{display:flex;align-items:center;gap:3px;line-height:1.1}.wick-example svg{width:65px;height:62px;flex:none}.wick-example small,.wick-note{display:block;font-size:11px;color:#c5d0df}.wick-note{text-align:center;margin-top:2px}
  #scr-game.rail #wick-coach,#scr-game.samephone #wick-coach,#scr-game.spectate #wick-coach{grid-area:chart;align-self:start;justify-self:end;width:min(230px,36%);margin:4px 4px 0 0;}
+ #arcade-stats{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;color:#ffe0a0;line-height:1;padding:3px 5px;background:#101b2c;border-radius:8px;border:1px solid #ffffff24}
+.life-seat,.life-hearts{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.life-seat b{font-size:9px;letter-spacing:.04em}.life-seat small{font-size:10px}.life-heart{width:21px;height:21px;flex:none}.life-heart.alive{fill:#ff4059;stroke:#ffb2bc;stroke-width:1;filter:drop-shadow(0 1px 2px #f52e5566)}.life-heart.lost{fill:#283345;stroke:#7f8796;stroke-width:1.5}
+@media(max-width:420px){.life-heart{width:18px;height:18px}.life-seat{gap:2px}#arcade-stats{gap:4px}}
+@keyframes arcadeDamageBlink{0%,100%{opacity:1;filter:brightness(1)}20%,60%{opacity:.15;filter:brightness(1.8)}40%,80%{opacity:1;filter:brightness(1.35)}}
+#rider.arcade-damaged,#rider2.arcade-damaged{animation:arcadeDamageBlink .24s linear infinite}
  /* Shared-phone RSI is an in-chart overlay, not an extra grid row. */
   #scr-game.samephone #g-rsiwrap,#scr-game.rot90.samephone #g-rsiwrap{grid-area:chart;align-self:end;justify-self:center;width:min(170px,42%);margin:0 0 56px;padding:3px 6px;background:rgba(8,20,38,.92);border-radius:7px;z-index:8;pointer-events:none;}
   #scr-game.samephone #g-rsiwrap .rsilab{font-size:9px;line-height:1.1;} #scr-game.samephone #g-rsiwrap .rsihint{display:none;}
@@ -1055,7 +1060,7 @@
     </div>
     <div class="hud">
       <span class="price" id="g-price">$0.00</span>
-      <span id="arcade-stats" style="font-size:10px;color:#ffe0a0"></span><span id="g-clock" style="color:var(--muted);font-weight:700"></span><span class="pips" id="pips-you"></span><span id="g-coins" class="coinchip hidden">&#x1FA99; &times;0</span>
+      <span id="arcade-stats" role="status" aria-label="Remaining lives"></span><span id="g-clock" style="color:var(--muted);font-weight:700"></span><span class="pips" id="pips-you"></span><span id="g-coins" class="coinchip hidden">&#x1FA99; &times;0</span>
     </div>
     <div class="timerwrap"><div class="timerbar" id="g-timer"></div></div>
     <div class="news" id="g-news">Get ready&hellip;</div>
@@ -1892,7 +1897,7 @@ function startRun(mode){
      the same-phone duel gets its own left/right split class. Portrait is untouched. */
   $('scr-game').classList.toggle('rail',mode==='solo'||mode==='live');
   $('scr-game').classList.toggle('samephone',mode==='duel');
-  setupRider(rideOn); $('jump-one').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP';$('jump-two').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP'; updateArcadeLives(); hidePred(); updateCaption(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
+  setupRider(rideOn); $('rider').classList.remove('arcade-damaged');$('rider2').classList.remove('arcade-damaged');$('arcade-stats').dataset.key=''; $('jump-one').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP';$('jump-two').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP'; updateArcadeLives(); hidePred(); updateCaption(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
   var cfl=$('g-cardflip'); if(cfl){cfl.classList.remove('show'); cfl.classList.remove('flip');}
   var rh=$('g-rotate-hint'); if(rh)rh.classList.toggle('showhint',isChaos&&!chaosHintDismissed);
   $('p2panel').classList.toggle('hidden',mode!=='duel');
@@ -2748,8 +2753,14 @@ function jumpRider(t){if(!G||G.tapPaused||!t||t.heatBurned||riderTickFor(t)===nu
 /* Shared obstacle clock runs independently of chart animation. */
 function obstacleProgress(o,tk){return clamp((tk-o.born)/(o.end-o.born),0,1);}
 function obstacleX(o,tk,W){return W+48-(W+96)*obstacleProgress(o,tk);}
-function hearts(t){return '❤️'.repeat(t.arcadeLives)+'♡'.repeat(3-t.arcadeLives);}
-function updateArcadeLives(){var chip=$('arcade-stats');if(chip)chip.textContent=hearts(G.you)+' · 🪙 '+(G.you.arcadeCoins||0)+(G.duelMode?' | '+hearts(otherTrader())+' · 🪙 '+(otherTrader().arcadeCoins||0):'');}
+function hearts(t){var n=t.arcadeLives,html='';for(var i=0;i<3;i++)html+='<svg class="life-heart '+(i<n?'alive':'lost')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2 15 2 7.9C2 2.5 8.5 .9 12 6c3.5-5.1 10-3.5 10 1.9C22 15 12 21 12 21Z"/></svg>';return html;}
+function updateArcadeLives(){if(!G)return;var chip=$('arcade-stats');if(!chip)return;var a=G.you,b=G.duelMode?otherTrader():null;
+ var key=[a.arcadeLives,a.arcadeCoins||0,isShortTrader(a),b?b.arcadeLives:'',b?b.arcadeCoins||0:''].join('|');
+ if(chip.dataset.key===key)return;chip.dataset.key=key;
+ function seat(t,label){return '<span class="life-seat"><b>'+label+'</b><span class="life-hearts">'+hearts(t)+'</span><small>🪙 '+(t.arcadeCoins||0)+'</small></span>';}
+ chip.innerHTML=seat(a,b?(isShortTrader(a)?'BEAR':'BULL'):'LIVES')+(b?seat(b,isShortTrader(b)?'BEAR':'BULL'):'');
+ chip.setAttribute('aria-label','Your lives: '+a.arcadeLives+' of 3'+(b?', rival lives: '+b.arcadeLives+' of 3':''));
+}
 function arcadeHit(t,lives,remote){
  if(!t||t.arcadeDead)return;var left=clamp(lives===undefined?t.arcadeLives-1:lives,0,3);if(left>=t.arcadeLives)return;
  t.arcadeLives=left;t.arcadeHits=3-left;t.arcadeStreak=0;t.hazardHitStart=G.tick;t.hazardHitUntil=G.tick+Math.ceil(750/G.lv.tickMs);
@@ -2757,7 +2768,8 @@ function arcadeHit(t,lives,remote){
  G.arcadeBursts.push({x:p.x,y:p.y+(isShortTrader(t)?16:-16),born:G.tick,fatal:left===0});
  if(G.obstacle){if(!G.obstacle.broken)G.obstacle.broken={};G.obstacle.broken[t===G.you?0:1]=true;}
  if(G.lava)t.lavaHitPending=true;
- if(!remote&&(t===G.you||G.mode==='duel')){try{if(navigator.vibrate)navigator.vibrate(left?100:[180,70,250]);}catch(e){}}
+ if(!remote&&(t===G.you||G.mode==='duel')){try{if(typeof navigator.vibrate==='function')navigator.vibrate(left?[120,45,80]:[180,70,250]);}catch(e){}}
+ var hitEl=$(t===G.you?'rider':'rider2');if(hitEl){hitEl.classList.remove('arcade-damaged');void hitEl.offsetWidth;hitEl.classList.add('arcade-damaged');var hitGame=G;setTimeout(function(){if(G===hitGame)hitEl.classList.remove('arcade-damaged');},750);}
  if(left===0){t.arcadeDead=true;t.cash=0;t.shares=0;t.shortShares=0;t.shortStake=0;t.holdStart=-1;t.hazardPoint=null;if(t===G.you)hideRider();else hideRider2();if(G.arcadeEndAt===null)G.arcadeEndAt=G.tick+Math.ceil(1700/G.lv.tickMs);}
  if(t===G.you)flagFeed(left?'HIT! '+left+' lives left':'GAME OVER — all three lives lost!');
  if(!remote&&G.mode==='live'&&t===G.you&&LIVE&&LIVE.conn){var m={t:'arcadehit',lives:left,who:isShortTrader(t)?'short':'bull'};try{LIVE.conn.send(m);if(LIVE.isHost)liveToWatchers(m);}catch(e){}}
@@ -2830,7 +2842,7 @@ function drawOneRide(ctx,t,other,ptFn){
   if(!pt){ if(other)hideRider2(); else hideRider(); return; }
   if(isShortTrader(t)){var gain=(t.shortPrice-G.price)*t.shortShares; ctx.save();ctx.font='800 10px sans-serif';ctx.textAlign='center';ctx.fillStyle=gain>=0?'#ffe08a':'#ff9a91';ctx.fillText('SHORT '+(gain>=0?'+':'')+money(gain),pt.x,Math.min(ctx.canvas.height/(window.devicePixelRatio||1)-8,pt.y+68));ctx.restore();}
   if(other)placeRider2(pt.x,pt.y,pt.deg); else placeRider(pt.x,pt.y,pt.deg);
-  var riderEl=$(other?'rider2':'rider');if(riderEl)riderEl.style.opacity=t.hazardHitUntil>G.tick?'.42':'1';
+  var riderEl=$(other?'rider2':'rider');if(riderEl){riderEl.style.opacity='1';riderEl.classList.toggle('arcade-damaged',t.hazardHitUntil>smoothTick());}
 }
 /* the Bear's faint mirrored line: the price path reflected at his entry price.
    Quiet on purpose (dashed, low alpha) -- the gold line stays the star. */
