@@ -895,6 +895,11 @@
     position:absolute;right:6px;bottom:40px;width:min(250px,45%);max-height:70%;overflow:auto;z-index:15;background:var(--panel);
   }
 
+  /* Jump buttons and controls stay out of the live price area. */
+  .ridejump{grid-area:chart;align-self:end;justify-self:start;margin:0 0 6px 88px;z-index:13;padding:8px;color:#ffe2a1;background:#233650;border:1px solid #d8b24a;border-radius:8px;font-weight:800;min-height:38px;touch-action:manipulation}
+  #jump-two{justify-self:end;margin:0 88px 6px 0}
+  #scr-game:not(.rail):not(.samephone) .ridejump{margin:4px}
+  #scr-game .ridejump.hidden{display:none!important}
   /* Shared-phone RSI is an in-chart overlay, not an extra grid row. */
   #scr-game.samephone #g-rsiwrap,#scr-game.rot90.samephone #g-rsiwrap{grid-area:chart;align-self:end;justify-self:center;width:min(170px,42%);margin:0 0 56px;padding:3px 6px;background:rgba(8,20,38,.92);border-radius:7px;z-index:8;pointer-events:none;}
   #scr-game.samephone #g-rsiwrap .rsilab{font-size:9px;line-height:1.1;} #scr-game.samephone #g-rsiwrap .rsihint{display:none;}
@@ -1056,7 +1061,7 @@
     <p class="caption" id="g-caption"></p>
     <div class="rsiwrap" id="g-rsiwrap"><div class="rsilab"><span>FEAR &harr; GREED METER (RSI)</span><span id="g-mood"></span><span id="g-rsi-val"></span></div><div class="rsibar"><div class="rsimark" id="g-rsi-mark"></div></div><div class="rsihint" id="g-rsi-hint">Warren&rsquo;s rule: buy fear, be careful with greed.</div></div>
     <div class="board" id="g-board"></div>
-    <button class="tradebtn buy" id="g-btn">BUY IN</button>
+    <button class="tradebtn buy" id="g-btn">BUY IN</button><button id="jump-one" class="ridejump" aria-label="Jump">↑ JUMP</button><button id="jump-two" class="ridejump hidden" aria-label="Player 2 jump">↑ JUMP</button>
     <p class="feed" id="g-feed"></p>
     <div class="cast" style="margin-top:10px">
       <div class="avatar" id="av-ue-game" data-speaker="warren"></div>
@@ -1650,7 +1655,7 @@ function renderPick(){
   LEVELS.forEach(function(l,i){
     if(l.retired)return; /* retired levels (Extreme) are never offered -- the pick screen shows Easy / Hard / Chaos */
     var b=document.createElement('button');
-    var locked=i>store.unlocked&&!l.alwaysOpen;
+    var locked=false; /* all published levels are available for practice and duels */
     b.innerHTML=l.name+'<span class="sub">'+(locked?'clear the level before to unlock':l.sub)+'</span>';
     if(i===sel.lv)b.className='sel';
     if(l.id==='chaos')b.classList.add('chaosbtn');
@@ -1672,7 +1677,7 @@ function traderValue(t,price){
 }
 function isShortTrader(t){return !!(t&&(t.side==='short'||t.shortShares>0));}
 function doShort(t,price){
-  if(t.shortShares>0||t.shares>0||t.cash<=0.01)return false;
+  if(t.heatBurned||t.shortShares>0||t.shares>0||t.cash<=0.01)return false;
   t.shortShares=t.cash/price; t.shortPrice=price; t.shortStake=t.cash; t.cash=0;
   t.holdStart=G.tick; t.holdPaid=0;
   t.trades.push({type:'short',price:price,tick:G.tick,why:''});
@@ -1691,7 +1696,7 @@ function doCover(t,price,auto){
   return rec;
 }
 function doBuy(t,price,why){
-  if(t.shares>0||t.cash<=0.01)return false;
+  if(t.heatBurned||t.shares>0||t.cash<=0.01)return false;
   t.shares=t.cash/price; t.cash=0; t.buyPrice=price;
   t.holdStart=G.tick; t.holdPaid=0;
   t.trades.push({type:'buy',price:price,tick:G.tick,why:why||''});
@@ -1782,18 +1787,18 @@ function startRun(mode){
   else if(SEED_OVERRIDE!==null){seed=SEED_OVERRIDE; SEED_OVERRIDE=null;}
   else seed=(Date.now()%2000000000)+Math.floor(Math.random()*99991)+7;
   if(LEVELS[lvIdx]&&LEVELS[lvIdx].retired)lvIdx=1; /* Extreme is retired: any path still carrying it (an old live/spectate start message, a forced selection) lands on Hard -- no Extreme run can ever start */
-  if(mode!=='solo'&&LEVELS[lvIdx]&&LEVELS[lvIdx].id==='lava')lvIdx=1; /* Lava requires independent heat and elimination state for each seat. */
+  
   var lv=Object.assign({},LEVELS[lvIdx]), co=COMPANIES[coIdx];
   var multi=mode!=='solo';
   var historical=lvIdx===1&&typeof REAL!=='undefined'&&REAL[co.realKey];
   var baseTicks=Math.round(lv.secs*1000/lv.tickMs);
-  if(multi){lv.tickMs*=historical?5:2; lv.secs*=5;}
+  if(multi){lv.tickMs=historical?300000/(historical.days.length*5):Math.max(240,lv.tickMs*2); lv.secs=300;}
   var isChaos=lv.id==='chaos';
   var isAva=(mode==='solo'&&lv.id==='hard');
-  var isLava=(mode==='solo'&&lv.id==='lava');
-  if(isLava&&!LAVA_VEHICLES[sel.lavaVehicle]){renderBrief('solo');return;}
+  var isLava=lv.id==='lava';
+  if(isLava&&!LAVA_VEHICLES[sel.lavaVehicle]){if(multi)sel.lavaVehicle='shield';else{renderBrief(mode);return;}}
   var rideOn=['chaos','easy','hard','lava'].indexOf(lv.id)>=0;
-  var totalTicks=multi?Math.round(baseTicks*2.5):baseTicks;
+  var totalTicks=multi?Math.round(300000/lv.tickMs):baseTicks;
   var randFn=mulberry32(seed);
   var startPrice=60+randFn()*50;
   G={mode:mode, co:co, coIdx:coIdx, lv:lv, lvIdx:lvIdx, seed:seed,
@@ -1817,6 +1822,7 @@ function startRun(mode){
      slideKind:null, slideUntil:0, slideCoolUntil:0, slideCount:0, headXY:null,
      newCards:[], skepticUntil:0, tinaBeat:false, tinaBoss:(mode==='solo'&&(lvIdx===1||lv.id==='chaos'))};
   G.lava=isLava; G.lavaVehicle=isLava?sel.lavaVehicle:null; G.lavaHeat=0; G.lavaBurned=false; G.lavaNext=Math.round(9000/lv.tickMs); G.lavaWarn=0; G.lavaBlast=0; G.lavaEscapes=0; G.lavaEruptions=0; G.lavaFace=''; if(isLava)G.zone='lava';
+  G.duelLava=multi&&isLava; G.duelHeatRand=mulberry32((seed^0x713c9a5d)>>>0);
   G.visRand=mulberry32(((seed||1)^0x5f3759df)>>>0); /* AVALANCHE cosmetic stream: coin/snow timing never touches G.rand */
   G.prices.push(G.price);
   if(mode==='duel'){G.p2.side='short'; G.p2.name='Player 2 \u00B7 THE SHORT';}
@@ -1867,7 +1873,7 @@ function startRun(mode){
      the same-phone duel gets its own left/right split class. Portrait is untouched. */
   $('scr-game').classList.toggle('rail',mode==='solo'||mode==='live');
   $('scr-game').classList.toggle('samephone',mode==='duel');
-  setupRider(rideOn); hidePred();
+  setupRider(rideOn); hidePred(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
   var cfl=$('g-cardflip'); if(cfl){cfl.classList.remove('show'); cfl.classList.remove('flip');}
   var rh=$('g-rotate-hint'); if(rh)rh.classList.toggle('showhint',isChaos&&!chaosHintDismissed);
   $('p2panel').classList.toggle('hidden',mode!=='duel');
@@ -1989,7 +1995,7 @@ function tick(){
   if(G.critQueued&&!G.critShowing&&!G.predShowing&&Date.now()>=(G.critFreeUntil||0)){var qc=G.critQueued; G.critQueued=null; fireCrit(qc);}
   raidThink(); tauntThink(); if(!G.lava)holdThink();
   if(G.mode==='solo')cardThink();
-  if(G.lava){lavaThink(); if(G.lavaBurned){updateHUD(); drawChart(); stopTimer(); var dead=G; setTimeout(function(){if(G===dead&&!G.endDone)endRun();},1800);return;}} else if(G.ride){chaosZoneThink(); if(G.ava){avaSlideThink(); avaThink();} else chaosSlideThink();}
+  if(G.lava){if(G.duelLava)duelLavaThink();else lavaThink(); if(!G.duelLava&&G.lavaBurned){updateHUD(); drawChart(); stopTimer(); var dead=G; setTimeout(function(){if(G===dead&&!G.endDone)endRun();},1800);return;}} else if(G.ride){chaosZoneThink(); if(G.ava){avaSlideThink(); avaThink();} else chaosSlideThink();}
   coachThink(); carreyThink();
   updateHUD();
   drawChart();
@@ -2393,7 +2399,7 @@ function playerTrade(){
   if(G.tapPaused)return; /* no trade may execute into a frozen tick */
   if(G.skepticUntil)G.skepticUntil=0; /* touching the button while the lie is live spends the NEWS SKEPTIC card */
   var you=G.you;
-  if(G.lava&&G.lavaBurned)return;
+  if(G.lava&&(G.lavaBurned||you.heatBurned))return;
   var wasIn=you.shares>0;
   if(G.lava&&wasIn&&G.lavaWarn){G.lavaEscapes++;}
   if(isShortTrader(you)){
@@ -2443,6 +2449,7 @@ function p2Trade(){
   if(!G||G.mode==='spectate')return; /* SPECTATE is read-only */
   if(G.tapPaused)return; /* frozen is frozen for both seats */
   var t=G.p2;
+  if(t.heatBurned)return;
   if(t.shortShares<=0){if(doShort(t,G.price)){flagFeed('Player 2 \u00B7 THE SHORT shorted at '+money(G.price)+' \u2014 he makes money if the price FALLS.'); shortPraiseHook('entry',null,t);}}
   else{var rec=doCover(t,G.price,false); if(rec){flagFeed('Player 2 \u00B7 THE SHORT covered at '+money(G.price)+' ('+(rec.profit>=0?'+':'')+money(rec.profit)+').'); shortPraiseHook('cover',rec,t);}}
   updateHUD(); drawChart();
@@ -2683,10 +2690,12 @@ function riderExitHop(t){
 }
 /* draw one trader's flag + rider through a branch's point function ptFn(tick, trader)
    -> {x, y, deg} (null when the lagged point is off the visible window) */
+function jumpRider(t){if(!G||G.tapPaused||!t||riderTickFor(t)===null||t.jumpUntil>G.tick)return; t.jumpSpan=Math.max(3,Math.ceil(900/G.lv.tickMs));t.jumpUntil=G.tick+t.jumpSpan;drawChart();}
 function drawOneRide(ctx,t,other,ptFn){
   var rt=riderTickFor(t);
   if(rt===null){ if(other)hideRider2(); else hideRider(); return; }
   var pt=ptFn(rt,t);
+  if(pt&&t.jumpUntil>G.tick)pt.y-=Math.sin(Math.PI*clamp(1-(t.jumpUntil-G.tick)/t.jumpSpan,0,1))*30;
   if(!pt){ if(other)hideRider2(); else hideRider(); return; }
   drawBuyFlag(ctx,pt.x,pt.y,isShortTrader(t)?'SHORT':'BUY',other?'#ff6b5e':'#f5c542');
   if(other)placeRider2(pt.x,pt.y,pt.deg); else placeRider(pt.x,pt.y,pt.deg);
@@ -2957,6 +2966,20 @@ function lavaFace(m){
  var mouth=m==='cool'?'<path d="M22 42Q32 54 42 42" fill="white" stroke="#633724" stroke-width="2"/>':m==='warm'?'<path d="M25 46Q32 39 39 46" fill="none" stroke="#633724" stroke-width="2.5"/>':m==='panic'?'<ellipse cx="32" cy="46" rx="6" ry="8" fill="#59281e"/>':'<path d="M23 46q9-4 18 0" stroke="#302820" stroke-width="3" fill="none"/>';
  return '<svg viewBox="0 0 64 64"><circle cx="32" cy="33" r="27" fill="'+(m==='burn'?'#78706a':m==='panic'?'#ff9e78':'#f2c79b')+'"/><path d="M8 23Q16 0 49 5L57 24Z" fill="#143f68"/><path d="M8 23H56" stroke="#d8b24a" stroke-width="5"/>'+eyes+mouth+(m==='burn'?'<circle cx="13" cy="40" r="5" fill="#423a36"/><circle cx="48" cy="48" r="6" fill="#423a36"/>':m==='warm'?'<path d="M49 26q8 9 0 13q-8-4 0-13" fill="#7edfff"/>':'')+'</svg>';
 }
+function duelLavaThink(){
+ var dt=G.lv.tickMs/1000,v=LAVA_VEHICLES[G.lavaVehicle],eruption=false;
+ if(!G.lavaWarn&&G.tick>=G.lavaNext){G.lavaWarn=G.tick+Math.ceil(2500/G.lv.tickMs);$('g-news').textContent='⚠ ERUPTION INCOMING — both players can shelter in cash!';}
+ if(G.lavaWarn&&G.tick>=G.lavaWarn){G.lavaWarn=0;G.lavaEruptions++;eruption=true;G.lavaBlast=G.tick+Math.ceil(2000/G.lv.tickMs);G.lavaNext=G.tick+Math.ceil((9+G.duelHeatRand()*5)*1000/G.lv.tickMs);$('g-news').textContent='🌋 ERUPTION — invested riders take heat damage!';}
+ var seats=[G.you,otherTrader()];
+ seats.forEach(function(t){if(!t||t.heatBurned)return;var active=t.shares>0||t.shortShares>0;t.heat=clamp((t.heat||0)+(active?100*dt/v.seconds:-18*dt)+(active&&eruption?24:0),0,100);
+ if(t.heat>=100){t.heatBurned=true;t.cash=0;t.shares=0;t.shortShares=0;t.shortStake=0;t.shortPrice=0;t.holdStart=-1;riderExitHop(t);}});
+ $('scr-game').classList.toggle('lava-erupt',G.lavaBlast>G.tick);
+ var a=G.you,b=otherTrader(),hot=a.heat||0,mood=a.heatBurned?'burn':G.lavaWarn||hot>=75?'panic':hot>=40?'warm':'cool';
+ $('lava-status').textContent=(G.lavaWarn?'ERUPTION WARNING · ':'')+(isShortTrader(a)?'SHORT':'BULL')+' '+Math.round(hot)+'%'+(a.heatBurned?' OUT':'');
+ $('lava-heat').style.width=hot+'%';
+ $('lava-seconds').textContent=(isShortTrader(b)?'SHORT':'BULL')+' '+Math.round(b.heat||0)+'%'+(b.heatBurned?' OUT':'')+' · '+v.name;
+ $('lava-face').innerHTML=lavaFace(mood);
+}
 function lavaThink(){
  var dt=G.lv.tickMs/1000,v=LAVA_VEHICLES[G.lavaVehicle],inStock=G.you.shares>0;
  G.lavaHeat=clamp(G.lavaHeat+(inStock?100*dt/v.seconds:-18*dt),0,100);
@@ -3079,7 +3102,7 @@ function updateHUD(){
   var btn=$('g-btn');
   if(isShortTrader(G.you)){
     if(G.you.shortShares>0){btn.textContent='COVER — '+money(traderValue(G.you,G.price)); btn.className='tradebtn sell shortbtn';}
-    else{btn.textContent='SHORT IN — '+money(G.you.cash); btn.className='tradebtn buy shortbtn';}
+    else{btn.textContent='SHORT IN — '+money(G.you.cash); btn.className='tradebtn sell shortbtn';}
   }
   else if(G.you.shares>0){btn.textContent='SELL OUT — '+money(G.you.shares*G.price); btn.className='tradebtn sell';}
   else{btn.textContent='BUY IN — '+money(G.you.cash); btn.className='tradebtn buy';}
@@ -3089,7 +3112,7 @@ function updateHUD(){
     $('p2-st').textContent=G.p2.shortShares>0?('SHORT at '+money(G.p2.shortPrice)):(G.p2.shares>0?('IN at '+money(G.p2.buyPrice)):'holding cash');
     var b2=$('p2-btn');
     if(G.p2.shortShares>0){b2.textContent='COVER — '+money(traderValue(G.p2,G.price)); b2.className='tradebtn sell small shortbtn';}
-    else{b2.textContent='SHORT IN — '+money(G.p2.cash); b2.className='tradebtn buy small shortbtn';}
+    else{b2.textContent='SHORT IN — '+money(G.p2.cash); b2.className='tradebtn sell small shortbtn';}
   }else if(G.mode==='live'||G.mode==='spectate'){setCell('you',G.you); setCell('opp',G.opp);}else{setCell('you',G.you); setCell('eddie',G.eddie); setCell('tina',G.tina);}
   updPips();
 }
@@ -3146,8 +3169,8 @@ function drawChart(){
     if(data.length<2){if(!G.ride)hideRider(); return;}
     for(i=0;i<data.length;i++){if(data[i]<mn)mn=data[i]; if(data[i]>mx)mx=data[i];}
     if(mx-mn<1){mx+=0.5; mn-=0.5;}
-    var rg=mx-mn; mn-=rg*0.08; mx+=rg*0.08;
-    var X=function(idx){return pad+idx*(W-2*pad)/(G.ava?149:Math.max(1,data.length-1));};
+    var bear=bearRiderTrader(); if(bear){var rt=riderTickFor(bear),bv=riderValue(bear,rt);if(bv!==null){mn=Math.min(mn,bv);mx=Math.max(mx,bv);}} var mid=G.price,rad=Math.max(mid-mn,mx-mid,0.5)*1.23; mn=mid-rad; mx=mid+rad;
+    var X=function(idx){return pad+idx*(W*.65-2*pad)/Math.max(1,data.length-1);};
     var startTick=G.prices.length-data.length;
     var Y=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
     drawZoneBands(ctx,W,top,bot);
@@ -3223,10 +3246,10 @@ function drawChart(){
     if(show.length===0){if(!G.ride)hideRider(); return;}
     show.forEach(function(c){if(c.l<mn)mn=c.l; if(c.h>mx)mx=c.h;});
     if(mx-mn<1){mx+=0.5; mn-=0.5;}
-    var rg2=mx-mn; mn-=rg2*0.08; mx+=rg2*0.08;
+    var bear=bearRiderTrader(); if(bear){var rt=riderTickFor(bear),bv=riderValue(bear,rt);if(bv!==null){mn=Math.min(mn,bv);mx=Math.max(mx,bv);}} var mid=G.price,rad=Math.max(mid-mn,mx-mid,0.5)*1.23; mn=mid-rad; mx=mid+rad;
     var Y2=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
     drawZoneBands(ctx,W,top,bot);
-    var cw=(W-2*pad)/(G.ava?42:Math.max(1,show.length));
+    var cw=(W*.65-2*pad)/Math.max(1,show.length);
     show.forEach(function(c,idx){
       var cx=pad+idx*cw+cw/2, up=c.c>=c.o;
       ctx.strokeStyle=up?'#3ecf6f':'#ff6b5e'; ctx.fillStyle=up?'#3ecf6f':'#ff6b5e'; ctx.lineWidth=1.8;
@@ -3793,7 +3816,7 @@ function hostRematch(){
   if(typeof LIVE==='undefined'||!LIVE||!LIVE.isHost||!LIVE.conn)return;
   var seed=(Date.now()%2000000000)+Math.floor(Math.random()*99991)+7;
   var startAt=Date.now()+5000;
-  var msg={t:'start',co:sel.co,lv:sel.lv,chart:sel.chart,seed:seed,startAt:startAt};
+  var msg={t:'start',co:sel.co,lv:sel.lv,chart:sel.chart,vehicle:sel.lavaVehicle||'shield',seed:seed,startAt:startAt};
   try{ LIVE.conn.send(msg); }catch(e){}
   liveToWatchers(msg);
   liveStartAt(seed,sel.co,sel.lv,sel.chart,startAt);
@@ -3924,13 +3947,13 @@ function liveOnData(m,fromConn){
   if(m.t==='hello'&&LIVE.isHost){
     var seed=(Date.now()%2000000000)+Math.floor(Math.random()*99991)+7;
     var startAt=Date.now()+5000;
-    LIVE.conn.send({t:'start',co:sel.co,lv:sel.lv,chart:sel.chart,seed:seed,startAt:startAt});
+    LIVE.conn.send({t:'start',co:sel.co,lv:sel.lv,chart:sel.chart,vehicle:sel.lavaVehicle||'shield',seed:seed,startAt:startAt});
     LIVE.started=true;
-    liveToWatchers({t:'start',co:sel.co,lv:sel.lv,chart:sel.chart,seed:seed,startAt:startAt});
+    liveToWatchers({t:'start',co:sel.co,lv:sel.lv,chart:sel.chart,vehicle:sel.lavaVehicle||'shield',seed:seed,startAt:startAt});
     liveStartAt(seed,sel.co,sel.lv,sel.chart,startAt);
   }
   else if(m.t==='start'&&!LIVE.isHost){
-    liveStartAt(m.seed,m.co,m.lv,m.chart,m.startAt);
+    sel.lavaVehicle=m.vehicle||'shield'; liveStartAt(m.seed,m.co,m.lv,m.chart,m.startAt);
   }
   else if(m.t==='trade'&&G&&G.mode==='live'){
     applyRemoteTrade(G.opp,m.act,m.price,(typeof m.tick==='number'?m.tick:G.tick),'Player 2 \u00B7 '+((m.act==='buy'||m.act==='sell')?'THE BULL':'THE SHORT'));
@@ -4031,7 +4054,7 @@ function specOnData(m){
   if(!m||!SPEC)return;
   if(m.t==='watchok'){SPEC.acked=true; specStatus('\uD83D\uDCFA You\u2019re in! This screen will watch the duel live when the players start.');}
   else if(m.t==='started'){SPEC.failed=true; specStatus('That duel already started \u2014 join the next one. (Spectating has to connect before the game begins.)');}
-  else if(m.t==='start'){SPEC.started=true; specStartAt(m.seed,m.co,m.lv,m.chart,m.startAt);}
+  else if(m.t==='start'){SPEC.started=true; sel.lavaVehicle=m.vehicle||'shield'; specStartAt(m.seed,m.co,m.lv,m.chart,m.startAt);}
   else if(m.t==='pause'){ applyPauseMsg(m); } /* the TV freezes with the duel */
   else if(m.t==='resume'){ applyResumeMsg(m); }
   else if(m.t==='hostleft'){
@@ -4079,7 +4102,7 @@ function specFinish(){
 
 /* ---------- wiring ---------- */
 function renderBrief(mode){
-  var lavaBrief=mode==='solo'&&LEVELS[sel.lv].id==='lava';
+  var lavaBrief=LEVELS[sel.lv].id==='lava';
   if(LEVELS[sel.lv]&&LEVELS[sel.lv].retired)sel.lv=1; /* a stale selection of the retired Extreme presents as Hard */
   var co=COMPANIES[sel.co];
   var lesson=LESSONS[co.id];
@@ -4094,7 +4117,7 @@ function renderBrief(mode){
   if(mode!=='solo')$('br-watch').innerHTML='<b>Watch out:</b> in a duel, every trap in this company\u2019s story is aimed at BOTH players \u2014 the chart does not care which side of the phone you are on.';
   var bhR=$('br-howto-rivals'); if(bhR)bhR.textContent=(mode==='solo')?'Every sale has a buyer. Watch Eddie and Tina trade the same chart \u2014 their mistakes are your chances.':'Every sale has a buyer. In a duel, the other side of every trade is the human across from you \u2014 their mistakes are your chances.';
   $('br-hint').textContent='\uD83D\uDD0E Warren\u2019s hint: '+HINTS[co.id];
-  $('br-mode').textContent=(mode==='duel'?'2-player duel · '+LEVELS[sel.lv].name+' · slower pace · 5× duration · ':'Level: '+LEVELS[sel.lv].name+' · ')+'Chart: '+(sel.chart==='line'?'Line':'Candlesticks');
+  $('br-mode').textContent=(mode==='duel'?'2-player duel · '+LEVELS[sel.lv].name+' · slower pace · 5 minutes · ':'Level: '+LEVELS[sel.lv].name+' · ')+'Chart: '+(sel.chart==='line'?'Line':'Candlesticks');
   $('btn-start').textContent=mode==='duel'?'START THE DUEL':'START — $1,000 ON THE LINE';
   var brR=$('br-roles');
   if(brR){
@@ -4112,7 +4135,7 @@ function renderBrief(mode){
     $('br-real-note').style.display='';
     $('spk-lesson').onclick=function(){playSeq(dlgFor(co,true));};
   }else{$('br-real-note').style.display='none';}
-  if(mode!=='solo'&&LEVELS[sel.lv].id==='lava'){$('br-mode').textContent='2-player duel · Avalanche fallback · slower pace · 5× duration';}
+  
   if(mode==='solo'&&(sel.lv===1||(LEVELS[sel.lv]&&LEVELS[sel.lv].id==='chaos'))){
     $('br-watch').innerHTML+='<br/><b>\uD83C\uDFC6 THE BAR \u2014 TINA:</b> Tina trades this same chart, doing almost nothing. Beat Tina and you\u2019ve learned the game. She does almost nothing \u2014 that\u2019s the hard part.';
   }
@@ -4141,6 +4164,7 @@ $('pred-b0').onclick=function(){answerPrompt(0);};
 $('pred-b1').onclick=function(){answerPrompt(1);};
 $('pred-b2').onclick=function(){answerPrompt(2);};
 $('p2-btn').onclick=p2Trade;
+$('jump-one').onclick=function(){jumpRider(G&&G.you);}; $('jump-two').onclick=function(){jumpRider(G&&G.p2);};
 $('g-switch').onclick=function(){if(!G)return; G.chart=G.chart==='line'?'candle':'line'; updateCaption(); drawChart();};
 /* CHAOS: the rotate hint is dismissible, once per session is plenty */
 var chaosHintDismissed=false;
