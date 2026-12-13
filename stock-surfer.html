@@ -2766,10 +2766,10 @@ function updateArcadeLives(){if(!G)return;var chip=$('arcade-stats');if(!chip)re
 }
 /* Hardware feedback is opt-out; camera permission is always browser-controlled.
    No camera frames are read, displayed, saved or transmitted. */
-var impactEnabled=true,impactTrack=null,impactRequest=null,impactTimer=null,impactGeneration=0,impactPulseId=0,impactTail=Promise.resolve(),impactDenied=false,impactLastStatus='',impactCameraId=null;
+var impactEnabled=true,impactTrack=null,impactRequest=null,impactTimer=null,impactGeneration=0,impactPulseId=0,impactTail=Promise.resolve(),impactDenied=false,impactLastStatus='',impactCameraId=null,impactPreview=null;
 try{impactEnabled=localStorage.getItem('gc-impact-effects')!=='off';}catch(e){}
 function impactStatus(msg){var b=$('impact-toggle'),p=$('impact-status');if(msg)impactLastStatus=msg;if(b){b.textContent='Impact effects: '+(impactEnabled?'ON':'OFF');b.setAttribute('aria-pressed',String(impactEnabled));}if(p)p.textContent=!impactEnabled?'Flashlight and vibration disabled.':msg||impactLastStatus||(impactTrack?'Flashlight ready.':'Vibration + flashlight on supported phones.');}
-function impactRelease(){impactGeneration++;impactPulseId++;if(impactTimer)clearTimeout(impactTimer);impactTimer=null;var t=impactTrack;impactTrack=null;if(t){try{t.stop();}catch(e){}}}
+function impactRelease(){impactGeneration++;impactPulseId++;if(impactTimer)clearTimeout(impactTimer);impactTimer=null;var t=impactTrack;impactTrack=null;if(impactPreview){impactPreview.pause();impactPreview.srcObject=null;impactPreview.remove();impactPreview=null;}if(t){try{t.stop();}catch(e){}}}
 async function impactPrepare(force){
  if(!impactEnabled||document.hidden)return null;if(impactTrack&&impactTrack.readyState==='live')return impactTrack;if(impactRequest)return impactRequest;
  if(impactDenied&&!force)return null;
@@ -2799,14 +2799,14 @@ async function impactPrepare(force){
  if(!t||!supportsTorch(t)){if(t)t.stop();impactDenied=true;impactStatus('No camera exposes flashlight control to Chrome ('+(typeof devices!=='undefined'?devices.filter(function(d){return d.kind==='videoinput';}).length:1)+' cameras detected).');return null;}
  if(gen!==impactGeneration||!impactEnabled||document.hidden){t.stop();return null;}
  impactCameraId=t.getSettings?t.getSettings().deviceId:null;
- impactTrack=t;t.onended=function(){if(impactTrack===t){impactTrack=null;impactStatus('Camera disconnected. Tap Test flashlight to reconnect.');}};
- impactDenied=false;impactStatus('Rear camera connected. Testing flashlight is available.');return t;
+ impactTrack=t;var preview=document.createElement('video');preview.muted=true;preview.autoplay=true;preview.playsInline=true;preview.setAttribute('playsinline','');preview.setAttribute('aria-hidden','true');preview.style.cssText='position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;bottom:0;left:0';document.body.appendChild(preview);impactPreview=preview;preview.srcObject=new MediaStream([t]);try{await preview.play();}catch(e){}if(gen!==impactGeneration||impactTrack!==t){t.stop();return null;}var photoModes=[];try{if(typeof ImageCapture==='function'){var pc=await new ImageCapture(t).getPhotoCapabilities();photoModes=pc.fillLightMode||[];}}catch(e){}t.onended=function(){if(impactTrack===t){impactTrack=null;impactStatus('Camera disconnected. Tap Test flashlight to reconnect.');}};
+ impactDenied=false;impactStatus('Rear camera active · photo flash '+(photoModes.includes('flash')?'supported':'not reported')+' · torch test ready.');return t;
  }catch(e){if(t)t.stop();impactDenied=true;impactStatus('Flashlight unavailable: '+(e.name||'camera error')+'. Check Chrome camera permission.');return null;}
  })().finally(function(){impactRequest=null;});
  return impactRequest;
 }
 async function setImpactTorch(t,on){
- try{await t.applyConstraints({torch:on,advanced:[{torch:on}]});var settings=t.getSettings?t.getSettings():{};if(typeof settings.torch==='boolean'&&settings.torch!==on)await t.applyConstraints({torch:{exact:on}});}
+ try{await t.applyConstraints({advanced:[{torch:on}]});var settings=t.getSettings?t.getSettings():{};if(typeof settings.torch==='boolean'&&settings.torch!==on)await t.applyConstraints({torch:{exact:on}});}
  catch(e){await t.applyConstraints({torch:{exact:on}});}
  var st=t.getSettings?t.getSettings():{};if(typeof st.torch==='boolean'&&st.torch!==on)throw Error('Camera did not switch flashlight');
 }
