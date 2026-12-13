@@ -982,7 +982,7 @@
       <button data-ch="line" class="sel">Line chart<span class="sub">start here</span></button>
       <button data-ch="candle">Candlesticks<span class="sub">read the fight</span></button>
     </div>
-    <button class="bigbtn" id="btn-brief">SEE THE BRIEFING &#8250;</button><button id="impact-toggle" class="minibtn" type="button" aria-pressed="true">Impact effects: ON</button><small id="impact-status" style="display:block;color:var(--muted);font-size:11px;margin:4px 0">Vibration + flashlight on supported phones.</small>
+    <button class="bigbtn" id="btn-brief">SEE THE BRIEFING &#8250;</button><button id="impact-toggle" class="minibtn" type="button" aria-pressed="true">Impact effects: ON</button><button id="impact-test" class="minibtn" type="button">Test flashlight</button><small id="impact-status" style="display:block;color:var(--muted);font-size:11px;margin:4px 0">Vibration + flashlight on supported phones.</small>
     <div class="p2btn" id="p2-btn-row">
       <button class="p2half left" id="btn-duel"><span class="p2t">&#128101; 2P &mdash; SAME PHONE</span><span class="p2s">one phone, side by side</span></button>
       <button class="p2half right" id="btn-2p-live"><span class="p2t">&#128241; 2P &mdash; TWO PHONES</span><span class="p2s">two phones, host runs it</span></button>
@@ -2766,27 +2766,46 @@ function updateArcadeLives(){if(!G)return;var chip=$('arcade-stats');if(!chip)re
 }
 /* Hardware feedback is opt-out; camera permission is always browser-controlled.
    No camera frames are read, displayed, saved or transmitted. */
-var impactEnabled=true,impactTrack=null,impactRequest=null,impactTimer=null,impactGeneration=0,impactPulseId=0,impactTail=Promise.resolve(),impactDenied=false;
+var impactEnabled=true,impactTrack=null,impactRequest=null,impactTimer=null,impactGeneration=0,impactPulseId=0,impactTail=Promise.resolve(),impactDenied=false,impactLastStatus='';
 try{impactEnabled=localStorage.getItem('gc-impact-effects')!=='off';}catch(e){}
-function impactStatus(msg){var b=$('impact-toggle'),p=$('impact-status');if(b){b.textContent='Impact effects: '+(impactEnabled?'ON':'OFF');b.setAttribute('aria-pressed',String(impactEnabled));}if(p)p.textContent=msg||(!impactEnabled?'Flashlight and vibration disabled.':impactTrack?'Flashlight ready · vibration enabled.':'Vibration + flashlight on supported phones.');}
+function impactStatus(msg){var b=$('impact-toggle'),p=$('impact-status');if(msg)impactLastStatus=msg;if(b){b.textContent='Impact effects: '+(impactEnabled?'ON':'OFF');b.setAttribute('aria-pressed',String(impactEnabled));}if(p)p.textContent=!impactEnabled?'Flashlight and vibration disabled.':msg||impactLastStatus||(impactTrack?'Flashlight ready.':'Vibration + flashlight on supported phones.');}
 function impactRelease(){impactGeneration++;impactPulseId++;if(impactTimer)clearTimeout(impactTimer);impactTimer=null;var t=impactTrack;impactTrack=null;if(t){try{t.stop();}catch(e){}}}
-function impactPrepare(){
- if(!impactEnabled||impactTrack||impactRequest||impactDenied||document.hidden)return;
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.matchMedia('(pointer: coarse)').matches)return;
+async function impactPrepare(force){
+ if(!impactEnabled||document.hidden)return null;if(impactTrack&&impactTrack.readyState==='live')return impactTrack;if(impactRequest)return impactRequest;
+ if(impactDenied&&!force)return null;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){impactStatus('Camera access unsupported in this browser.');return null;}
+ if(!force&&!window.matchMedia('(pointer: coarse)').matches)return null;
  var gen=impactGeneration;
- impactRequest=navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:320},height:{ideal:240},frameRate:{ideal:5}},audio:false}).then(function(stream){
- var t=stream.getVideoTracks()[0];stream.getTracks().forEach(function(x){if(x!==t)x.stop();});
- if(!t)return;if(gen!==impactGeneration||!impactEnabled||document.hidden){t.stop();return;}
- var caps=t.getCapabilities?t.getCapabilities():{};if(!caps.torch){t.stop();impactDenied=true;impactStatus('Flashlight unavailable · vibration and game visuals still enabled.');return;}
- impactTrack=t;t.onended=function(){if(impactTrack===t){impactTrack=null;impactStatus();}};impactStatus();
- }).catch(function(){impactDenied=true;impactStatus('Flashlight permission unavailable · game visuals still enabled.');}).finally(function(){impactRequest=null;});
+ impactStatus('Connecting to rear camera… allow camera access if asked.');
+ impactRequest=(async function(){
+ var stream=null,t=null;
+ try{
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'environment'}},audio:false});}
+ catch(e){if(e.name==='NotAllowedError'||e.name==='SecurityError')throw e;stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});}
+ t=stream.getVideoTracks()[0];stream.getTracks().forEach(function(x){if(x!==t)x.stop();});
+ if(!t)return null;if(gen!==impactGeneration||!impactEnabled||document.hidden){t.stop();return null;}
+ var caps=t.getCapabilities?t.getCapabilities():{};
+ if(caps.torch===false){t.stop();impactDenied=true;impactStatus('Selected camera reports no flashlight support.');return null;}
+ impactTrack=t;t.onended=function(){if(impactTrack===t){impactTrack=null;impactStatus('Camera disconnected. Tap Test flashlight to reconnect.');}};
+ impactDenied=false;impactStatus('Rear camera connected. Testing flashlight is available.');return t;
+ }catch(e){if(t)t.stop();impactDenied=true;impactStatus('Flashlight unavailable: '+(e.name||'camera error')+'. Check Chrome camera permission.');return null;}
+ })().finally(function(){impactRequest=null;});
+ return impactRequest;
 }
-function impactHardware(fatal){
- if(!impactEnabled)return;
+async function setImpactTorch(t,on){
+ try{await t.applyConstraints({advanced:[{torch:on}]});var settings=t.getSettings?t.getSettings():{};if(typeof settings.torch==='boolean'&&settings.torch!==on)await t.applyConstraints({torch:{exact:on}});}
+ catch(e){await t.applyConstraints({torch:{exact:on}});}
+ var st=t.getSettings?t.getSettings():{};if(typeof st.torch==='boolean'&&st.torch!==on)throw Error('Camera did not switch flashlight');
+}
+function impactHardware(fatal,test){
+ if(!impactEnabled)return Promise.resolve(false);
  try{if(typeof navigator.vibrate==='function')navigator.vibrate(fatal?[180,70,250]:[120,45,80]);}catch(e){}
- var t=impactTrack;if(!t||t.readyState!=='live'||document.hidden)return;
+ var t=impactTrack;if(!t||t.readyState!=='live'||document.hidden)return Promise.resolve(false);
  var id=++impactPulseId;if(impactTimer)clearTimeout(impactTimer);
- impactTail=impactTail.catch(function(){}).then(function(){if(id!==impactPulseId||impactTrack!==t||!impactEnabled)return;return t.applyConstraints({advanced:[{torch:true}]}).then(function(){if(id!==impactPulseId||impactTrack!==t)return;impactTimer=setTimeout(function(){impactTail=impactTail.catch(function(){}).then(function(){if(impactTrack===t&&id===impactPulseId)return t.applyConstraints({advanced:[{torch:false}]});}).catch(function(){impactRelease();});},fatal?220:120);});}).catch(function(){impactRelease();});
+ impactTail=impactTail.catch(function(){}).then(async function(){if(id!==impactPulseId||impactTrack!==t||!impactEnabled)return false;await setImpactTorch(t,true);if(id!==impactPulseId||impactTrack!==t)return false;
+ impactStatus(test?'Test pulse sent to flashlight.':'Flashlight pulse sent.');
+ impactTimer=setTimeout(function(){impactTail=impactTail.catch(function(){}).then(function(){if(impactTrack===t&&id===impactPulseId)return setImpactTorch(t,false);}).catch(function(){impactRelease();impactStatus('Flashlight disconnected for safety.');});},test?850:fatal?450:300);return true;
+ }).catch(function(e){impactRelease();impactStatus('Flashlight command failed: '+e.message);return false;});return impactTail;
 }
 function impactVisual(fatal){var cv=$('chart');if(!cv)return;cv.classList.remove('impact-glow','impact-fatal');void cv.offsetWidth;cv.classList.add(fatal?'impact-fatal':'impact-glow');setTimeout(function(){cv.classList.remove('impact-glow','impact-fatal');},500);}
 function arcadeHit(t,lives,remote){
@@ -4345,6 +4364,7 @@ $('btn-2p-live').onclick=function(){
 };
 $('btn-back').onclick=function(){show('scr-pick'); renderPick();};
 $('impact-toggle').onclick=function(){impactEnabled=!impactEnabled;try{localStorage.setItem('gc-impact-effects',impactEnabled?'on':'off');}catch(e){}if(!impactEnabled){impactRelease();try{if(navigator.vibrate)navigator.vibrate(0);}catch(e){}}else impactDenied=false;impactStatus();};
+$('impact-test').onclick=async function(){if(!impactEnabled){impactStatus('Turn impact effects ON first.');return;}impactDenied=false;var t=await impactPrepare(true);if(t)await impactHardware(false,true);};
 impactStatus();
 document.addEventListener('visibilitychange',function(){if(document.hidden)impactRelease();});
 window.addEventListener('pagehide',impactRelease);
