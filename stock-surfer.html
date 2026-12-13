@@ -2656,7 +2656,7 @@ function placeRiderOn(el,vehId,vehKey,t,x,y,deg){
   el.classList.remove('hidden');
   el.style.left=(ox+x)+'px';
   el.style.top=(oy+y)+'px';
-  el.style.transform='translate(-50%,-88%) rotate('+deg.toFixed(1)+'deg)';
+  if(isShortTrader(t)){var h=el.offsetHeight||50; var limit=Math.max(12,(cv.clientHeight||230)-h-10);el.style.top=(oy+clamp(y+3,8,limit))+'px';el.style.transformOrigin='50% 88%';el.style.transform='translate(-50%,-88%) rotate('+deg.toFixed(1)+'deg) scaleY(-1)';}else{el.style.transformOrigin='50% 88%';el.style.transform='translate(-50%,-88%) rotate('+deg.toFixed(1)+'deg)';}
 }
 function placeRider(x,y,deg){ placeRiderOn($('rider'),'rider-veh','riderVeh',G?G.you:null,x,y,deg); }
 function placeRider2(x,y,deg){ placeRiderOn($('rider2'),'rider2-veh','riderVeh2',otherTrader(),x,y,deg); }
@@ -2695,9 +2695,9 @@ function drawOneRide(ctx,t,other,ptFn){
   var rt=riderTickFor(t);
   if(rt===null){ if(other)hideRider2(); else hideRider(); return; }
   var pt=ptFn(rt,t);
-  if(pt&&t.jumpUntil>G.tick)pt.y-=Math.sin(Math.PI*clamp(1-(t.jumpUntil-G.tick)/t.jumpSpan,0,1))*30;
+  if(pt&&t.jumpUntil>G.tick)pt.y+=(isShortTrader(t)?1:-1)*Math.sin(Math.PI*clamp(1-(t.jumpUntil-G.tick)/t.jumpSpan,0,1))*30;
   if(!pt){ if(other)hideRider2(); else hideRider(); return; }
-  drawBuyFlag(ctx,pt.x,pt.y,isShortTrader(t)?'SHORT':'BUY',other?'#ff6b5e':'#f5c542');
+  if(isShortTrader(t)){var gain=(t.shortPrice-G.price)*t.shortShares; ctx.save();ctx.font='800 10px sans-serif';ctx.textAlign='center';ctx.fillStyle=gain>=0?'#ffe08a':'#ff9a91';ctx.fillText('SHORT '+(gain>=0?'+':'')+money(gain),pt.x,Math.min(ctx.canvas.height/(window.devicePixelRatio||1)-8,pt.y+68));ctx.restore();}else drawBuyFlag(ctx,pt.x,pt.y,'BUY','#f5c542');
   if(other)placeRider2(pt.x,pt.y,pt.deg); else placeRider(pt.x,pt.y,pt.deg);
 }
 /* the Bear's faint mirrored line: the price path reflected at his entry price.
@@ -3169,7 +3169,7 @@ function drawChart(){
     if(data.length<2){if(!G.ride)hideRider(); return;}
     for(i=0;i<data.length;i++){if(data[i]<mn)mn=data[i]; if(data[i]>mx)mx=data[i];}
     if(mx-mn<1){mx+=0.5; mn-=0.5;}
-    var bear=bearRiderTrader(); if(bear){var rt=riderTickFor(bear),bv=riderValue(bear,rt);if(bv!==null){mn=Math.min(mn,bv);mx=Math.max(mx,bv);}} var mid=G.price,rad=Math.max(mid-mn,mx-mid,0.5)*1.23; mn=mid-rad; mx=mid+rad;
+    var mid=G.price,rad=Math.max(mid-mn,mx-mid,0.5)*(G.duelMode?1.65:1.23); mn=mid-rad; mx=mid+rad;
     var X=function(idx){return pad+idx*(W*.65-2*pad)/Math.max(1,data.length-1);};
     var startTick=G.prices.length-data.length;
     var Y=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
@@ -3226,12 +3226,12 @@ function drawChart(){
          reflected at his entry price */
       var invPts=[];
       for(var ii2=0;ii2<data.length;ii2++){var btk2=startTick+ii2; var bv2=riderValue(bearRiderTrader(),btk2); if(bv2!==null)invPts.push({tick:btk2,x:X(ii2),y:Y(bv2)});}
-      drawInverseLine(ctx,invPts);
+      /* Both riders now share the real market slope. */
       var ptLine=function(tk,t){
         var idx=tk-startTick; if(idx<0||idx>=data.length)return null;
-        var v=riderValue(t,tk); if(v===null)return null;
+        var v=G.prices[tk]; if(v===undefined)return null;
         var aI=Math.max(0,idx-3), bI=Math.min(data.length-1,idx+3);
-        var va=riderValue(t,startTick+aI), vb=riderValue(t,startTick+bI);
+        var va=G.prices[startTick+aI], vb=G.prices[startTick+bI];
         var dg=Math.atan2(Y(vb)-Y(va),X(bI)-X(aI))*180/Math.PI;
         return {x:X(idx),y:Y(v),deg:Math.max(-46,Math.min(46,dg))};
       };
@@ -3246,7 +3246,7 @@ function drawChart(){
     if(show.length===0){if(!G.ride)hideRider(); return;}
     show.forEach(function(c){if(c.l<mn)mn=c.l; if(c.h>mx)mx=c.h;});
     if(mx-mn<1){mx+=0.5; mn-=0.5;}
-    var bear=bearRiderTrader(); if(bear){var rt=riderTickFor(bear),bv=riderValue(bear,rt);if(bv!==null){mn=Math.min(mn,bv);mx=Math.max(mx,bv);}} var mid=G.price,rad=Math.max(mid-mn,mx-mid,0.5)*1.23; mn=mid-rad; mx=mid+rad;
+    var mid=G.price,rad=Math.max(mid-mn,mx-mid,0.5)*(G.duelMode?1.65:1.23); mn=mid-rad; mx=mid+rad;
     var Y2=function(v){return top+(mx-v)/(mx-mn)*(bot-top);};
     drawZoneBands(ctx,W,top,bot);
     var cw=(W*.65-2*pad)/Math.max(1,show.length);
@@ -3274,13 +3274,13 @@ function drawChart(){
       /* the Bear's mirrored thread through the closes, dashed and quiet */
       var invPtsC=[];
       show.forEach(function(c,idx){var gtk=(all.length-show.length+idx)*6; var bvC=riderValue(bearRiderTrader(),Math.min(gtk,G.prices.length-1)); if(bvC!==null)invPtsC.push({tick:gtk,x:pad+idx*cw+cw/2,y:Y2(bvC)});});
-      drawInverseLine(ctx,invPtsC);
+      /* Both riders now share the real market slope. */
       var ptCandle=function(tk,t){
-        var ci2=Math.floor(tk/6)-(all.length-show.length); if(ci2<0||ci2>=show.length)return null;
-        var v=riderValue(t,tk); if(v===null)return null;
+        var ci2=Math.min(all.length-1,Math.floor(Math.max(0,tk-1)/(G.real?5:6)))-(all.length-show.length); if(ci2<0||ci2>=show.length)return null;
+        var v=G.prices[tk]; if(v===undefined)return null;
         var pa=Math.max(0,tk-12), pb=Math.min(G.prices.length-1,tk+12);
-        var va=riderValue(t,pa), vb=riderValue(t,pb);
-        var dg=Math.atan2(Y2(vb)-Y2(va),(pb-pa)/6*cw)*180/Math.PI;
+        var va=G.prices[pa], vb=G.prices[pb];
+        var dg=Math.atan2(Y2(vb)-Y2(va),(pb-pa)/(G.real?5:6)*cw)*180/Math.PI;
         return {x:pad+ci2*cw+cw/2,y:Y2(v),deg:Math.max(-46,Math.min(46,dg))};
       };
       drawOneRide(ctx,G.you,false,ptCandle);
