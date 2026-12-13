@@ -1101,12 +1101,12 @@
     <div id="rider" class="hidden"><div class="rider-bob"><div class="rider-face" id="rider-face"></div><div class="rider-veh" id="rider-veh"></div></div></div>
     <div id="rider2" class="hidden"><div class="rider-bob"><div class="rider-face" id="rider2-face"></div><div class="rider-veh" id="rider2-veh"></div></div></div>
     <div id="g-slidecap"></div>
-    <div id="lava-meter" class="hidden"><div id="lava-face"></div><div class="lava-readout"><div id="lava-status">COOL</div><div class="lava-track"><div id="lava-heat"></div></div><div id="lava-seconds"></div></div></div><div id="lava-crash" class="hidden"><div id="lava-crash-face"></div><strong>BURNED OUT!</strong><span>$0 — your ride overheated.</span></div>
+    <div id="lava-meter" class="hidden"><div id="lava-face"></div><div class="lava-readout"><div id="lava-status">COOL</div><div class="lava-track"><div id="lava-heat"></div></div><div id="lava-seconds"></div></div></div><div id="lava-crash" class="hidden"><div id="lava-crash-face"></div><strong id="crash-title">GAME OVER</strong><span id="crash-detail">All three lives lost.</span></div>
     <div id="g-rotate-hint"><span>&#128260; Chaos Mode loves it sideways &mdash; turn your phone for the full mountain.</span><button id="g-rotate-x" aria-label="Dismiss">&times;</button></div>
   </section>
 
   <section id="scr-end" class="hidden">
-    <p class="endbig" id="e-title"></p>
+    <p class="endbig" id="e-title"></p><div id="end-dead-face" class="hidden" style="width:112px;margin:0 auto 12px"></div>
     <div class="endfaces" id="e-faces" style="display:none">
       <div class="endface"><span class="crown" id="crown-bull">&#128081;</span><div class="avatar big" id="av-bull-end"></div><div class="aname" id="name-bull-end">THE BULL</div></div>
       <div class="endface"><span class="crown" id="crown-short">&#128081;</span><div class="avatar big" id="av-short-end"></div><div class="aname" id="name-short-end">THE SHORT</div></div>
@@ -1900,7 +1900,7 @@ function startRun(mode){
      the same-phone duel gets its own left/right split class. Portrait is untouched. */
   $('scr-game').classList.toggle('rail',mode==='solo'||mode==='live');
   $('scr-game').classList.toggle('samephone',mode==='duel');
-  setupRider(rideOn); $('rider').classList.remove('arcade-damaged');$('rider2').classList.remove('arcade-damaged');$('arcade-stats').dataset.key=''; $('jump-one').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP';$('jump-two').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP'; updateArcadeLives(); hidePred(); updateCaption(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
+  setupRider(rideOn); $('end-dead-face').classList.add('hidden'); $('rider').classList.remove('arcade-damaged');$('rider2').classList.remove('arcade-damaged');$('arcade-stats').dataset.key=''; $('jump-one').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP';$('jump-two').textContent=isLava?'↑ JUMP / COOL':'↑ JUMP'; updateArcadeLives(); hidePred(); updateCaption(); $('jump-one').classList.toggle('hidden',!rideOn||mode==='spectate'); $('jump-two').classList.toggle('hidden',!rideOn||mode!=='duel');
   var cfl=$('g-cardflip'); if(cfl){cfl.classList.remove('show'); cfl.classList.remove('flip');}
   var rh=$('g-rotate-hint'); if(rh)rh.classList.toggle('showhint',isChaos&&!chaosHintDismissed);
   $('p2panel').classList.toggle('hidden',mode!=='duel');
@@ -2808,6 +2808,11 @@ function impactHardware(fatal,test){
  }).catch(function(e){impactRelease();impactStatus('Flashlight command failed: '+e.message);return false;});return impactTail;
 }
 function impactVisual(fatal){var cv=$('chart');if(!cv)return;cv.classList.remove('impact-glow','impact-fatal');void cv.offsetWidth;cv.classList.add(fatal?'impact-fatal':'impact-glow');setTimeout(function(){cv.classList.remove('impact-glow','impact-fatal');},500);}
+function deadFace(t){
+ var short=isShortTrader(t),color=short?'#d53b51':'#e9b73c',dark=short?'#751d35':'#263c58';
+ return '<svg viewBox="0 0 100 100" style="width:100%;display:block"><circle cx="50" cy="50" r="46" fill="#192435" stroke="'+color+'" stroke-width="3"/><path d="M21 90Q25 72 50 72Q75 72 79 90" fill="'+dark+'" stroke="'+color+'" stroke-width="4"/><path d="M27 31Q50 11 73 31L74 55Q69 77 50 79Q31 77 26 55Z" fill="#99928b" stroke="#514b49" stroke-width="2"/>'+(short?'<path d="M22 34Q18 10 50 10Q80 10 79 33L92 39H69L63 31Q42 26 22 34Z" fill="'+color+'" stroke="'+dark+'" stroke-width="3"/>':'<path d="M22 34L17 18L34 23L30 8L48 18L60 5L63 18L80 12L74 34Q47 23 22 34Z" fill="'+color+'" stroke="#9b7323" stroke-width="2"/><path d="M28 25H72" stroke="'+dark+'" stroke-width="8"/>')+'<g stroke="#27252b" stroke-width="4" stroke-linecap="round"><path d="M32 43l12 12m0-12L32 55M56 43l12 12m0-12L56 55"/><path d="M39 67Q50 60 61 67" fill="none"/></g><circle cx="29" cy="62" r="4" fill="#56504e"/><circle cx="69" cy="66" r="5" fill="#56504e"/></svg>';
+}
+function showDeadFace(t,burned){var name=G.duelMode?(isShortTrader(t)?'BEAR':'BULL'):'';$('lava-crash-face').innerHTML=deadFace(t);$('crash-title').textContent=(name?name+' — ':'')+(burned?'BURNED OUT!':'GAME OVER');$('crash-detail').textContent=burned?'Your ride overheated.':'All three hearts lost.';$('lava-crash').classList.remove('hidden');}
 function arcadeHit(t,lives,remote){
  if(!t||t.arcadeDead)return;var left=clamp(lives===undefined?t.arcadeLives-1:lives,0,3);if(left>=t.arcadeLives)return;
  t.arcadeLives=left;t.arcadeHits=3-left;t.arcadeStreak=0;t.hazardHitStart=G.tick;t.hazardHitUntil=G.tick+Math.ceil(750/G.lv.tickMs);
@@ -2817,7 +2822,7 @@ function arcadeHit(t,lives,remote){
  if(G.lava)t.lavaHitPending=true;
  impactVisual(left===0);if(!remote&&(t===G.you||G.mode==='duel'))impactHardware(left===0);
  var hitEl=$(t===G.you?'rider':'rider2');if(hitEl){hitEl.classList.remove('arcade-damaged');void hitEl.offsetWidth;hitEl.classList.add('arcade-damaged');var hitGame=G;setTimeout(function(){if(G===hitGame)hitEl.classList.remove('arcade-damaged');},750);}
- if(left===0){t.arcadeDead=true;t.cash=0;t.shares=0;t.shortShares=0;t.shortStake=0;t.holdStart=-1;t.hazardPoint=null;if(t===G.you)hideRider();else hideRider2();if(G.arcadeEndAt===null)G.arcadeEndAt=G.tick+Math.ceil(1700/G.lv.tickMs);}
+ if(left===0){showDeadFace(t,false);t.arcadeDead=true;t.cash=0;t.shares=0;t.shortShares=0;t.shortStake=0;t.holdStart=-1;t.hazardPoint=null;if(t===G.you)hideRider();else hideRider2();if(G.arcadeEndAt===null)G.arcadeEndAt=G.tick+Math.ceil(1700/G.lv.tickMs);}
  if(t===G.you)flagFeed(left?'HIT! '+left+' lives left':'GAME OVER — all three lives lost!');
  if(!remote&&G.mode==='live'&&t===G.you&&LIVE&&LIVE.conn){var m={t:'arcadehit',lives:left,who:isShortTrader(t)?'short':'bull'};try{LIVE.conn.send(m);if(LIVE.isHost)liveToWatchers(m);}catch(e){}}
  updateArcadeLives();
@@ -3163,7 +3168,7 @@ function duelLavaThink(){
  if(G.lavaWarn&&G.tick>=G.lavaWarn){G.lavaWarn=0;G.lavaEruptions++;eruption=true;G.lavaBlast=G.tick+Math.ceil(2000/G.lv.tickMs);G.lavaNext=G.tick+Math.ceil((9+G.duelHeatRand()*5)*1000/G.lv.tickMs);$('g-news').textContent='🌋 ERUPTION — invested riders take heat damage!';}
  var seats=[G.you,otherTrader()];
  seats.forEach(function(t){if(!t||t.heatBurned)return;var active=t.shares>0||t.shortShares>0;t.heat=lavaHeatStep(t.heat||0,active,lavaAirborne(t,G.tick),dt,v.seconds,eruption,t.lavaHitPending);t.lavaHitPending=false;
- if(t.heat>=100){t.heatBurned=true;t.cash=0;t.shares=0;t.shortShares=0;t.shortStake=0;t.shortPrice=0;t.holdStart=-1;riderExitHop(t);}});
+ if(t.heat>=100){showDeadFace(t,true);t.heatBurned=true;t.cash=0;t.shares=0;t.shortShares=0;t.shortStake=0;t.shortPrice=0;t.holdStart=-1;riderExitHop(t);}});
  $('scr-game').classList.toggle('lava-erupt',G.lavaBlast>G.tick);
  var a=G.you,b=otherTrader(),hot=a.heat||0,mood=a.heatBurned?'burn':G.lavaWarn||hot>=75?'panic':hot>=40?'warm':'cool';
  $('lava-status').textContent=(G.lavaWarn?'ERUPTION WARNING · ':'')+(isShortTrader(a)?'SHORT':'BULL')+' '+Math.round(hot)+'%'+(a.heatBurned?' OUT':lavaAirborne(a,G.tick)?' · AIR COOLING':' · JUMP TO COOL');
@@ -3182,7 +3187,7 @@ function lavaThink(){
  $('lava-status').textContent=(G.lavaWarn?'ERUPTION WARNING':hot>=75?'CRITICAL HEAT':inStock?(lavaAirborne(G.you,G.tick)?'AIR COOLING':'RIDING · JUMP TO COOL'):'COOLING IN CASH')+' · '+Math.round(hot)+'%';
  $('lava-seconds').textContent=v.name+' · '+Math.max(0,(100-hot)*v.seconds/100).toFixed(1)+'s heat reserve';
  if(G.lavaFace!==mood){G.lavaFace=mood;$('lava-face').innerHTML=lavaFace(mood);$('rider-face').innerHTML=lavaFace(mood);}
- if(hot>=100){G.lavaBurned=true;G.you.cash=0;G.you.shares=0;G.you.holdStart=-1;$('lava-crash-face').innerHTML=lavaFace('burn');$('lava-crash').classList.remove('hidden');}
+ if(hot>=100){G.lavaBurned=true;G.you.cash=0;G.you.shares=0;G.you.holdStart=-1;showDeadFace(G.you,true);}
 }
 function drawLavaBackdrop(ctx,W,H){
  var t=smoothTick(), g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#230d20');g.addColorStop(.5,'#541c1a');g.addColorStop(1,'#ff4b0d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
@@ -3625,7 +3630,7 @@ function gemLine(res){
 }
 function endRun(){
   if(!G||G.endDone)return; /* the harness (and a stray timer) can re-fire the final tick; the end screen -- and gem awards -- must happen exactly once */
-  G.endDone=true;impactRelease();
+  G.endDone=true;impactRelease();var fallen=[G.you,G.duelMode?otherTrader():null].filter(function(t){return t&&(t.arcadeDead||t.heatBurned||(t===G.you&&G.lavaBurned));});var df=$('end-dead-face');df.innerHTML=fallen.map(deadFace).join('');df.classList.toggle('hidden',!fallen.length);
   var pz0=$('g-paused'); if(pz0)pz0.classList.remove('show');
   var rm0=$('e-rematch'); if(rm0)rm0.style.display=(G.mode==='live'&&typeof LIVE!=='undefined'&&LIVE&&LIVE.isHost)?'block':'none'; /* rematch belongs to the host alone */
   unlockLandscape(); /* the run is over: hand the screen back */
