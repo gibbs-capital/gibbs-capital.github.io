@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0d1b2e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Gibbs Capital" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <title>Cartoon Course — Gibbs Capital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --radius-tile: 18px;
+        --bg: #081426;
+        --bg-deep: #050d1a;
+        --header-bg: #0a1a30;
+        --tile: #12283f;
+        --tile-hover: #17334f;
+        --tile-border: rgba(216, 178, 74, 0.38);
+        --icon-box: #0a1a30;
+        --icon-stroke: #e3bc4f;
+        --gold: #d8b24a;
+        --gold-bright: #f0cd63;
+        --text: #f3f6fa;
+        --muted: #a7bcd4;
+        --rule: #d8b24a;
+        color-scheme: dark;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Libre Franklin", "Franklin Gothic Medium", "Segoe UI", system-ui, sans-serif;
+        background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+        background-attachment: fixed;
+        color: var(--text);
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap { max-width: 880px; margin: 0 auto; padding: 20px 18px 40px; }
+
+      .brand {
+        background: var(--header-bg);
+        border: 1px solid var(--tile-border);
+        border-radius: var(--radius-tile);
+        padding: 26px 22px 22px;
+        text-align: center;
+      }
+      .monogram {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 58px; height: 58px;
+        border-radius: 12px;
+        margin-bottom: 14px;
+      }
+      .monogram img { width: 100%; height: 100%; display: block; }
+      .brand-name {
+        margin: 0; font-size: clamp(30px, 6.5vw, 46px); font-weight: 900;
+        letter-spacing: 0.14em; color: var(--gold-bright); line-height: 1.05;
+      }
+      .brand-rule { width: 120px; height: 3px; background: var(--rule); margin: 14px auto 12px; border-radius: 2px; }
+      .brand-sub {
+        margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.06em;
+        color: var(--muted); text-transform: uppercase;
+      }
+
+      .course-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .course-btn {
+        flex: 1 1 150px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 52px; padding: 12px 14px;
+        background: var(--tile); border: 1px solid var(--tile-border);
+        border-radius: 14px; color: var(--text); text-decoration: none;
+        font-size: 16px; font-weight: 800; letter-spacing: 0.01em; text-align: center;
+        transition: background 140ms ease, transform 140ms ease;
+      }
+      .course-btn:hover { background: var(--tile-hover); }
+      .course-btn:active { transform: scale(0.985); }
+      .course-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .course-btn.current { background: var(--gold); border-color: var(--gold); color: #0a1a30; }
+      .course-btn.current:hover { background: var(--gold-bright); }
+
+      .section-title {
+        margin: 34px 0 4px; font-size: clamp(22px, 4.5vw, 30px); font-weight: 900;
+        letter-spacing: 0.02em; color: var(--gold-bright);
+      }
+      .section-sub { margin: 0 0 16px; font-size: 15px; color: var(--muted); line-height: 1.45; }
+
+      .episodes { display: grid; grid-template-columns: 1fr; gap: 16px; }
+      @media (min-width: 760px) { .episodes { grid-template-columns: 1fr 1fr; } }
+      .ep {
+        background: var(--tile); border: 1px solid var(--tile-border);
+        border-radius: var(--radius-tile); padding: 14px; overflow: hidden;
+      }
+      .ep video { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 12px; background: #000; }
+      .ep-head { display: flex; align-items: baseline; gap: 10px; margin: 12px 2px 4px; }
+      .ep-num {
+        flex: 0 0 auto; font-size: 12px; font-weight: 800; letter-spacing: 0.09em;
+        text-transform: uppercase; color: var(--gold-bright);
+      }
+      .ep-title { font-size: 17px; font-weight: 800; line-height: 1.25; }
+      .ep-lesson { margin: 0 2px 2px; font-size: 14px; color: var(--muted); line-height: 1.4; }
+
+      .movie {
+        margin-top: 40px; background: var(--header-bg);
+        border: 2px solid var(--gold); border-radius: var(--radius-tile);
+        padding: 18px;
+      }
+      .movie video { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 12px; background: #000; }
+      .movie-now { margin: 14px 2px 2px; font-size: 18px; font-weight: 800; line-height: 1.3; }
+      .movie-now .of { color: var(--gold-bright); }
+      .movie-bar { height: 10px; margin: 12px 2px 4px; border-radius: 6px; background: rgba(216, 178, 74, 0.18); overflow: hidden; }
+      .movie-bar-fill { height: 100%; width: 0%; background: var(--gold); border-radius: 6px; transition: width 300ms linear; }
+      .movie-time { margin: 0 2px; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; }
+      .movie-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .movie-btn {
+        flex: 1 1 120px; min-height: 52px; padding: 12px 14px;
+        background: var(--tile); border: 1px solid var(--tile-border); border-radius: 14px;
+        color: var(--text); font-family: inherit; font-size: 16px; font-weight: 800;
+        cursor: pointer; transition: background 140ms ease, transform 140ms ease;
+      }
+      .movie-btn:hover { background: var(--tile-hover); }
+      .movie-btn:active { transform: scale(0.985); }
+      .movie-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .movie-btn.play { background: var(--gold); border-color: var(--gold); color: #0a1a30; }
+      .movie-btn.play:hover { background: var(--gold-bright); }
+      .movie-chapters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .chapter {
+        min-height: 40px; padding: 8px 12px;
+        background: transparent; border: 1px solid var(--tile-border); border-radius: 999px;
+        color: var(--muted); font-family: inherit; font-size: 13.5px; font-weight: 700;
+        cursor: pointer;
+      }
+      .chapter:hover { color: var(--text); border-color: var(--gold); }
+      .chapter:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .chapter.on { background: var(--gold); border-color: var(--gold); color: #0a1a30; }
+
+      .foot { margin-top: 26px; font-size: 13px; color: var(--muted); line-height: 1.5; text-align: center; }
+      .foot a { color: var(--gold-bright); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .course-btn, .movie-btn { transition: none; }
+        .course-btn:active, .movie-btn:active { transform: none; }
+        .movie-bar-fill { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="brand">
+        <div class="monogram" aria-hidden="true"><img src="icon.svg" alt="" /></div>
+        <h1 class="brand-name">GIBBS CAPITAL</h1>
+        <div class="brand-rule" aria-hidden="true"></div>
+        <p class="brand-sub">The Cartoon Course</p>
+      </header>
+
+      <nav class="course-nav" aria-label="Courses">
+        <a class="course-btn" href="index.html">&#8962;&ensp;Gibbs Capital Hub</a>
+        <a class="course-btn" href="course.html">The Investing Course</a>
+        <a class="course-btn current" href="cartoon-course.html" aria-current="page">Cartoon Course</a>
+      </nav>
+
+      <h2 class="section-title">Cartoon Course — Episodes</h2>
+      <p class="section-sub">Warren, Carrey &amp; the farm. Ten short cartoon lessons about money and business — watch them one at a time here, or play the whole series as one movie at the bottom of the page.</p>
+
+      <div class="episodes" id="episodes"></div>
+
+      <section class="movie" aria-label="The Cartoon Movie">
+        <h2 class="section-title" style="margin-top:0;">The Cartoon Movie</h2>
+        <p class="section-sub">All ten episodes, back-to-back, like one full movie — about 21 minutes. Press play and it rolls straight through the whole series.</p>
+        <video id="movieVideo" controls preload="metadata" playsinline></video>
+        <p class="movie-now" id="movieNow">Episode 1 of 10</p>
+        <div class="movie-bar" aria-hidden="true"><div class="movie-bar-fill" id="movieFill"></div></div>
+        <p class="movie-time" id="movieTime">0:00 of about 21:05 total</p>
+        <div class="movie-controls">
+          <button class="movie-btn play" id="moviePlay" type="button">&#9654; Play the Movie</button>
+          <button class="movie-btn" id="moviePrev" type="button">&#9198; Prev Episode</button>
+          <button class="movie-btn" id="movieNext" type="button">Next Episode &#9197;</button>
+        </div>
+        <div class="movie-chapters" id="movieChapters" aria-label="Movie chapters"></div>
+      </section>
+
+      <p class="foot">The numbers live in the sheet. The videos explain the why behind them.<br />
+      <a href="https://gibbs-capital.github.io/gibbs-capital-cartoon/">Earlier cartoon lessons (archive)</a></p>
+    </main>
+
+    <script>
+      (function () {
+        /* Video host base. All episode URLs are BASE + path. If in-browser playback
+           is ever blocked by the raw host's octet-stream type, upload the same files
+           into this hub repo under videos/ (same folder names) and change BASE to "videos/". */
+        var BASE = "https://raw.githubusercontent.com/gibbs-capital/gibbs-capital-lessons/main/";
+        var EPISODES = [
+          { n: 1,  title: "The Invisible Jar",                  lesson: "Save first \u2014 money you don't see is money that keeps working for you.", dur: 104.6, src: BASE + "episodes/ep01-invisible-jar/ep01-the-invisible-jar-FULL-v7.mp4" },
+          { n: 2,  title: "Seven Keys",                         lesson: "Seven gates every good business has to pass before it earns a place on the farm.", dur: 164.7, src: BASE + "episodes/ep02-seven-keys/ep02-seven-keys-FULL-v2.mp4" },
+          { n: 3,  title: "Buy the Whole Farm",                 lesson: "A share is a slice of a real business \u2014 buy the farm, not the ticket.", dur: 139.0, src: BASE + "episodes/ep03-whole-farm/ep03-buy-the-whole-farm-FULL.mp4" },
+          { n: 4,  title: "Circle of Competence",               lesson: "Stick to the fields you actually understand.", dur: 136.0, src: BASE + "episodes/ep04-circle-of-competence/ep04-circle-of-competence-FULL.mp4" },
+          { n: 5,  title: "The Lemonade Stand That Lost Money", lesson: "Busy isn't profit \u2014 count every cost before you call it a good day.", dur: 140.0, src: BASE + "episodes/ep05-lemonade-stand/ep05-lemonade-stand-FULL.mp4" },
+          { n: 6,  title: "Cash in the Barn",                   lesson: "Cash saved in the good times is what saves the farm in the dry times.", dur: 140.0, src: BASE + "episodes/ep06-cash-in-the-barn/ep06-cash-in-the-barn-FULL.mp4" },
+          { n: 7,  title: "Borrowed Seeds",                     lesson: "Borrowed seeds plant big\u2026 and they take big.", dur: 140.0, src: BASE + "episodes/ep07-borrowed-seeds/ep07-borrowed-seeds-FULL.mp4" },
+          { n: 8,  title: "Honest Farmhands",                   lesson: "Promise small, deliver big \u2014 folks remember who did what they said they'd do.", dur: 112.0, src: BASE + "episodes/ep08-honest-farmhands/ep08-honest-farmhands-FULL.mp4" },
+          { n: 9,  title: "P/E: How Many Harvests?",            lesson: "Count the harvests before you pay the price.", dur: 91.0, src: BASE + "episodes/ep09-pe-harvests/ep09-pe-harvests-FULL-v2.mp4" },
+          { n: 10, title: "Adjusted P/E",                       lesson: "The real price counts every debt chained to it \u2014 minus the cash sitting inside.", dur: 98.0, src: BASE + "episodes/ep10-adjusted-pe/ep10-adjusted-pe-FULL.mp4" }
+        ];
+
+        function esc(s) {
+          return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+        function fmt(sec) {
+          sec = Math.max(0, Math.round(sec));
+          var m = Math.floor(sec / 60), s = sec % 60;
+          return m + ":" + (s < 10 ? "0" : "") + s;
+        }
+
+        var list = document.getElementById("episodes");
+        EPISODES.forEach(function (ep) {
+          var card = document.createElement("article");
+          card.className = "ep";
+          card.innerHTML =
+            '<video controls preload="metadata" playsinline src="' + esc(ep.src) + '"></video>' +
+            '<div class="ep-head"><span class="ep-num">Episode ' + ep.n + '</span>' +
+            '<span class="ep-title">' + esc(ep.title) + '</span></div>' +
+            '<p class="ep-lesson">' + esc(ep.lesson) + ' \u00b7 ' + fmt(ep.dur) + '</p>';
+          list.appendChild(card);
+        });
+
+        var TOTAL = EPISODES.reduce(function (a, ep) { return a + ep.dur; }, 0);
+        var STARTS = [];
+        EPISODES.reduce(function (a, ep) { STARTS.push(a); return a + ep.dur; }, 0);
+
+        var movie = document.getElementById("movieVideo");
+        var nowEl = document.getElementById("movieNow");
+        var fillEl = document.getElementById("movieFill");
+        var timeEl = document.getElementById("movieTime");
+        var playBtn = document.getElementById("moviePlay");
+        var chaptersEl = document.getElementById("movieChapters");
+        var idx = 0;
+
+        EPISODES.forEach(function (ep, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chapter" + (i === 0 ? " on" : "");
+          b.textContent = ep.n + ". " + ep.title;
+          b.addEventListener("click", function () { loadEpisode(i, true); });
+          chaptersEl.appendChild(b);
+        });
+
+        function loadEpisode(i, autoplay) {
+          idx = Math.max(0, Math.min(EPISODES.length - 1, i));
+          var ep = EPISODES[idx];
+          movie.src = ep.src;
+          movie.load();
+          nowEl.innerHTML = "Episode " + ep.n + " of 10 \u2014 <span class=\"of\">" + esc(ep.title) + "</span>";
+          var chips = chaptersEl.children;
+          for (var c = 0; c < chips.length; c++) chips[c].classList.toggle("on", c === idx);
+          updateProgress();
+          if (autoplay) {
+            var p = movie.play();
+            if (p && p.catch) p.catch(function () {});
+          }
+          syncPlayBtn();
+        }
+        function updateProgress() {
+          var t = STARTS[idx] + (isNaN(movie.currentTime) ? 0 : movie.currentTime);
+          fillEl.style.width = (TOTAL > 0 ? (t / TOTAL) * 100 : 0) + "%";
+          timeEl.textContent = fmt(t) + " of about " + fmt(TOTAL) + " total \u00b7 Episode " + (idx + 1) + " of 10";
+        }
+        function syncPlayBtn() {
+          playBtn.textContent = movie.paused ? "\u25b6 Play the Movie" : "\u23f8 Pause the Movie";
+        }
+
+        list.addEventListener("play", function (e) {
+          var vids = list.querySelectorAll("video");
+          for (var i = 0; i < vids.length; i++) {
+            if (vids[i] !== e.target) vids[i].pause();
+          }
+          movie.pause();
+        }, true);
+
+        movie.addEventListener("ended", function () {
+          if (idx < EPISODES.length - 1) {
+            loadEpisode(idx + 1, true);
+          } else {
+            nowEl.innerHTML = "The End \u2014 <span class=\"of\">all 10 episodes</span>. Thanks for watching!";
+            fillEl.style.width = "100%";
+            syncPlayBtn();
+          }
+        });
+        movie.addEventListener("timeupdate", updateProgress);
+        movie.addEventListener("loadedmetadata", updateProgress);
+        movie.addEventListener("play", function () {
+          var vids = list.querySelectorAll("video");
+          for (var i = 0; i < vids.length; i++) vids[i].pause();
+          syncPlayBtn();
+        });
+        movie.addEventListener("pause", syncPlayBtn);
+
+        playBtn.addEventListener("click", function () {
+          if (movie.paused) {
+            if (!movie.src) loadEpisode(0, false);
+            var p = movie.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            movie.pause();
+          }
+          syncPlayBtn();
+        });
+        document.getElementById("movieNext").addEventListener("click", function () {
+          if (idx < EPISODES.length - 1) loadEpisode(idx + 1, !movie.paused);
+        });
+        document.getElementById("moviePrev").addEventListener("click", function () {
+          if (movie.currentTime > 3 || idx === 0) { movie.currentTime = 0; updateProgress(); }
+          else loadEpisode(idx - 1, !movie.paused);
+        });
+
+        loadEpisode(0, false);
+      })();
+    </script>
+  </body>
+</html>
