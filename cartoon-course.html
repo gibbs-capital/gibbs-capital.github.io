@@ -172,7 +172,7 @@
       </nav>
 
       <h2 class="section-title">Cartoon Course — Episodes</h2>
-      <p class="section-sub">Warren, Carrey &amp; the farm. Ten short cartoon lessons about money and business — watch them one at a time here, or play the whole series as one movie at the bottom of the page.</p>
+      <p class="section-sub">Warren, Carrey &amp; the farm. Eleven short cartoon lessons about money and business — watch them one at a time here, or play the whole series as one movie at the bottom of the page.</p>
 
       <div class="episodes" id="episodes"></div>
 
@@ -264,11 +264,11 @@
 
       <section class="movie" aria-label="The Cartoon Movie">
         <h2 class="section-title" style="margin-top:0;">The Cartoon Movie</h2>
-        <p class="section-sub">All ten episodes, back-to-back, like one full movie — about 21 minutes. Press play and it rolls straight through the whole series.</p>
+        <p class="section-sub">All eleven episodes, back-to-back, like one full movie — 22:36 total. Press play and it rolls straight through the whole series.</p>
         <video id="movieVideo" controls preload="metadata" playsinline></video>
-        <p class="movie-now" id="movieNow">Episode 1 of 10</p>
+        <p class="movie-now" id="movieNow">Episode 1 of 11</p>
         <div class="movie-bar" aria-hidden="true"><div class="movie-bar-fill" id="movieFill"></div></div>
-        <p class="movie-time" id="movieTime">0:00 of about 21:05 total</p>
+        <p class="movie-time" id="movieTime">0:00 of about 22:36 total</p>
         <div class="movie-controls">
           <button class="movie-btn play" id="moviePlay" type="button">&#9654; Play the Movie</button>
           <button class="movie-btn" id="moviePrev" type="button">&#9198; Prev Episode</button>
@@ -297,7 +297,8 @@
           { n: 7,  title: "Borrowed Seeds",                     lesson: "Borrowed seeds plant big\u2026 and they take big.", dur: 140.0, src: BASE + "ep07-borrowed-seeds/ep07-borrowed-seeds-FULL.mp4" },
           { n: 8,  title: "Honest Farmhands",                   lesson: "Promise small, deliver big \u2014 folks remember who did what they said they'd do.", dur: 112.0, src: BASE + "ep08-honest-farmhands/ep08-honest-farmhands-FULL.mp4" },
           { n: 9,  title: "P/E: How Many Harvests?",            lesson: "Count the harvests before you pay the price.", dur: 91.0, src: BASE + "ep09-pe-harvests/ep09-pe-harvests-FULL-v2.mp4" },
-          { n: 10, title: "Adjusted P/E",                       lesson: "The real price counts every debt chained to it \u2014 minus the cash sitting inside.", dur: 98.0, src: BASE + "ep10-adjusted-pe/ep10-adjusted-pe-FULL.mp4" }
+          { n: 10, title: "Adjusted P/E",                       lesson: "The real price counts every debt chained to it \u2014 minus the cash sitting inside.", dur: 98.0, src: BASE + "ep10-adjusted-pe/ep10-adjusted-pe-FULL.mp4" },
+          { n: 11, title: "The Fair Price Isn't the Tag",       lesson: "Mr. Market changes his mind with the weather \u2014 the farm is worth what it earns, not what he shouts.", dur: 91.0, src: BASE + "ep11-fair-price/ep11-fair-price-FULL.mp4" }
         ];
 
         function esc(s) {
@@ -347,7 +348,7 @@
           var ep = EPISODES[idx];
           movie.src = ep.src;
           movie.load();
-          nowEl.innerHTML = "Episode " + ep.n + " of 10 \u2014 <span class=\"of\">" + esc(ep.title) + "</span>";
+          nowEl.innerHTML = "Episode " + ep.n + " of " + EPISODES.length + " \u2014 <span class=\"of\">" + esc(ep.title) + "</span>";
           var chips = chaptersEl.children;
           for (var c = 0; c < chips.length; c++) chips[c].classList.toggle("on", c === idx);
           updateProgress();
@@ -360,7 +361,7 @@
         function updateProgress() {
           var t = STARTS[idx] + (isNaN(movie.currentTime) ? 0 : movie.currentTime);
           fillEl.style.width = (TOTAL > 0 ? (t / TOTAL) * 100 : 0) + "%";
-          timeEl.textContent = fmt(t) + " of about " + fmt(TOTAL) + " total \u00b7 Episode " + (idx + 1) + " of 10";
+          timeEl.textContent = fmt(t) + " of about " + fmt(TOTAL) + " total \u00b7 Episode " + (idx + 1) + " of " + EPISODES.length;
         }
         function syncPlayBtn() {
           playBtn.textContent = movie.paused ? "\u25b6 Play the Movie" : "\u23f8 Pause the Movie";
@@ -378,7 +379,7 @@
           if (idx < EPISODES.length - 1) {
             loadEpisode(idx + 1, true);
           } else {
-            nowEl.innerHTML = "The End \u2014 <span class=\"of\">all 10 episodes</span>. Thanks for watching!";
+            nowEl.innerHTML = "The End \u2014 <span class=\"of\">all " + EPISODES.length + " episodes</span>. Thanks for watching!";
             fillEl.style.width = "100%";
             syncPlayBtn();
           }
@@ -387,7 +388,9 @@
         movie.addEventListener("loadedmetadata", updateProgress);
         movie.addEventListener("play", function () {
           var vids = document.querySelectorAll("video");
-          for (var i = 0; i < vids.length; i++) vids[i].pause();
+          for (var i = 0; i < vids.length; i++) {
+            if (vids[i] !== movie) vids[i].pause();
+          }
           syncPlayBtn();
         });
         movie.addEventListener("pause", syncPlayBtn);
